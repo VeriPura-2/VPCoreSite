@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://www.veripura.com/</loc><lastmod>2026-10-17</lastmod></url>
-  <url><loc>https://www.veripura.com/core.html</loc><lastmod>2026-10-17</lastmod></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url><loc>https://www.veripura.com/</loc><lastmod>2026-12-18</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://www.veripura.com/"/><xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.veripura.com/pt-br/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://www.veripura.com/"/></url>
+  <url><loc>https://www.veripura.com/pt-br/</loc><lastmod>2026-12-18</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://www.veripura.com/"/><xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.veripura.com/pt-br/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://www.veripura.com/"/></url>
+  <url><loc>https://www.veripura.com/core.html</loc><lastmod>2026-12-18</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://www.veripura.com/core.html"/><xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.veripura.com/pt-br/core.html"/><xhtml:link rel="alternate" hreflang="x-default" href="https://www.veripura.com/core.html"/></url>
+  <url><loc>https://www.veripura.com/pt-br/core.html</loc><lastmod>2026-12-18</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://www.veripura.com/core.html"/><xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.veripura.com/pt-br/core.html"/><xhtml:link rel="alternate" hreflang="x-default" href="https://www.veripura.com/core.html"/></url>
   <url><loc>https://www.veripura.com/food.html</loc><lastmod>2026-10-23</lastmod></url>
   <url><loc>https://www.veripura.com/food-estimator.html</loc><lastmod>2026-10-23</lastmod></url>
   <url><loc>https://www.veripura.com/guides/</loc><lastmod>2026-10-17</lastmod></url>
@@ -13,7 +15,8 @@
   <url><loc>https://www.veripura.com/cosmetics.html</loc><lastmod>2026-10-17</lastmod></url>
   <url><loc>https://www.veripura.com/supplements.html</loc><lastmod>2026-10-17</lastmod></url>
   <url><loc>https://www.veripura.com/pharmaceuticals.html</loc><lastmod>2026-10-17</lastmod></url>
-  <url><loc>https://www.veripura.com/privacy.html</loc><lastmod>2026-10-17</lastmod></url>
+  <url><loc>https://www.veripura.com/privacy.html</loc><lastmod>2026-12-18</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://www.veripura.com/privacy.html"/><xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.veripura.com/pt-br/privacy.html"/><xhtml:link rel="alternate" hreflang="x-default" href="https://www.veripura.com/privacy.html"/></url>
+  <url><loc>https://www.veripura.com/pt-br/privacy.html</loc><lastmod>2026-12-18</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://www.veripura.com/privacy.html"/><xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.veripura.com/pt-br/privacy.html"/><xhtml:link rel="alternate" hreflang="x-default" href="https://www.veripura.com/privacy.html"/></url>
   <url><loc>https://www.veripura.com/guides/us-food-label-requirements.html</loc><lastmod>2026-10-17</lastmod></url>
   <url><loc>https://www.veripura.com/guides/eu-food-label-requirements.html</loc><lastmod>2026-10-17</lastmod></url>
   <url><loc>https://www.veripura.com/guides/bill-of-lading-errors.html</loc><lastmod>2026-10-17</lastmod></url>

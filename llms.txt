@@ -39,6 +39,12 @@
 - [Dietary supplement label and claim checks for US and EU sales](https://www.veripura.com/guides/supplement-label-and-claim-checks.html): What US FDA rules and the EU food supplements directive expect on a supplement label and in its claims, and the mismatches to check before you ship.
 - [Medicine import checks for the EU and US: authorisations and registrations](https://www.veripura.com/guides/medicine-import-checks-eu-us.html): What EU law and US FDA rules require for imported medicines: batch certification, registration, and the document records to check before a batch ships.
 
+## Português (Brasil)
+
+- [VeriPura (página inicial)](https://www.veripura.com/pt-br/): A VeriPura™ desenvolve 70+ agentes de compliance orquestrados que encontram regras, verificam documentos de comércio exterior e registram resultados verificáveis em cadeias de suprimentos reguladas.
+- [VeriPura Core](https://www.veripura.com/pt-br/core.html): O VeriPura Core™ verifica documentos de embarque com base nas regras do destino, informa o que não pôde ser verificado e registra resultados verificáveis para cadeias de suprimentos.
+- [Aviso de privacidade](https://www.veripura.com/pt-br/privacy.html): Como a VeriPura™ trata dados pessoais de contatos e agendamentos: o que coletamos, por quê, com quem compartilhamos, por quanto tempo guardamos e quais são os seus direitos.
+
 ## Contact and policy
 
 - [Contact and pilot request](https://www.veripura.com/#contact)

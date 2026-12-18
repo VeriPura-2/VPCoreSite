@@ -27,6 +27,8 @@ EXCLUDED_DIRS = {
     ".git",
     ".github",
     "__pycache__",
+    "docs",
+    "tests",
 }
 
 CACHE_FILE = ".deploy-cache.json"
