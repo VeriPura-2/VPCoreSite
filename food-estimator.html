@@ -15,8 +15,15 @@
 <title>Food cost estimator: what manual review costs your team | VeriPura Food™</title>
 <meta name="description" content="Estimate what document review, label checks, tariff codes, rework, rejections and delays cost your team today, and what VeriPura Food™ could change. Your numbers, your assumptions.">
 <link rel="canonical" href="https://www.veripura.com/food-estimator.html">
+<link rel="alternate" hreflang="en" href="https://www.veripura.com/food-estimator.html">
+<link rel="alternate" hreflang="pt-BR" href="https://www.veripura.com/pt-br/food-estimator.html">
+<link rel="alternate" hreflang="x-default" href="https://www.veripura.com/food-estimator.html">
+<meta name="vp-counterpart" data-lang="pt-BR" content="pt-br/food-estimator.html">
+<script src="lang.js"></script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="VeriPura">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="pt_BR">
 <meta property="og:title" content="Food cost estimator: what manual review costs your team | VeriPura Food™">
 <meta property="og:description" content="Estimate what document review, label checks, tariff codes, rework, rejections and delays cost your team today, and what VeriPura Food™ could change. Your numbers, your assumptions.">
 <meta property="og:url" content="https://www.veripura.com/food-estimator.html">
@@ -534,6 +541,19 @@ table.trail tbody tr:last-child td{border-bottom:0}
 .reviewbox h3{font-size:19px;margin:0 0 6px}
 .reviewbox p{margin:0;color:var(--ink-2);font-weight:500;font-size:15.5px}
 .reviewbox p+p{margin-top:10px;color:var(--slate)}
+/* Language switcher and suggestion banner (lang.js) */
+.lang-switch{display:flex;align-items:center;gap:2px;font:600 14px/1 var(--sans)}
+.lang-switch a{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0 6px;border-radius:8px;color:var(--slate);text-decoration:none;box-sizing:border-box}
+.lang-switch a:hover{color:var(--seal)}
+.lang-switch a[aria-current="true"]{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+.lang-sep{color:var(--line)}
+.lang-banner{background:var(--tint);border-bottom:1px solid var(--line);color:var(--ink)}
+.lang-banner .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding-top:8px;padding-bottom:8px}
+.lang-banner p{margin:0;font-weight:600;font-size:15px}
+.lang-banner a{font-weight:600;display:inline-flex;align-items:center;min-height:44px}
+.lang-banner button{all:unset;cursor:pointer;font:600 14px/1 var(--sans);color:var(--ink);padding:0 12px;min-height:44px;border:1.5px solid var(--line);border-radius:8px;box-sizing:border-box;display:inline-flex;align-items:center}
+.lang-banner button:focus-visible{outline:3px solid var(--seal);outline-offset:2px}
+@media (max-width:480px){.lang-switch a[aria-current="true"],.lang-sep{display:none}}
 </style>
 <link rel="stylesheet" href="estimator.css?v=1">
 <script type="application/ld+json" id="seo-ld">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://www.veripura.com/food-estimator.html#webpage","url":"https://www.veripura.com/food-estimator.html","name":"Food cost estimator: what manual review costs your team | VeriPura Food™","description":"Estimate what document review, label checks, tariff codes, rework, rejections and delays cost your team today, and what VeriPura Food™ could change. Your numbers, your assumptions.","isPartOf":{"@type":"WebSite","name":"VeriPura","url":"https://www.veripura.com/"},"publisher":{"@type":"Organization","name":"VeriPura","url":"https://www.veripura.com/"},"about":{"@id":"https://www.veripura.com/food.html#app"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.veripura.com/"},{"@type":"ListItem","position":2,"name":"Industry solutions","item":"https://www.veripura.com/#solutions"},{"@type":"ListItem","position":3,"name":"VeriPura Food","item":"https://www.veripura.com/food.html"},{"@type":"ListItem","position":4,"name":"Cost estimator","item":"https://www.veripura.com/food-estimator.html"}]}]}</script>
@@ -552,6 +572,7 @@ table.trail tbody tr:last-child td{border-bottom:0}
       <li><a href="index.html#about">About</a></li>
     </ul>
     <div class="nav-right">
+      <div class="lang-switch" role="group" aria-label="Language"><a href="food-estimator.html" data-lang-switch="en" hreflang="en" lang="en" aria-current="true" aria-label="English">EN</a><span class="lang-sep" aria-hidden="true">|</span><a href="pt-br/food-estimator.html" data-lang-switch="pt-BR" hreflang="pt-BR" lang="pt-BR" aria-label="Português">PT</a></div>
       <a class="built" href="core.html" style="font-size:13px;font-weight:600;color:var(--slate);text-decoration:none;white-space:nowrap">Built on VeriPura Core™</a>
       <button class="theme-toggle" id="theme" type="button" aria-label="Switch to dark mode"><svg class="ic ic-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
       <a class="btn btn-solid" href="https://food.veripura.com/">Free trial</a>

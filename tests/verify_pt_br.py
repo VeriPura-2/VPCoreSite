@@ -43,6 +43,8 @@ PAIRS: tuple[Pair, ...] = (
     Pair("index.html", "pt-br/index.html", "https://www.veripura.com/", "https://www.veripura.com/pt-br/"),
     Pair("core.html", "pt-br/core.html", "https://www.veripura.com/core.html", "https://www.veripura.com/pt-br/core.html"),
     Pair("privacy.html", "pt-br/privacy.html", "https://www.veripura.com/privacy.html", "https://www.veripura.com/pt-br/privacy.html"),
+    Pair("food.html", "pt-br/food.html", "https://www.veripura.com/food.html", "https://www.veripura.com/pt-br/food.html"),
+    Pair("food-estimator.html", "pt-br/food-estimator.html", "https://www.veripura.com/food-estimator.html", "https://www.veripura.com/pt-br/food-estimator.html"),
 )
 
 
@@ -778,6 +780,12 @@ def run_all(root: Path = ROOT, pairs: Sequence[Pair] = PAIRS) -> list[CheckResul
     add("sitemap", "sitemap.xml", lambda: check_sitemap(root, pairs))
     add("llms", "llms.txt", lambda: check_llms(root, pairs))
     add("registry", "registry", lambda: check_registry(root, pairs))
+    # Translated scripts under pt-br/ (for example estimator.js) are scanned like lang.js.
+    for js in sorted((root / "pt-br").rglob("*.js")) if (root / "pt-br").is_dir() else []:
+        rel = js.relative_to(root).as_posix()
+        add("em_dash", rel, lambda r=rel: check_no_em_dash(root, r))
+        add("forbidden", rel, lambda r=rel: check_forbidden_words(root, r, read_glossary_terms(root, "forbidden"), "forbidden"))
+        add("ptpt", rel, lambda r=rel: check_forbidden_words(root, r, read_glossary_terms(root, "ptpt"), "ptpt"))
     add("lang_js", "lang.js", lambda: check_lang_js(root))
     add("forbidden", "lang.js", lambda: check_forbidden_words(root, "lang.js", read_glossary_terms(root, "forbidden"), "forbidden"))
     add("ptpt", "lang.js", lambda: check_forbidden_words(root, "lang.js", read_glossary_terms(root, "ptpt"), "ptpt"))

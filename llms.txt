@@ -44,6 +44,8 @@
 - [VeriPura (página inicial)](https://www.veripura.com/pt-br/): A VeriPura™ desenvolve 70+ agentes de compliance orquestrados que encontram regras, verificam documentos de comércio exterior e registram resultados verificáveis em cadeias de suprimentos reguladas.
 - [VeriPura Core](https://www.veripura.com/pt-br/core.html): O VeriPura Core™ verifica documentos de embarque com base nas regras do destino, informa o que não pôde ser verificado e registra resultados verificáveis para cadeias de suprimentos.
 - [Aviso de privacidade](https://www.veripura.com/pt-br/privacy.html): Como a VeriPura™ trata dados pessoais de contatos e agendamentos: o que coletamos, por quê, com quem compartilhamos, por quanto tempo guardamos e quais são os seus direitos.
+- [VeriPura Food](https://www.veripura.com/pt-br/food.html): O VeriPura Food™ verifica cada documento de embarque com base nas exigências de importação de qualquer destino antes de o contêiner se mover. Com a tecnologia do VeriPura Core.
+- [Estimador de custos para alimentos](https://www.veripura.com/pt-br/food-estimator.html): Estime quanto custam hoje, para a sua equipe, a revisão de documentos, a verificação de rótulos, os códigos tarifários, o retrabalho, as rejeições e os atrasos, e o que o VeriPura Food™ poderia mudar. Seus números, suas premissas.
 
 ## Contact and policy
 

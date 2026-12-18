@@ -224,7 +224,7 @@ Navegação:
 
 - Os rótulos (labels), textos de ajuda e mensagens são traduzidos.
 - Cada `<option>` recebe `value` com o texto exato em inglês, por exemplo `<option value="A co-development pilot">Um piloto de codesenvolvimento</option>`. O texto visível é português, o valor enviado continua em inglês.
-- O campo `_subject` fica `New enquiry from veripura.com/pt-br` (assunto interno de e-mail, lido pela equipe).
+- O campo `_subject` fica `New enquiry from veripura.com/pt-br` (assunto interno de e-mail, lido pela equipe). Na página do Food: New enquiry from veripura.com/pt-br (Food).
 - Campo oculto `language` com o valor `pt-BR` nas páginas em português, e `en` nas páginas em inglês.
 - O endpoint do Formspree é o mesmo das páginas em inglês.
 - Marcadores `<span class="ph">[...]</span>` do aviso de privacidade ficam em inglês, exatamente como estão.
@@ -278,3 +278,47 @@ O verificador lê estes dois blocos. Cada linha `- termo` é uma expressão proi
 - telemóvel
 <!-- ptpt:end -->
 ```
+
+## 15. Lote B (food, food-estimator e estimador)
+
+Termos adicionados com `pt-br/food.html`, `pt-br/food-estimator.html` e `pt-br/estimator.js`. Todos aguardam a revisão de Thomas.
+
+| Inglês | Português | Observação |
+|---|---|---|
+| Free trial | Teste grátis | Mantém `href="https://food.veripura.com/"` e o destino do link |
+| start the free trial | comece o teste grátis | Frase de apoio no contato |
+| Food tools | Ferramentas do Food | Menu e faixa de ferramentas: "Ferramentas do VeriPura Food™" |
+| Built on VeriPura Core™ | Construído sobre o VeriPura Core™ | |
+| For IT teams | Para equipes de TI | |
+| FAQ (menu) | Perguntas | O título da seção é "Perguntas." |
+| Cost estimate, Cost estimator | Estimativa de custos, Estimador de custos | |
+| Try an example, Clear | Testar um exemplo, Limpar | |
+| Net savings, Annual ROI | Economia líquida, ROI anual | "n/a" vira "n/d" |
+| Savings (estimate) | Economia estimada | |
+| Share of this cost VeriPura Food™ helps you avoid | Parcela deste custo que o VeriPura Food™ ajuda a evitar | "Parcela" no lugar de "share" |
+| Your assumption | Sua premissa | |
+| Port cost per day | Custo no porto por dia | demurrage e detention ficam em inglês |
+| Spoilage and late fees | Perdas e multas por atraso | |
+| Rejections, Delays at port | Rejeições, Atrasos no porto | Rejeição de embarque, não "reprovação" |
+| Dry goods, Cold chain, Perishable | Cargas secas, Cadeia de frio, Perecível | |
+| Industry avg | Média do setor | |
+| Hold (customs, sanitary) | Retenção | Igual ao lote A |
+| Reefer | Contêiner refrigerado | |
+| Loaded cost of an hour | Custo total de uma hora | |
+| Illustrative example. Fictional numbers, not customer data. | Exemplo ilustrativo. Números fictícios, não são dados de clientes. | |
+| Intake, Mapping, Parse, Trace, Comply, Shield | Entrada, Mapeamento, Leitura, Rastreio, Compliance, Proteção | Nomes das nove etapas (descritivos) |
+| Auditor, Findings, Ledger | Auditoria, Apontamentos, Livro-razão | |
+| Find, Check, Prove (colunas) | Encontrar, Verificar, Comprovar | |
+| Step 1 | Etapa 1 | |
+| Pilot, Managed checks | Piloto, Verificações gerenciadas | |
+| Start with one consignment | Comece com uma remessa | |
+| Role (select) | Sua função | Os valores enviados ficam em inglês |
+| Food importer, Food exporter | Importador de alimentos, Exportador de alimentos | |
+| Customs broker | Despachante aduaneiro | |
+| Carrier | Transportador | |
+| Investor | Investidor | |
+| freight forwarders, carriers and customs brokers | agentes de cargas, transportadores e despachantes aduaneiros | |
+| Import refusal | Recusa de importação | "Rejeição" para rejections da FDA no texto da página |
+| tuned for food | ajustado para alimentos | "tuned edition" vira "solução ajustada" (nunca "edição") |
+
+Formato numérico do estimador (`pt-br/estimator.js`): `Intl.NumberFormat('pt-BR')`, por exemplo US$ 25.000, 1.200 e 0,8%. Os códigos de moeda, as taxas e o padrão USD não mudam. O texto enviado no formulário ("Estimativa de custo feita no site...") fica em português. O valor interno `Cost estimate` (campo `asked_about`) fica em inglês.

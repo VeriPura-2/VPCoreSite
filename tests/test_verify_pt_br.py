@@ -416,6 +416,32 @@ class TestFixtures(FixtureCase):
         (self.tmp / "lang.js").write_text(VALID_LANG_JS + "/*" + "x" * 5000 + "*/", encoding="utf-8")
         self.assertFalse(v.check_lang_js(self.tmp).ok)
 
+    def test_pt_js_scanned_for_forbidden_terms(self) -> None:  # B1
+        """Any *.js under pt-br/ (for example estimator.js) is scanned for forbidden terms, ptpt terms and em dashes."""
+        (self.tmp / "pt-br" / "estimator.js").write_text("var a = 'Embarque aprovado';", encoding="utf-8")
+        results = v.run_all(self.tmp, [FIX_PAIR])
+        r = self.by_target([x for x in results if x.check == "forbidden"], "pt-br/estimator.js")
+        self.assertFalse(r.ok)
+        self.assertIn("aprov", self.text(r))
+
+    def test_pt_js_scanned_for_ptpt_and_em_dash(self) -> None:  # B2
+        (self.tmp / "pt-br" / "estimator.js").write_text("var a = 'A equipa \u2014 pronta';", encoding="utf-8")
+        results = v.run_all(self.tmp, [FIX_PAIR])
+        self.assertFalse(self.by_target([x for x in results if x.check == "ptpt"], "pt-br/estimator.js").ok)
+        self.assertFalse(self.by_target([x for x in results if x.check == "em_dash"], "pt-br/estimator.js").ok)
+
+    def test_pt_js_clean_passes(self) -> None:  # B3
+        (self.tmp / "pt-br" / "estimator.js").write_text("var a = 'Embarques por ano';", encoding="utf-8")
+        results = v.run_all(self.tmp, [FIX_PAIR])
+        js = [x for x in results if x.target == "pt-br/estimator.js"]
+        self.assertEqual(sorted(x.check for x in js), ["em_dash", "forbidden", "ptpt"])
+        self.assertTrue(all(x.ok for x in js))
+        self.assertTrue(all(x.ok for x in results))
+
+    def test_no_pt_js_means_no_js_results(self) -> None:  # B4
+        results = v.run_all(self.tmp, [FIX_PAIR])
+        self.assertFalse([x for x in results if x.target.endswith(".js") and x.target != "lang.js"])
+
     def test_deploy_yml_missing_docs(self) -> None:  # V42
         replace_in(self.tmp, ".github/workflows/deploy.yml", "            docs/**\n", "")
         self.assertFalse(v.check_deploy_excludes(self.tmp).ok)
@@ -517,6 +543,63 @@ class TestRealRepo(unittest.TestCase):
     def test_real_repo_agent_count(self) -> None:  # I8
         for rel in ("pt-br/index.html", "pt-br/core.html"):
             self.assertIn("70+ agentes especializados", self.read(rel))
+
+    # ---- batch B (food, food-estimator, pt-br/estimator.js)
+
+    def test_real_repo_food_code_block_identical(self) -> None:  # B5
+        pat = re.compile(r"<pre><code>.*?</code></pre>", re.DOTALL)
+        self.assertEqual(pat.search(self.read("food.html")).group(0), pat.search(self.read("pt-br/food.html")).group(0))
+
+    def test_real_repo_food_role_option_values_english(self) -> None:  # B6
+        en = re.findall(r"<option>([^<]*)</option>", self.read("food.html"))
+        pt = re.findall(r'<option value="([^"]*)"[^>]*>', self.read("pt-br/food.html"))
+        self.assertEqual([t.strip() for t in en], pt)
+
+    def test_real_repo_free_trial_links_kept(self) -> None:  # B7
+        for name in ("food.html", "food-estimator.html"):
+            self.assertEqual(
+                self.read(name).count('href="https://food.veripura.com/"'),
+                self.read("pt-br/" + name).count('href="https://food.veripura.com/"'),
+                name,
+            )
+            self.assertIn(">Teste grátis</a>", self.read("pt-br/" + name))
+
+    def test_real_repo_estimator_same_logic_and_ids(self) -> None:  # B8
+        en, pt = self.read("estimator.js"), self.read("pt-br/estimator.js")
+        ids = lambda s: sorted(set(re.findall(r"est-[A-Za-z0-9]+", s)))
+        self.assertEqual(ids(en), ids(pt))
+        for token in ("FEE_PCT = 0.8", "MIN_USD = 100", "['USD', ", "['BRL', ", "5.05", "avoid: 75", "PRESETS", "'est-send'"):
+            self.assertEqual(en.count(token) > 0, pt.count(token) > 0, token)
+        self.assertEqual(re.findall(r"\['[A-Z]{3}', '[^']*', ([0-9.]+)\]", en), re.findall(r"\['[A-Z]{3}', '[^']*', ([0-9.]+)\]", pt))
+        self.assertIn("'pt-BR'", pt)
+        self.assertNotIn("'en'", pt)
+        self.assertNotIn("toLocaleString", pt)
+
+    def test_real_repo_pt_pages_load_local_estimator(self) -> None:  # B9
+        for name in ("food.html", "food-estimator.html"):
+            pt = self.read("pt-br/" + name)
+            self.assertIn('<script src="estimator.js?v=1" defer></script>', pt)
+            self.assertIn('href="../estimator.css?v=1"', pt)
+            self.assertNotIn("../estimator.js", pt)
+
+    def test_real_repo_no_stale_food_fallback_links(self) -> None:  # B10
+        for name in ("index.html", "core.html", "privacy.html", "food.html", "food-estimator.html"):
+            pt = self.read("pt-br/" + name)
+            # The EN switcher link is the only legitimate link to the EN file.
+            body = re.sub(r'<a href="\.\./[a-z-]+\.html" data-lang-switch="en"[^>]*>', "", pt)
+            self.assertNotIn('href="../food.html', body, name)
+            self.assertNotIn('href="../food-estimator.html', body, name)
+
+    def test_real_repo_en_estimate_carry_over_unchanged(self) -> None:  # B11
+        en = self.read("food.html")
+        self.assertIn(
+            "(function(){try{var q=new URLSearchParams(location.search).get('est');if(!q)return;var t=document.querySelector('[name=\"problem\"]'),h=document.querySelector('input[name=\"asked_about\"]');if(t&&!t.value)t.value=q.slice(0,500);if(h)h.value='Cost estimate';}catch(e){}})();",
+            en,
+        )
+
+    def test_real_repo_pt_form_hidden_language(self) -> None:  # B12
+        self.assertIn('<input type="hidden" name="language" value="en">', self.read("food.html"))
+        self.assertIn('<input type="hidden" name="language" value="pt-BR">', self.read("pt-br/food.html"))
 
 
 if __name__ == "__main__":
