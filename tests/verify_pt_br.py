@@ -13,6 +13,7 @@ import posixpath
 import re
 import sys
 import xml.etree.ElementTree as ET
+from html import unescape
 from dataclasses import dataclass, field
 from html.parser import HTMLParser
 from pathlib import Path
@@ -49,6 +50,19 @@ PAIRS: tuple[Pair, ...] = (
     Pair("cosmetics.html", "pt-br/cosmetics.html", "https://www.veripura.com/cosmetics.html", "https://www.veripura.com/pt-br/cosmetics.html"),
     Pair("supplements.html", "pt-br/supplements.html", "https://www.veripura.com/supplements.html", "https://www.veripura.com/pt-br/supplements.html"),
     Pair("pharmaceuticals.html", "pt-br/pharmaceuticals.html", "https://www.veripura.com/pharmaceuticals.html", "https://www.veripura.com/pt-br/pharmaceuticals.html"),
+    Pair("guides/index.html", "pt-br/guides/index.html", "https://www.veripura.com/guides/", "https://www.veripura.com/pt-br/guides/"),
+    Pair("guides/halal-label-requirements-indonesia.html", "pt-br/guides/halal-label-requirements-indonesia.html", "https://www.veripura.com/guides/halal-label-requirements-indonesia.html", "https://www.veripura.com/pt-br/guides/halal-label-requirements-indonesia.html"),
+    Pair("guides/fda-prior-notice-checklist.html", "pt-br/guides/fda-prior-notice-checklist.html", "https://www.veripura.com/guides/fda-prior-notice-checklist.html", "https://www.veripura.com/pt-br/guides/fda-prior-notice-checklist.html"),
+    Pair("guides/eu-food-import-documents.html", "pt-br/guides/eu-food-import-documents.html", "https://www.veripura.com/guides/eu-food-import-documents.html", "https://www.veripura.com/pt-br/guides/eu-food-import-documents.html"),
+    Pair("guides/uk-food-import-documents.html", "pt-br/guides/uk-food-import-documents.html", "https://www.veripura.com/guides/uk-food-import-documents.html", "https://www.veripura.com/pt-br/guides/uk-food-import-documents.html"),
+    Pair("guides/us-food-label-requirements.html", "pt-br/guides/us-food-label-requirements.html", "https://www.veripura.com/guides/us-food-label-requirements.html", "https://www.veripura.com/pt-br/guides/us-food-label-requirements.html"),
+    Pair("guides/eu-food-label-requirements.html", "pt-br/guides/eu-food-label-requirements.html", "https://www.veripura.com/guides/eu-food-label-requirements.html", "https://www.veripura.com/pt-br/guides/eu-food-label-requirements.html"),
+    Pair("guides/bill-of-lading-errors.html", "pt-br/guides/bill-of-lading-errors.html", "https://www.veripura.com/guides/bill-of-lading-errors.html", "https://www.veripura.com/pt-br/guides/bill-of-lading-errors.html"),
+    Pair("guides/origin-and-hs-code-mistakes.html", "pt-br/guides/origin-and-hs-code-mistakes.html", "https://www.veripura.com/guides/origin-and-hs-code-mistakes.html", "https://www.veripura.com/pt-br/guides/origin-and-hs-code-mistakes.html"),
+    Pair("guides/cosmetics-label-and-file-checks.html", "pt-br/guides/cosmetics-label-and-file-checks.html", "https://www.veripura.com/guides/cosmetics-label-and-file-checks.html", "https://www.veripura.com/pt-br/guides/cosmetics-label-and-file-checks.html"),
+    Pair("guides/lacey-act-lumber-import-checks.html", "pt-br/guides/lacey-act-lumber-import-checks.html", "https://www.veripura.com/guides/lacey-act-lumber-import-checks.html", "https://www.veripura.com/pt-br/guides/lacey-act-lumber-import-checks.html"),
+    Pair("guides/supplement-label-and-claim-checks.html", "pt-br/guides/supplement-label-and-claim-checks.html", "https://www.veripura.com/guides/supplement-label-and-claim-checks.html", "https://www.veripura.com/pt-br/guides/supplement-label-and-claim-checks.html"),
+    Pair("guides/medicine-import-checks-eu-us.html", "pt-br/guides/medicine-import-checks-eu-us.html", "https://www.veripura.com/guides/medicine-import-checks-eu-us.html", "https://www.veripura.com/pt-br/guides/medicine-import-checks-eu-us.html"),
 )
 
 # aria-label values that are English UI words. They must not survive in a PT page.
@@ -642,6 +656,60 @@ def check_form_language(root: Path, pair: Pair) -> CheckResult:
     return _result("form_language", pair.pt, errs)
 
 
+def _external_hrefs(page: Page) -> set[str]:
+    """Absolute http(s) values of every <a href> that does not point at www.veripura.com (those differ by design between EN and PT)."""
+    out: set[str] = set()
+    for tag, attr, value in page.refs:
+        if tag != "a" or attr != "href":
+            continue
+        value = value.strip()
+        if re.match(r"https?://", value, re.IGNORECASE) and urlsplit(value).netloc.lower() != "www.veripura.com":
+            out.add(value)
+    return out
+
+
+def check_external_links(root: Path, pair: Pair) -> CheckResult:
+    """Guide pairs only (pt starts with 'pt-br/guides/'): the set of external https hrefs (sources, regulators, food.veripura.com, social) in the PT page equals the EN page's set. Other pairs pass with 'not a guide'."""
+    en, pt = _external_hrefs(load_page(root, pair.en)), _external_hrefs(load_page(root, pair.pt))   # also fails fast when a file is missing
+    if not pair.pt.startswith("pt-br/guides/"):
+        return CheckResult("external_links", pair.pt, True, ["not a guide"])
+    errs = [f"missing in PT: {u}" for u in sorted(en - pt)] + [f"only in PT: {u}" for u in sorted(pt - en)]
+    return _result("external_links", pair.pt, errs)
+
+
+def _plain(fragment: str) -> str:
+    """Tags removed, entities decoded, whitespace collapsed."""
+    return re.sub(r"\s+", " ", unescape(re.sub(r"<[^>]+>", "", fragment))).strip()
+
+
+def check_guide_titles(root: Path, pairs: Sequence[Pair], lang: str) -> CheckResult:
+    """For lang 'pt' (or 'en'): every a.card in the guides index has a <b> title equal to the H1 of the guide it links to, and every other guide in pairs has exactly one card. Passes with 'no guides' when pairs hold no guides index."""
+    attr = "pt" if lang == "pt" else "en"
+    prefix = "pt-br/guides/" if lang == "pt" else "guides/"
+    index_rel = prefix + "index.html"
+    guides = {getattr(p, attr) for p in pairs if getattr(p, attr).startswith(prefix)} - {index_rel}
+    if index_rel not in {getattr(p, attr) for p in pairs}:
+        return CheckResult("guide_titles", index_rel, True, ["no guides"])
+    text = load_page(root, index_rel).text
+    errs: list[str] = []
+    seen: dict[str, int] = {}
+    for m in re.finditer(r'<a\s+class="card"\s+href="([^"]+)"[^>]*>\s*<b>(.*?)</b>', text, re.DOTALL):
+        target = resolve_ref(index_rel, m.group(1))[0]
+        if target not in guides:
+            errs.append(f"card links to {m.group(1)!r}, which is not a registered guide")
+            continue
+        seen[target] = seen.get(target, 0) + 1
+        h1 = re.search(r"<h1[^>]*>(.*?)</h1>", load_page(root, target).text, re.DOTALL)
+        if not h1:
+            errs.append(f"{target} has no <h1>")
+        elif _plain(h1.group(1)) != _plain(m.group(2)):
+            errs.append(f"card title {_plain(m.group(2))!r} differs from H1 {_plain(h1.group(1))!r} of {target}")
+    for g in sorted(guides):
+        if seen.get(g, 0) != 1:
+            errs.append(f"{g} has {seen.get(g, 0)} cards in the index, expected 1")
+    return _result("guide_titles", index_rel, errs)
+
+
 def check_sitemap(root: Path, pairs: Sequence[Pair]) -> CheckResult:
     """sitemap.xml parses with ElementTree; locs are unique; for each pair both en_url and pt_url are locs; each of those two <url> elements has exactly three xhtml:link (ns http://www.w3.org/1999/xhtml) rel='alternate' with hreflang/href == {('en',en_url),('pt-BR',pt_url),('x-default',en_url)}; every loc maps (url_to_repo_path) to an existing file."""
     try:
@@ -793,9 +861,12 @@ def run_all(root: Path = ROOT, pairs: Sequence[Pair] = PAIRS) -> list[CheckResul
         add("aria_labels", pt, lambda p=pair: check_aria_labels(root, p.pt))
         add("tag_balance", pt, lambda p=pair: check_tag_balance(root, p.pt))
         add("parity", pt, lambda p=pair: check_parity(root, p))
+        add("external_links", pt, lambda p=pair: check_external_links(root, p))
         add("translated_meta", pt, lambda p=pair: check_translated_meta(root, p))
         add("jsonld", pt, lambda p=pair: check_jsonld(root, p))
         add("form_language", pt, lambda p=pair: check_form_language(root, p))
+    add("guide_titles", "pt-br/guides/index.html", lambda: check_guide_titles(root, pairs, "pt"))
+    add("guide_titles", "guides/index.html", lambda: check_guide_titles(root, pairs, "en"))
     add("sitemap", "sitemap.xml", lambda: check_sitemap(root, pairs))
     add("llms", "llms.txt", lambda: check_llms(root, pairs))
     add("registry", "registry", lambda: check_registry(root, pairs))

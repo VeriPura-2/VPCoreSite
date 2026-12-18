@@ -676,5 +676,213 @@ class TestRealRepo(unittest.TestCase):
             )
 
 
+# ---------------------------------------------------------------- batch D: guides one level deeper
+
+GUIDE_PAIR: v.Pair = v.Pair("guides/g.html", "pt-br/guides/g.html", "https://www.veripura.com/guides/g.html", "https://www.veripura.com/pt-br/guides/g.html")
+GUIDE_INDEX_PAIR: v.Pair = v.Pair("guides/index.html", "pt-br/guides/index.html", "https://www.veripura.com/guides/", "https://www.veripura.com/pt-br/guides/")
+
+
+def guide_page(lang: str, name: str, *, h1: str, ext: str = "https://example.gov/rule", cards: str = "") -> str:
+    """A minimal guide or guides-index page. lang 'en' or 'pt'; name 'g' or 'index'. Index pages use the directory canonical form."""
+    is_pt = lang == "pt"
+    en_url = "https://www.veripura.com/guides/" if name == "index" else f"https://www.veripura.com/guides/{name}.html"
+    pt_url = "https://www.veripura.com/pt-br/guides/" if name == "index" else f"https://www.veripura.com/pt-br/guides/{name}.html"
+    own = pt_url if is_pt else en_url
+    up = "../../" if is_pt else "../"
+    other_href = f"../../guides/{name}.html" if is_pt else f"../pt-br/guides/{name}.html"
+    own_href = f"{name}.html"
+    en_href, pt_href = (other_href, own_href) if is_pt else (own_href, other_href)
+    cur_en, cur_pt = ("", ' aria-current="true"') if is_pt else (' aria-current="true"', "")
+    oloc, oalt = ("pt_BR", "en_US") if is_pt else ("en_US", "pt_BR")
+    word = "Texto" if is_pt else "Text"
+    return f"""<!DOCTYPE html>
+<html lang="{'pt-BR' if is_pt else 'en'}">
+<head>
+<meta charset="UTF-8">
+<title>{h1} | VeriPura</title>
+<meta name="description" content="{word} description {lang}.">
+<link rel="canonical" href="{own}">
+<link rel="alternate" hreflang="en" href="{en_url}">
+<link rel="alternate" hreflang="pt-BR" href="{pt_url}">
+<link rel="alternate" hreflang="x-default" href="{en_url}">
+<meta name="vp-counterpart" data-lang="{'en' if is_pt else 'pt-BR'}" content="{other_href}">
+<script src="{up}lang.js"></script>
+<meta property="og:locale" content="{oloc}">
+<meta property="og:locale:alternate" content="{oalt}">
+<meta property="og:url" content="{own}">
+</head>
+<body>
+<nav class="nav"><a href="{en_href}" data-lang-switch="en"{cur_en}>EN</a><a href="{pt_href}" data-lang-switch="pt-BR"{cur_pt}>PT</a></nav>
+<link rel="stylesheet" href="{up}fonts/x.css">
+<main><h1>{h1}</h1><p><a href="{ext}">Source</a> <a href="{up}core.html">Core</a> <a href="../food.html">Food</a> <a href="index.html">Guides</a></p>{cards}</main>
+</body>
+</html>
+"""
+
+
+class TestGuides(unittest.TestCase):
+    """Batch D: pages one level below the site root (pt-br/guides/x.html)."""
+
+    def setUp(self) -> None:
+        self._td = tempfile.TemporaryDirectory()
+        self.addCleanup(self._td.cleanup)
+        self.tmp = Path(self._td.name)
+        files = {
+            "lang.js": VALID_LANG_JS, "core.html": "<html></html>", "food.html": "<html></html>",
+            "pt-br/core.html": "<html></html>", "pt-br/food.html": "<html></html>", "fonts/x.css": "",
+            "guides/g.html": guide_page("en", "g", h1="Guide G"),
+            "pt-br/guides/g.html": guide_page("pt", "g", h1="Guia G"),
+            "guides/index.html": guide_page("en", "index", h1="Guides", cards='<a class="card" href="g.html"><b>Guide G</b><span>x</span></a>'),
+            "pt-br/guides/index.html": guide_page("pt", "index", h1="Guias", cards='<a class="card" href="g.html"><b>Guia G</b><span>x</span></a>'),
+        }
+        for rel, text in files.items():
+            f = self.tmp / rel
+            f.parent.mkdir(parents=True, exist_ok=True)
+            f.write_bytes(text.encode("utf-8"))
+        self.pairs = (GUIDE_INDEX_PAIR, GUIDE_PAIR)
+
+    def edit(self, rel: str, old: str, new: str) -> None:
+        replace_in(self.tmp, rel, old, new)
+
+    def test_guide_depth_paths_resolve(self) -> None:  # D1
+        self.assertEqual(v.resolve_ref("pt-br/guides/g.html", "../../lang.js"), ("lang.js", ""))
+        self.assertEqual(v.resolve_ref("pt-br/guides/g.html", "../food.html"), ("pt-br/food.html", ""))
+        self.assertEqual(v.resolve_ref("pt-br/guides/g.html", "../../guides/g.html"), ("guides/g.html", ""))
+        self.assertEqual(v.resolve_ref("pt-br/guides/g.html", "index.html"), ("pt-br/guides/index.html", ""))
+        self.assertEqual(v.resolve_ref("pt-br/guides/g.html", "../../../x.html"), ("..ESCAPE", ""))
+        self.assertEqual(v.resolve_ref("pt-br/guides/g.html", "./"), ("pt-br/guides/index.html", ""))
+        self.assertEqual(v.url_to_repo_path("https://www.veripura.com/pt-br/guides/"), "pt-br/guides/index.html")
+        self.assertEqual(v.url_to_repo_path("https://www.veripura.com/guides/"), "guides/index.html")
+
+    def test_guide_pages_pass_structural_checks(self) -> None:  # D2
+        for pair in self.pairs:
+            for check in (v.check_canonical_and_og, v.check_hreflang, v.check_counterpart_and_switcher):
+                bad = [r.messages for r in check(self.tmp, pair) if not r.ok]
+                self.assertEqual(bad, [], f"{check.__name__} {pair.pt}")
+            r = v.check_internal_links(self.tmp, v.load_page(self.tmp, pair.pt), self.pairs)
+            self.assertTrue(r.ok, r.messages)
+
+    def test_guide_index_uses_directory_canonical(self) -> None:  # D3
+        self.edit("pt-br/guides/index.html", 'rel="canonical" href="https://www.veripura.com/pt-br/guides/"', 'rel="canonical" href="https://www.veripura.com/pt-br/guides/index.html"')
+        res = v.check_canonical_and_og(self.tmp, GUIDE_INDEX_PAIR)
+        self.assertFalse(all(r.ok for r in res))
+
+    def test_guide_asset_depth_wrong(self) -> None:  # D4
+        self.edit("pt-br/guides/g.html", 'src="../../lang.js"', 'src="../lang.js"')
+        res = v.check_counterpart_and_switcher(self.tmp, GUIDE_PAIR)
+        self.assertIn("lang.js", " ".join(m for r in res for m in r.messages))
+
+    def test_guide_stale_fallback_to_en_guide(self) -> None:  # D5
+        self.edit("pt-br/guides/g.html", 'href="index.html">Guides', 'href="../../guides/index.html">Guides')
+        r = v.check_internal_links(self.tmp, v.load_page(self.tmp, "pt-br/guides/g.html"), self.pairs)
+        self.assertFalse(r.ok)
+        self.assertIn("stale fallback", " ".join(r.messages))
+
+    def test_guide_en_sector_fallback_resolves_to_pt(self) -> None:  # D6
+        """From pt-br/guides/, ../food.html is the PT food page; a pair registering food.html would reject ../../food.html only."""
+        pairs = self.pairs + (v.Pair("food.html", "pt-br/food.html", "https://www.veripura.com/food.html", "https://www.veripura.com/pt-br/food.html"),)
+        r = v.check_internal_links(self.tmp, v.load_page(self.tmp, "pt-br/guides/g.html"), pairs)
+        self.assertTrue(r.ok, r.messages)
+        self.edit("pt-br/guides/g.html", 'href="../food.html"', 'href="../../food.html"')
+        r = v.check_internal_links(self.tmp, v.load_page(self.tmp, "pt-br/guides/g.html"), pairs)
+        self.assertFalse(r.ok)
+
+    def test_external_links_equal(self) -> None:  # D7
+        self.assertTrue(v.check_external_links(self.tmp, GUIDE_PAIR).ok)
+
+    def test_external_links_missing_in_pt(self) -> None:  # D8
+        self.edit("pt-br/guides/g.html", 'href="https://example.gov/rule"', 'href="#x"')
+        r = v.check_external_links(self.tmp, GUIDE_PAIR)
+        self.assertFalse(r.ok)
+        self.assertIn("missing in PT: https://example.gov/rule", self.text(r))
+
+    def test_external_links_changed_in_pt(self) -> None:  # D9
+        self.edit("pt-br/guides/g.html", "https://example.gov/rule", "https://example.gov/other")
+        r = v.check_external_links(self.tmp, GUIDE_PAIR)
+        self.assertFalse(r.ok)
+        self.assertIn("only in PT", self.text(r))
+
+    def test_external_links_ignore_own_site_and_non_guides(self) -> None:  # D10
+        self.edit("pt-br/guides/g.html", 'href="../food.html"', 'href="https://www.veripura.com/pt-br/food.html"')
+        self.assertTrue(v.check_external_links(self.tmp, GUIDE_PAIR).ok)
+        build_fixture(self.tmp)   # adds a.html and pt-br/a.html (not a guide)
+        res = v.check_external_links(self.tmp, FIX_PAIR)
+        self.assertTrue(res.ok)
+        self.assertIn("not a guide", res.messages)
+
+    @staticmethod
+    def text(r: v.CheckResult) -> str:
+        return " | ".join(r.messages)
+
+    def test_guide_titles_match(self) -> None:  # D11
+        self.assertTrue(v.check_guide_titles(self.tmp, self.pairs, "pt").ok)
+        self.assertTrue(v.check_guide_titles(self.tmp, self.pairs, "en").ok)
+
+    def test_guide_title_differs(self) -> None:  # D12
+        self.edit("pt-br/guides/index.html", "<b>Guia G</b>", "<b>Guia G longo</b>")
+        r = v.check_guide_titles(self.tmp, self.pairs, "pt")
+        self.assertFalse(r.ok)
+        self.assertIn("differs from H1", self.text(r))
+        self.assertTrue(v.check_guide_titles(self.tmp, self.pairs, "en").ok)
+
+    def test_guide_card_missing_or_duplicated(self) -> None:  # D13
+        self.edit("pt-br/guides/index.html", '<a class="card" href="g.html"><b>Guia G</b><span>x</span></a>', "")
+        r = v.check_guide_titles(self.tmp, self.pairs, "pt")
+        self.assertIn("has 0 cards", self.text(r))
+        card = '<a class="card" href="g.html"><b>Guia G</b><span>x</span></a>'
+        self.edit("pt-br/guides/index.html", "</main>", card + card + "</main>")
+        self.assertIn("has 2 cards", self.text(v.check_guide_titles(self.tmp, self.pairs, "pt")))
+
+    def test_guide_card_to_unregistered_page(self) -> None:  # D14
+        self.edit("pt-br/guides/index.html", 'href="g.html"><b>Guia G', 'href="zzz.html"><b>Guia G')
+        self.assertIn("not a registered guide", self.text(v.check_guide_titles(self.tmp, self.pairs, "pt")))
+
+    def test_guide_titles_no_guides(self) -> None:  # D15
+        r = v.check_guide_titles(self.tmp, (FIX_PAIR,), "pt")
+        self.assertTrue(r.ok)
+        self.assertIn("no guides", r.messages)
+
+
+class TestRealGuides(unittest.TestCase):
+    """Batch D reconciliation rules on the real repo."""
+
+    GUIDE_PTS = sorted(p.pt for p in v.PAIRS if p.pt.startswith("pt-br/guides/"))
+
+    def test_real_repo_guides_registered(self) -> None:  # D16
+        self.assertEqual(len(self.GUIDE_PTS), 13)
+        self.assertIn("pt-br/guides/index.html", self.GUIDE_PTS)
+
+    def test_real_repo_guides_index_pair_uses_directory_urls(self) -> None:  # D17
+        p = next(x for x in v.PAIRS if x.pt == "pt-br/guides/index.html")
+        self.assertEqual((p.en_url, p.pt_url), ("https://www.veripura.com/guides/", "https://www.veripura.com/pt-br/guides/"))
+
+    def test_real_repo_no_stale_guide_fallback_links(self) -> None:  # D18
+        for p in v.PAIRS:
+            if p.pt.startswith("pt-br/guides/"):
+                continue
+            text = (v.ROOT / p.pt).read_bytes().decode("utf-8")
+            self.assertNotIn('href="../guides/', text, p.pt)
+
+    def test_real_repo_guide_wording_unified(self) -> None:  # D19
+        for rel in self.GUIDE_PTS:
+            text = (v.ROOT / rel).read_bytes().decode("utf-8")
+            for bad in ("n.º", "Perguntas comuns", "prova de origem", "posto de controle de fronteira", "registros de cadastro", "artes de rótulo"):
+                self.assertNotIn(bad, text, f"{rel}: {bad}")
+            self.assertEqual(text.count("<h2>Fontes.</h2>"), 0 if rel.endswith("/index.html") else 1, rel)
+
+    def test_real_repo_guide_breadcrumbs_match_sector_pages(self) -> None:  # D20
+        expect = {"cosmetics.html": "Cosméticos", "building-supplies.html": "Materiais de construção", "supplements.html": "Vitaminas e suplementos", "pharmaceuticals.html": "Produtos farmacêuticos", "food.html": "Alimentos"}
+        seen: set[str] = set()
+        for rel in self.GUIDE_PTS:
+            if rel.endswith("/index.html"):
+                continue
+            text = (v.ROOT / rel).read_bytes().decode("utf-8")
+            m = re.search(r'<ol><li><a href="../index.html">Início</a></li><li><a href="../([a-z-]+\.html)">([^<]+)</a></li>', text)
+            self.assertIsNotNone(m, rel)
+            self.assertEqual(m.group(2), expect[m.group(1)], rel)
+            seen.add(m.group(1))
+        self.assertEqual(seen, set(expect))
+
+
 if __name__ == "__main__":
     unittest.main()

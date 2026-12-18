@@ -372,3 +372,104 @@ Termos adicionados com `pt-br/building-supplies.html`, `pt-br/cosmetics.html`, `
 | Stat figures | 20,56%, 1.182, 1º jan. 2026, 50,4 mi, US$ 65 mi, 10,5% | Formato brasileiro nos números em destaque |
 | Importer or distributor, Manufacturer, Exporter, Brand or manufacturer | Importador ou distribuidor, Fabricante, Exportador, Marca ou fabricante | Valores enviados ficam em inglês |
 | Industry labels in breadcrumbs | Materiais de construção, Cosméticos, Vitaminas e suplementos, Produtos farmacêuticos | Seção 10 |
+
+## 17. Lote D (guias)
+
+Termos adicionados com as 13 páginas de `pt-br/guides/`, já reconciliados (os dois conjuntos de tradutores foram unificados). Todos aguardam a revisão de Thomas. Siglas, nomes de órgãos e regimes (FDA, CBP, APHIS, ACE, PNSI, CHED, TRACES, CPNP, BPJPH, SIHALAL, 19 CFR, 21 CFR, Lacey Act, MoCRA) ficam como no original. Textos exigidos por norma estrangeira (por exemplo o aviso da FDA para suplementos) ficam em inglês, com a tradução entre parênteses.
+
+| Inglês | Português | Observação |
+|---|---|---|
+| Guides | Guias | Menu, migalhas e rodapé |
+| Guides for importers | Guias para importadores | |
+| VeriPura Food™ guide (kicker) | Guia do VeriPura Food™ | Idem Cosmetics, Building Supplies, Supplements, Pharma |
+| Where VeriPura fits. | Onde a VeriPura entra. | Título da caixa |
+| Common questions. | Perguntas frequentes. | Unificado (não "comuns") |
+| Sources. | Fontes. | |
+| Mismatches to look for. / Mistakes to look for. | Divergências a procurar. / Erros a procurar. | |
+| Checks to run before you ship / print / submit | Verificações antes de embarcar / de imprimir / de enviar | Forma curta unificada |
+| Last updated: 17 October 2026. | Última atualização: 17 de outubro de 2026. | |
+| This guide is information, not legal advice. | Este guia traz informações, não é aconselhamento jurídico. | |
+| matches, mismatches, items to review and checks that could not run | itens que conferem, divergências, itens para revisar e verificações que não puderam ser executadas | Caixa "Onde a VeriPura entra" ("itens que conferem", não "o que confere") |
+| Your team makes the call. | Sua equipe toma a decisão. | |
+| Free trial / Contact us | Teste grátis / Fale conosco | Mesmo destino dos links |
+| Check halal artwork | Verificar a arte halal | |
+| Built on VeriPura Core™ | Construído sobre o VeriPura Core™ | Igual ao lote C |
+| label artwork | arte de rótulo | Singular, unificado |
+| registration records | registros | Igual à página de cosméticos |
+| Breadcrumb sector names | Alimentos, Cosméticos, Materiais de construção, Vitaminas e suplementos, Produtos farmacêuticos | Início / setor / Guias / título; iguais às páginas de setor |
+| cargo declaration | declaração de carga | |
+| entry (customs) | declaração de entrada | |
+| notify party, consignee, shipper | parte a notificar, consignatário, embarcador | |
+| lowest external packaging unit | menor unidade de embalagem externa | |
+| general cargo | carga geral | FAK e STC ficam em inglês |
+| liquidated damages | indenizações prefixadas (liquidated damages) | |
+| post-audit process | processo de pós-auditoria | |
+| booking | reserva (booking) | |
+| customs broker | despachante aduaneiro | |
+| importer of record | importador de registro (importer of record) | Primeira ocorrência de cada guia |
+| Entry Summary Declaration (ENS) | Declaração Sumária de Entrada (ENS) | |
+| Single Administrative Document | Documento Administrativo Único | |
+| Common Health Entry Document (CHED) | Common Health Entry Document (CHED, documento sanitário comum de entrada) | Glosa na primeira ocorrência, em minúsculas |
+| border control post | posto de controle fronteiriço | Unificado |
+| point of entry | ponto de entrada | |
+| free circulation | livre circulação | |
+| port health authorities | autoridades sanitárias portuárias | |
+| approved (country, establishment) | habilitado(s), com "(approved)" na primeira ocorrência se necessário | "aprovado" é proibido |
+| approved establishment | estabelecimento habilitado | |
+| approved exporter | exportador autorizado (approved exporter) | |
+| FDA does not pre-approve / approve | não emite autorização prévia / autoriza, autorizou | "aprovação" é proibido; não usar "aval" nem "avalizar" |
+| batch release | saída de lotes | "liberação" é proibido |
+| protected species | espécies com proteção legal | "protegido" é proibido |
+| Halal Product Assurance (Law No. 33 of 2014) | Halal Product Assurance | Nome oficial mantido: "garantia" é proibido |
+| quota goods | mercadorias sujeitas a cotas | |
+| proof of origin | comprovação de origem | Unificado (não "prova de origem") |
+| invoice declaration, REX statement | declaração na fatura, declaração REX | |
+| chamber of commerce | câmara de comércio | |
+| commodity code | código de mercadoria (commodity code) | Reino Unido |
+| Binding Tariff Information (BTI) | Informação Tarifária Vinculante (BTI) | |
+| Binding Origin Information | Informação de Origem Vinculante | |
+| binding ruling | decisão vinculante (binding ruling) | |
+| Advance Tariff Ruling | Advance Tariff Ruling (decisão tarifária antecipada) | |
+| VAT (UK) | VAT (imposto sobre valor agregado do Reino Unido) | Glosa na primeira ocorrência |
+| food business operator | operador da empresa alimentar | |
+| prepacked food | alimento pré-embalado | |
+| mandatory particulars | menções obrigatórias | |
+| date of minimum durability ("best before") | data de durabilidade mínima ("consumir de preferência antes de") | |
+| "use by" date | data-limite de consumo ("use by") | |
+| nuts (EU Annex II) | castanhas e nozes (frutos de casca rija) | Termo brasileiro, com o termo da versão portuguesa do regulamento entre parênteses na primeira ocorrência |
+| sesame seeds (EU Annex II) | sementes de gergelim (sésamo) | Igual ao guia dos EUA |
+| tree nuts, crustacean shellfish (US) | castanhas e nozes (tree nuts), crustáceos | |
+| raw produce | hortifrútis crus | |
+| x-height | altura do x | |
+| same field of vision | mesmo campo visual | |
+| principal display panel, information panel | painel principal de exibição, painel de informações | |
+| statement of identity | declaração de identidade | |
+| net quantity of contents | conteúdo líquido | |
+| country of origin marking | indicação do país de origem | |
+| additional 10 percent duty | tributo adicional de 10% | |
+| responsible person | pessoa responsável | |
+| product information file | dossiê de informações do produto | Igual ao lote C |
+| safety substantiation | comprovação de segurança | |
+| facility registration, product listing | registro de instalações, listagem do produto | |
+| serious adverse event reports | relatórios de eventos adversos graves | |
+| fragrance allergen labeling | rotulagem de alérgenos de fragrância | |
+| Prior Notice, PN Confirmation Number | Prior Notice, PN Confirmation Number | Nomes oficiais em inglês ("o Prior Notice") |
+| refusal of admission | recusa de admissão | |
+| mutual recognition arrangement | acordo de reconhecimento mútuo | |
+| foreign halal certificate | certificado halal estrangeiro | |
+| non-halal statement | declaração de que não é halal ("non-halal") | |
+| disclaimer (code, ACE) | código de disclaimer (isenção de declaração) | |
+| country of harvest | país de extração | Madeira |
+| board feet | pés-tábua (board feet) | |
+| Member State | Estado-Membro | |
+| Union database | banco de dados da União | |
+| Directive 2001/83/EC, 2002/46/EC | Diretiva 2001/83/CE, 2002/46/CE | |
+| Regulation (EU) No / (EC) No | Regulamento (UE) nº / (CE) nº | "nº" (Brasil), nunca "n.º" |
+| qualified person | pessoa qualificada | Igual ao lote C |
+| safety features | dispositivos de segurança | |
+| salvager | recuperador (salvager) | 21 CFR 207 |
+| strength, dosage form | concentração, forma farmacêutica | |
+| US agent | agente nos EUA | |
+| proprietary blend | mistura proprietária (proprietary blend) | |
+| structure and function statement | declaração de estrutura e função | |
+| FDA required disclaimer (supplements) | texto exigido, mantido em inglês, com tradução entre parênteses | Texto de rótulo |
