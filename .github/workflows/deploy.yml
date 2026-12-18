@@ -37,3 +37,5 @@ jobs:
             docs/**
             .claude/**
             tests/**
+            scripts/**
+            data/**

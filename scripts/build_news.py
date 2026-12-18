@@ -1,0 +1,262 @@
+#!/usr/bin/env python3
+"""Build the VeriPura news list from data/news.json into index.html and pt-br/index.html.
+
+Usage:
+    python3 scripts/build_news.py            validate, then rewrite the lists
+    python3 scripts/build_news.py --check    validate and compare, never write (exit 1 on any difference)
+    python3 scripts/build_news.py --links    also HEAD/GET every URL and report non-2xx (network, never with --check)
+
+The list sits between <!--news:start--> and <!--news:end--> inside section id="media".
+Standard library only.
+"""
+from __future__ import annotations
+
+import argparse
+import datetime
+import html
+import json
+import re
+import sys
+import urllib.error
+import urllib.request
+from pathlib import Path
+from typing import Any, Sequence
+from urllib.parse import urlsplit
+
+ROOT: Path = Path(__file__).resolve().parent.parent
+DATA_REL: str = "data/news.json"
+GLOSSARY_REL: str = "docs/pt-br-glossary.md"
+PAGES: dict[str, str] = {"en": "index.html", "pt": "pt-br/index.html"}
+START: str = "<!--news:start-->"
+END: str = "<!--news:end-->"
+MAX_ITEMS: int = 6
+KINDS: tuple[str, ...] = ("media", "press", "post")
+FIELDS: tuple[str, ...] = (
+    "id", "date", "kind", "url", "source_en", "source_pt",
+    "title_en", "title_pt", "summary_en", "summary_pt",
+)
+LIMITS: dict[str, int] = {
+    "id": 80, "url": 500, "source_en": 80, "source_pt": 80,
+    "title_en": 100, "title_pt": 100, "summary_en": 220, "summary_pt": 220,
+}
+EN_FORBIDDEN: tuple[str, ...] = (
+    "Hold", "Cleared", "Pass", "Fail", "Approved", "Compliant", "Guaranteed", "Assurance",
+)
+SLUG_RE = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
+
+
+class NewsError(Exception):
+    """Raised for fatal problems (missing files, missing markers, bad glossary)."""
+
+
+def term_to_regex(term: str) -> re.Pattern[str]:
+    """Same matching rules as tests/verify_pt_br.py: trailing * is any ending, N+ is a number."""
+    term = term.strip()
+    if term.endswith("*"):
+        pat = r"\b" + re.escape(term[:-1]) + r"\w*"
+    elif re.fullmatch(r"\d+\+", term):
+        pat = r"(?<!\d)" + re.escape(term)
+    else:
+        pat = r"\b" + r"\s+".join(re.escape(p) for p in term.split()) + r"\b"
+    return re.compile(pat, re.IGNORECASE)
+
+
+def read_glossary_terms(root: Path, block: str) -> list[str]:
+    """Return the '- term' lines of a machine-readable block of the glossary."""
+    path = root / GLOSSARY_REL
+    if not path.is_file():
+        raise NewsError(f"glossary not found: {GLOSSARY_REL}")
+    lines = [ln.strip() for ln in path.read_text(encoding="utf-8").splitlines()]
+    start, end = f"<!-- {block}:start -->", f"<!-- {block}:end -->"
+    if start not in lines or end not in lines:
+        raise NewsError(f"glossary is missing the '{start}' / '{end}' markers")
+    i, j = lines.index(start), lines.index(end)
+    terms = [ln[2:].strip() for ln in lines[i + 1:j] if ln.startswith("- ") and ln[2:].strip()] if j > i else []
+    if not terms:
+        raise NewsError(f"glossary block '{block}' is empty or misordered")
+    return terms
+
+
+def load_items(root: Path) -> Any:
+    """Read data/news.json."""
+    path = root / DATA_REL
+    if not path.is_file():
+        raise NewsError(f"missing {DATA_REL}")
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as exc:
+        raise NewsError(f"{DATA_REL} is not valid JSON: {exc}") from exc
+
+
+def validate(items: Any, pt_terms: Sequence[str]) -> list[str]:
+    """Return a list of error strings (empty when the data is valid)."""
+    errs: list[str] = []
+    if not isinstance(items, list):
+        return [f"{DATA_REL} must be a JSON array"]
+    en_res = [(w, re.compile(r"\b" + re.escape(w) + r"\b", re.IGNORECASE)) for w in EN_FORBIDDEN]
+    pt_res = [(t, term_to_regex(t)) for t in pt_terms]
+    ids: dict[str, int] = {}
+    urls: dict[str, int] = {}
+    prev_date = ""
+    for n, it in enumerate(items):
+        tag = f"item {n}"
+        if not isinstance(it, dict):
+            errs.append(f"{tag}: must be an object")
+            continue
+        if isinstance(it.get("id"), str):
+            tag = f"item {n} ({it['id']})"
+        for k in sorted(set(it) - set(FIELDS)):
+            errs.append(f"{tag}: unknown field '{k}'")
+        ok = True
+        for k in FIELDS:
+            v = it.get(k)
+            if not isinstance(v, str) or not v.strip():
+                errs.append(f"{tag}: field '{k}' is missing or empty")
+                ok = False
+        if not ok:
+            continue
+        for k, mx in LIMITS.items():
+            if len(it[k]) > mx:
+                errs.append(f"{tag}: '{k}' is {len(it[k])} chars, max {mx}")
+        if not SLUG_RE.fullmatch(it["id"]):
+            errs.append(f"{tag}: id must be a lowercase slug")
+        if it["kind"] not in KINDS:
+            errs.append(f"{tag}: kind must be one of {', '.join(KINDS)}")
+        try:
+            d = datetime.date.fromisoformat(it["date"])
+            if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", it["date"]):
+                raise ValueError
+            if prev_date and it["date"] > prev_date:
+                errs.append(f"{tag}: not newest first ({it['date']} after {prev_date})")
+            prev_date = it["date"]
+            del d
+        except ValueError:
+            errs.append(f"{tag}: date '{it['date']}' is not a valid YYYY-MM-DD")
+        parts = urlsplit(it["url"])
+        if parts.scheme != "https" or not parts.netloc or re.search(r"\s", it["url"]):
+            errs.append(f"{tag}: url must be an https URL")
+        if it["id"] in ids:
+            errs.append(f"{tag}: duplicate id (also item {ids[it['id']]})")
+        ids.setdefault(it["id"], n)
+        if it["url"] in urls:
+            errs.append(f"{tag}: duplicate url (also item {urls[it['url']]})")
+        urls.setdefault(it["url"], n)
+        for k in FIELDS:
+            if "\u2014" in it[k] or "\u2013" in it[k]:
+                errs.append(f"{tag}: '{k}' contains an em or en dash")
+        for k in ("title_en", "summary_en"):
+            for w, rx in en_res:
+                if rx.search(it[k]):
+                    errs.append(f"{tag}: '{k}' contains forbidden word '{w}'")
+        for k in ("title_pt", "summary_pt", "source_pt"):
+            for t, rx in pt_res:
+                if rx.search(it[k]):
+                    errs.append(f"{tag}: '{k}' contains forbidden term '{t}'")
+    return errs
+
+
+def render_list(items: Sequence[dict[str, str]], lang: str) -> str:
+    """Render the <li> lines (8 space indent) for the newest MAX_ITEMS items."""
+    suffix = "en" if lang == "en" else "pt"
+    rows: list[str] = []
+    for it in items[:MAX_ITEMS]:
+        rows.append(
+            "      <li><p class=\"src\">{src}</p><h3><a href=\"{url}\" target=\"_blank\" "
+            "rel=\"noopener noreferrer\">{title}</a></h3><p>{summ}</p></li>".format(
+                src=html.escape(it[f"source_{suffix}"], quote=False),
+                url=html.escape(it["url"], quote=True),
+                title=html.escape(it[f"title_{suffix}"], quote=False),
+                summ=html.escape(it[f"summary_{suffix}"], quote=False),
+            )
+        )
+    return "\n".join(rows)
+
+
+def splice(text: str, items: Sequence[dict[str, str]], lang: str, rel: str) -> str:
+    """Replace the content between the news markers; raise NewsError if markers are not usable."""
+    if text.count(START) != 1 or text.count(END) != 1:
+        raise NewsError(f"{rel}: expected exactly one {START} and one {END}")
+    a, b = text.index(START), text.index(END)
+    if b < a:
+        raise NewsError(f"{rel}: {END} comes before {START}")
+    return text[:a + len(START)] + "\n" + render_list(items, lang) + "\n      " + text[b:]
+
+
+def build(root: Path, write: bool) -> tuple[list[str], list[str]]:
+    """Return (errors, changed page paths). Writes only when write is True and there are no errors."""
+    items = load_items(root)
+    errs = validate(items, read_glossary_terms(root, "forbidden") + read_glossary_terms(root, "ptpt"))
+    if errs:
+        return errs, []
+    changed: list[str] = []
+    for lang, rel in PAGES.items():
+        path = root / rel
+        if not path.is_file():
+            raise NewsError(f"missing page {rel}")
+        old = path.read_bytes().decode("utf-8")
+        new = splice(old, items, lang, rel)
+        if new != old:
+            changed.append(rel)
+            if write:
+                path.write_bytes(new.encode("utf-8"))
+    return [], changed
+
+
+def check_links(root: Path) -> list[str]:
+    """Network: request every URL, return problems for non-2xx answers."""
+    problems: list[str] = []
+    for it in load_items(root):
+        url = it["url"]
+        status: str = ""
+        for method in ("HEAD", "GET"):
+            req = urllib.request.Request(url, method=method, headers={"User-Agent": "Mozilla/5.0 (VeriPura news link check)"})
+            try:
+                with urllib.request.urlopen(req, timeout=20) as r:
+                    status = str(r.status)
+                    if 200 <= r.status < 300:
+                        break
+            except urllib.error.HTTPError as exc:
+                status = str(exc.code)
+            except (urllib.error.URLError, OSError) as exc:
+                status = f"error {exc}"
+        if not status.startswith("2"):
+            problems.append(f"{it['id']}: {url} -> {status}")
+    return problems
+
+
+def main(argv: Sequence[str] | None = None) -> int:
+    """CLI entry point."""
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--check", action="store_true", help="validate and compare only, no writes")
+    ap.add_argument("--links", action="store_true", help="also request every URL (not allowed with --check)")
+    ap.add_argument("--root", type=Path, default=ROOT, help=argparse.SUPPRESS)
+    args = ap.parse_args(argv)
+    if args.check and args.links:
+        print("--links cannot be combined with --check", file=sys.stderr)
+        return 2
+    try:
+        errs, changed = build(args.root, write=not args.check)
+        if errs:
+            for e in errs:
+                print(f"ERROR {e}", file=sys.stderr)
+            return 1
+        if args.check:
+            if changed:
+                print("OUT OF DATE (run python3 scripts/build_news.py): " + ", ".join(changed), file=sys.stderr)
+                return 1
+            print("news OK")
+            return 0
+        print("updated: " + ", ".join(changed) if changed else "no changes")
+        if args.links:
+            bad = check_links(args.root)
+            for b in bad:
+                print(f"LINK {b}", file=sys.stderr)
+            return 1 if bad else 0
+        return 0
+    except NewsError as exc:
+        print(f"ERROR {exc}", file=sys.stderr)
+        return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
