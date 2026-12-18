@@ -34,4 +34,6 @@ jobs:
             .deploy-cache.json
             README.md
             STYLE_GUIDE.md
-
+            docs/**
+            .claude/**
+            tests/**
