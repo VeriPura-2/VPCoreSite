@@ -46,6 +46,10 @@
 - [Aviso de privacidade](https://www.veripura.com/pt-br/privacy.html): Como a VeriPura™ trata dados pessoais de contatos e agendamentos: o que coletamos, por quê, com quem compartilhamos, por quanto tempo guardamos e quais são os seus direitos.
 - [VeriPura Food](https://www.veripura.com/pt-br/food.html): O VeriPura Food™ verifica cada documento de embarque com base nas exigências de importação de qualquer destino antes de o contêiner se mover. Com a tecnologia do VeriPura Core.
 - [Estimador de custos para alimentos](https://www.veripura.com/pt-br/food-estimator.html): Estime quanto custam hoje, para a sua equipe, a revisão de documentos, a verificação de rótulos, os códigos tarifários, o retrabalho, as rejeições e os atrasos, e o que o VeriPura Food™ poderia mudar. Seus números, suas premissas.
+- [VeriPura Building Supplies](https://www.veripura.com/pt-br/building-supplies.html): O VeriPura Building Supplies™ verifica documentos de origem, tributos, madeira, trabalho forçado e carbono com base nas exigências do destino antes de os materiais embarcarem.
+- [VeriPura Cosmetics](https://www.veripura.com/pt-br/cosmetics.html): O VeriPura Cosmetics™ verifica fórmulas, rótulos, alegações e registros com base nas exigências de qualquer destino antes de os produtos cosméticos embarcarem.
+- [VeriPura Supplements](https://www.veripura.com/pt-br/supplements.html): O VeriPura Supplements™ verifica ingredientes, limites de dosagem, alegações e certificados com base nas exigências do destino antes de as vitaminas e os suplementos embarcarem.
+- [VeriPura Pharma](https://www.veripura.com/pt-br/pharmaceuticals.html): O VeriPura Pharma™ verifica licenças, certificados de BPF (GMP) e registros de lote e da cadeia de frio com base nas exigências do destino antes de os produtos farmacêuticos embarcarem.
 
 ## Contact and policy
 

@@ -322,3 +322,53 @@ Termos adicionados com `pt-br/food.html`, `pt-br/food-estimator.html` e `pt-br/e
 | tuned for food | ajustado para alimentos | "tuned edition" vira "solução ajustada" (nunca "edição") |
 
 Formato numérico do estimador (`pt-br/estimator.js`): `Intl.NumberFormat('pt-BR')`, por exemplo US$ 25.000, 1.200 e 0,8%. Os códigos de moeda, as taxas e o padrão USD não mudam. O texto enviado no formulário ("Estimativa de custo feita no site...") fica em português. O valor interno `Cost estimate` (campo `asked_about`) fica em inglês.
+
+## 16. Lote C (materiais de construção, cosméticos, suplementos e farmacêuticos)
+
+Termos adicionados com `pt-br/building-supplies.html`, `pt-br/cosmetics.html`, `pt-br/supplements.html` e `pt-br/pharmaceuticals.html`. Todos aguardam a revisão de Thomas. Nomes de órgãos e regimes (FDA, Lacey Act, UFLPA, CBAM, EUDR, CPNP, SCPN, TSCA, EPCIS) mantêm o nome oficial. Não se acrescentam equivalentes brasileiros que não estejam no texto em inglês.
+
+| Inglês | Português | Observação |
+|---|---|---|
+| Discuss a pilot | Conversar sobre um piloto | Botão, formulário e etiqueta do herói |
+| Example. Not yet available. | Exemplo. Ainda não disponível. | |
+| Set up on request | Configurado sob demanda | |
+| Tuned for building supplies | ajustado para materiais de construção | Mesmo padrão do Food: "ajustado para" |
+| GMP | BPF (GMP) na primeira ocorrência da página, depois BPF | "GDP" fica em inglês |
+| Manufacturing and distribution practice | Boas práticas de fabricação e de distribuição | |
+| mill certificate, mill test certificate | certificado de usina, certificado de ensaio de usina | |
+| declaration of performance | declaração de desempenho | |
+| antidumping and countervailing duty orders | ordens de direitos antidumping e compensatórios | "duty" em geral: tributos |
+| trade remedies | medidas de defesa comercial | |
+| forced labor | trabalho forçado | |
+| timber legality | legalidade da madeira | |
+| carbon border rules | regras de carbono nas fronteiras | |
+| landed cost | custo final de chegada | |
+| authorised declarant | declarante autorizado | |
+| veneer | lâmina | |
+| color additive | aditivo corante | |
+| skin care | cuidados com a pele | |
+| claims (cosmetics, supplements) | alegações | |
+| misleading claims | alegações enganosas | |
+| cruelty-free | livre de crueldade animal (cruelty-free) | |
+| product information file | dossiê de informações do produto | |
+| novel food | novo alimento (novel food) | |
+| health claim | alegação de saúde | |
+| structure and function claims | alegações de estrutura e função | |
+| dietary supplement | suplemento dietético | "food supplement": suplemento alimentar |
+| certificate of analysis | certificado de análise | |
+| qualified person | pessoa qualificada | |
+| active ingredient, active substance | princípio ativo, substância ativa | |
+| falsified, substandard | falsificado, de qualidade inferior | |
+| marketing authorisation | autorização de comercialização | |
+| controlled substances | substâncias controladas | |
+| serialization | serialização | |
+| temperature log | registro de temperatura | |
+| written confirmation | confirmação escrita | |
+| Quality assurance (rota) | Qualidade (QA) | Igual à seção 10 |
+| Origin Check, CBAM Data Check, Lacey Act Declaration Check | Verificação de origem, Verificação de dados do CBAM, Verificação da declaração do Lacey Act | Ferramentas de exemplo (ainda não disponíveis), traduzidas |
+| Formula Check, Label and Claims Check, Registration Check | Verificação de fórmula, Verificação de rótulo e alegações, Verificação de registro | Idem |
+| Claims Check, Certificate of Analysis Check, Organic certificate checks | Verificação de alegações, Verificação de certificado de análise, Verificação de certificados orgânicos | Idem |
+| GMP Certificate Check, Serialization Data Check, Shipment Dossier Check | Verificação de certificado de BPF, Verificação de dados de serialização, Verificação do dossiê do embarque | Idem |
+| Stat figures | 20,56%, 1.182, 1º jan. 2026, 50,4 mi, US$ 65 mi, 10,5% | Formato brasileiro nos números em destaque |
+| Importer or distributor, Manufacturer, Exporter, Brand or manufacturer | Importador ou distribuidor, Fabricante, Exportador, Marca ou fabricante | Valores enviados ficam em inglês |
+| Industry labels in breadcrumbs | Materiais de construção, Cosméticos, Vitaminas e suplementos, Produtos farmacêuticos | Seção 10 |

@@ -1,6 +1,7 @@
 """Unit tests for tests/verify_pt_br.py (fixtures) plus integration tests on the real repo."""
 from __future__ import annotations
 
+import json
 import os
 import re
 import sys
@@ -70,7 +71,7 @@ VALID_PT = """<!DOCTYPE html>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","url":"https://www.veripura.com/pt-br/a.html","name":"Uma página","inLanguage":"pt-BR"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://www.veripura.com/pt-br/a.html"}]}]}</script>
 </head>
 <body>
-<nav class="nav" aria-label="Main"><div class="nav-right"><div class="lang-switch" role="group" aria-label="Idioma"><a href="../a.html" data-lang-switch="en" hreflang="en" lang="en">EN</a><a href="a.html" data-lang-switch="pt-BR" hreflang="pt-BR" lang="pt-BR" aria-current="true">PT</a></div></div></nav>
+<nav class="nav" aria-label="Principal"><div class="nav-right"><div class="lang-switch" role="group" aria-label="Idioma"><a href="../a.html" data-lang-switch="en" hreflang="en" lang="en">EN</a><a href="a.html" data-lang-switch="pt-BR" hreflang="pt-BR" lang="pt-BR" aria-current="true">PT</a></div></div></nav>
 <section id="one"><h2>Título.</h2><p>Texto.</p></section>
 <section id="contact"><form id="form" action="https://formspree.io/f/xvkzqnzr" method="POST"><input type="hidden" name="language" value="pt-BR"><input name="name"><button type="submit">Enviar</button></form></section>
 <footer><a href="#one">Topo</a></footer>
@@ -455,6 +456,20 @@ class TestFixtures(FixtureCase):
                 '<title>Uma página</title>\n<style>a{}</style>\n<meta charset="UTF-8">')
         self.assertFalse(v.check_charset_first(self.tmp, FIX_PAIR).ok)
 
+    def test_english_aria_label_fails(self) -> None:  # C1
+        for label in ("Main", "Breadcrumb", "Close", "Menu", "Navigation", "Toggle"):
+            build_fixture(self.tmp)
+            self.pt('aria-label="Principal"', 'aria-label="%s"' % label)
+            r = v.check_aria_labels(self.tmp, "pt-br/a.html")
+            self.assertFalse(r.ok, label)
+            self.assertIn(label, self.text(r))
+
+    def test_translated_aria_label_passes(self) -> None:  # C2
+        self.pt('aria-label="Principal"', 'aria-label="Trilha de navegação"')
+        self.assertTrue(v.check_aria_labels(self.tmp, "pt-br/a.html").ok)
+        results = v.run_all(self.tmp, [FIX_PAIR])
+        self.assertTrue(all(r.ok for r in results if r.check == "aria_labels"))
+
     def test_missing_pt_file(self) -> None:  # V45
         os.remove(self.tmp / "pt-br/a.html")
         results = v.run_all(self.tmp, [FIX_PAIR])
@@ -600,6 +615,65 @@ class TestRealRepo(unittest.TestCase):
     def test_real_repo_pt_form_hidden_language(self) -> None:  # B12
         self.assertIn('<input type="hidden" name="language" value="en">', self.read("food.html"))
         self.assertIn('<input type="hidden" name="language" value="pt-BR">', self.read("pt-br/food.html"))
+
+    # ---- batch C (building-supplies, cosmetics, supplements, pharmaceuticals)
+
+    C_NAMES = ("building-supplies.html", "cosmetics.html", "supplements.html", "pharmaceuticals.html")
+
+    def test_real_repo_batch_c_registered(self) -> None:  # C3
+        for name in self.C_NAMES:
+            self.assertIn(name, [p.en for p in v.PAIRS], name)
+            self.assertIn("https://www.veripura.com/pt-br/" + name, self.read("sitemap.xml"), name)
+            self.assertIn("https://www.veripura.com/pt-br/" + name, self.read("llms.txt"), name)
+
+    def test_real_repo_batch_c_code_block_identical(self) -> None:  # C4
+        pat = re.compile(r"<pre><code>.*?</code></pre>", re.DOTALL)
+        for name in self.C_NAMES:
+            self.assertEqual(pat.search(self.read(name)).group(0), pat.search(self.read("pt-br/" + name)).group(0), name)
+
+    def test_real_repo_batch_c_role_option_values_english(self) -> None:  # C5
+        for name in self.C_NAMES:
+            en = re.findall(r"<option>([^<]*)</option>", self.read(name))
+            pt = re.findall(r'<option value="([^"]*)"[^>]*>', self.read("pt-br/" + name))
+            self.assertEqual([t.strip() for t in en], pt, name)
+
+    def test_real_repo_batch_c_form_fields(self) -> None:  # C6
+        for name in self.C_NAMES:
+            self.assertIn('<input type="hidden" name="language" value="en">', self.read(name), name)
+            pt = self.read("pt-br/" + name)
+            self.assertIn('<input type="hidden" name="language" value="pt-BR">', pt, name)
+            self.assertRegex(pt, r'name="_subject" value="New enquiry from veripura\.com/pt-br \([A-Za-z ]+\)"')
+
+    def test_real_repo_no_stale_batch_c_fallback_links(self) -> None:  # C7
+        for pt_file in sorted((v.ROOT / "pt-br").glob("*.html")):
+            body = re.sub(r'<a href="\.\./[a-z-]+\.html" data-lang-switch="en"[^>]*>', "", pt_file.read_text(encoding="utf-8"))
+            for name in self.C_NAMES:
+                self.assertNotIn('href="../' + name, body, pt_file.name)
+
+    def test_real_repo_no_english_aria_labels_in_pt(self) -> None:  # C8
+        for pt_file in sorted((v.ROOT / "pt-br").glob("*.html")):
+            r = v.check_aria_labels(v.ROOT, pt_file.relative_to(v.ROOT).as_posix())
+            self.assertTrue(r.ok, r.messages)
+
+    def test_real_repo_batch_c_cta_and_example_tag(self) -> None:  # C9
+        for name in self.C_NAMES:
+            pt = self.read("pt-br/" + name)
+            self.assertIn(">Conversar sobre um piloto</a>", pt, name)
+            self.assertNotIn("Discuss a pilot", pt, name)
+            self.assertNotIn("Free trial", pt, name)
+
+    def test_real_repo_batch_c_faq_schema_matches_visible(self) -> None:  # C10
+        import html as _html
+        for name in self.C_NAMES:
+            pt = self.read("pt-br/" + name)
+            visible = re.findall(r"<details><summary>(.*?)</summary><p>(.*?)</p></details>", pt, re.S)
+            ld = json.loads(re.search(r'<script type="application/ld\+json" id="seo-ld">(.*?)</script>', pt, re.S).group(1))
+            faq = [n for n in ld["@graph"] if n["@type"] == "FAQPage"][0]["mainEntity"]
+            self.assertEqual(
+                [(_html.unescape(q), _html.unescape(a)) for q, a in visible],
+                [(e["name"], e["acceptedAnswer"]["text"]) for e in faq],
+                name,
+            )
 
 
 if __name__ == "__main__":

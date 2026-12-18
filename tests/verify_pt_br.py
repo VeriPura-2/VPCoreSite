@@ -45,7 +45,14 @@ PAIRS: tuple[Pair, ...] = (
     Pair("privacy.html", "pt-br/privacy.html", "https://www.veripura.com/privacy.html", "https://www.veripura.com/pt-br/privacy.html"),
     Pair("food.html", "pt-br/food.html", "https://www.veripura.com/food.html", "https://www.veripura.com/pt-br/food.html"),
     Pair("food-estimator.html", "pt-br/food-estimator.html", "https://www.veripura.com/food-estimator.html", "https://www.veripura.com/pt-br/food-estimator.html"),
+    Pair("building-supplies.html", "pt-br/building-supplies.html", "https://www.veripura.com/building-supplies.html", "https://www.veripura.com/pt-br/building-supplies.html"),
+    Pair("cosmetics.html", "pt-br/cosmetics.html", "https://www.veripura.com/cosmetics.html", "https://www.veripura.com/pt-br/cosmetics.html"),
+    Pair("supplements.html", "pt-br/supplements.html", "https://www.veripura.com/supplements.html", "https://www.veripura.com/pt-br/supplements.html"),
+    Pair("pharmaceuticals.html", "pt-br/pharmaceuticals.html", "https://www.veripura.com/pharmaceuticals.html", "https://www.veripura.com/pt-br/pharmaceuticals.html"),
 )
+
+# aria-label values that are English UI words. They must not survive in a PT page.
+ENGLISH_ARIA_LABELS: frozenset[str] = frozenset({"main", "breadcrumb", "close", "menu", "navigation", "toggle"})
 
 
 @dataclass
@@ -487,6 +494,17 @@ def check_internal_links(root: Path, page: Page, pairs: Sequence[Pair]) -> Check
     return _result("internal_links", page.rel, errs)
 
 
+def check_aria_labels(root: Path, rel: str) -> CheckResult:
+    """Fail if any aria-label value in a PT page is one of ENGLISH_ARIA_LABELS (case-insensitive, whole value)."""
+    text = (root / rel).read_text(encoding="utf-8")
+    errors = [
+        f"line {_line_of(text, m.start())}: aria-label=\"{m.group(1)}\" is English"
+        for m in re.finditer(r'aria-label="([^"]*)"', text)
+        if m.group(1).strip().lower() in ENGLISH_ARIA_LABELS
+    ]
+    return _result("aria_labels", rel, errors, "aria-labels translated")
+
+
 def check_tag_balance(root: Path, rel: str) -> CheckResult:
     """Feed the file to _BalanceChecker; fail with its errors."""
     c = _BalanceChecker()
@@ -772,6 +790,7 @@ def run_all(root: Path = ROOT, pairs: Sequence[Pair] = PAIRS) -> list[CheckResul
         add("forbidden", pt, lambda p=pair: check_forbidden_words(root, p.pt, read_glossary_terms(root, "forbidden"), "forbidden"))
         add("ptpt", pt, lambda p=pair: check_forbidden_words(root, p.pt, read_glossary_terms(root, "ptpt"), "ptpt"))
         add("internal_links", pt, lambda p=pair: check_internal_links(root, load_page(root, p.pt), pairs))
+        add("aria_labels", pt, lambda p=pair: check_aria_labels(root, p.pt))
         add("tag_balance", pt, lambda p=pair: check_tag_balance(root, p.pt))
         add("parity", pt, lambda p=pair: check_parity(root, p))
         add("translated_meta", pt, lambda p=pair: check_translated_meta(root, p))
