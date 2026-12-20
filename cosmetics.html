@@ -540,6 +540,43 @@ table.trail tbody tr:last-child td{border-bottom:0}
     capture_pageview: true,
     capture_pageleave: true
   });
+  document.addEventListener('click', function(e) {
+    var cal = e.target.closest('a[href*="calendar.app.google"]');
+    if (cal) {
+      posthog.capture('book_call_clicked', { href: cal.href, page: location.pathname });
+      return;
+    }
+    var cta = e.target.closest('.btn-solid, .btn-ghost, [data-interest]');
+    if (cta && cta.type !== 'submit') {
+      posthog.capture('cta_clicked', {
+        label: (cta.textContent || '').trim().slice(0, 80),
+        interest: cta.getAttribute('data-interest') || undefined,
+        href: cta.getAttribute('href') || undefined,
+        page: location.pathname
+      });
+    }
+  });
+  document.addEventListener('submit', function(e) {
+    var form = e.target;
+    if (!form || form.id !== 'form' || !form.checkValidity()) return;
+    var email = (form.querySelector('[name="email"]') || {}).value || '';
+    var name = (form.querySelector('[name="name"]') || {}).value || '';
+    var company = (form.querySelector('[name="company"]') || {}).value || '';
+    var interest = (form.querySelector('[name="interest"]') || {}).value || '';
+    var industry = (form.querySelector('[name="industry"]') || {}).value || '';
+    if (email) {
+      posthog.identify(email.trim().toLowerCase(), {
+        email: email.trim().toLowerCase(),
+        name: name.trim() || undefined,
+        company: company.trim() || undefined
+      });
+    }
+    posthog.capture('pilot_form_submitted', {
+      interest: interest || undefined,
+      industry: industry || undefined,
+      page: location.pathname
+    });
+  });
 </script>
 </head>
 <body>
