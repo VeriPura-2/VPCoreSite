@@ -1,5 +1,53 @@
 [
   {
+    "id": "ravelalpha-iota-trade-compliance",
+    "date": "2026-11-28",
+    "kind": "media",
+    "url": "https://ravelalpha.com/iota-veripura-ai-agents-global-trade-compliance/",
+    "source_en": "Article, RavelAlpha",
+    "source_pt": "Artigo, RavelAlpha",
+    "title_en": "RavelAlpha looks at VeriPura's trade document checks",
+    "title_pt": "RavelAlpha analisa a verificação de documentos da VeriPura",
+    "summary_en": "A profile of VeriPura Core, its 70+ specialist agents and its use of IOTA, with a note on what the Brazil to UK beef document test has not yet shown publicly.",
+    "summary_pt": "Um perfil do VeriPura Core, com mais de 70 agentes especializados e uso da IOTA, e o que o teste com documentos de carne bovina do Brasil ao Reino Unido ainda não mostrou."
+  },
+  {
+    "id": "iota-news-supply-chain-checks",
+    "date": "2026-11-24",
+    "kind": "media",
+    "url": "https://iota.news/veripura-iota-ki-lieferketten-compliance/",
+    "source_en": "Article, IOTA News (in German)",
+    "source_pt": "Artigo, IOTA News (em alemão)",
+    "title_en": "IOTA News on AI and blockchain in supply chain checks",
+    "title_pt": "IOTA News: IA e blockchain na verificação da cadeia de suprimentos",
+    "summary_en": "How VeriPura reviews trade documents before shipping, where IOTA fits in, and which questions about live use remain open.",
+    "summary_pt": "Como a VeriPura verifica documentos comerciais antes do embarque, onde a IOTA entra e quais perguntas sobre o uso em produção seguem em aberto."
+  },
+  {
+    "id": "nia-space-f-batch-7-demo-day",
+    "date": "2026-09-09",
+    "kind": "media",
+    "url": "https://www.nia.or.th/space-f-batch-7-incubatordemoday-4sep-2026",
+    "source_en": "Event report, NIA Thailand (in Thai)",
+    "source_pt": "Cobertura de evento, NIA Tailândia (em tailandês)",
+    "title_en": "SPACE-F Batch 7 Incubator Demo Day",
+    "title_pt": "Demo Day da incubadora SPACE-F Batch 7",
+    "summary_en": "Thailand's National Innovation Agency reports on the demo day at Vitafoods Asia 2026 and lists VeriPura among the ten start-ups that took part.",
+    "summary_pt": "A Agência Nacional de Inovação da Tailândia relata o demo day na Vitafoods Asia 2026 e cita a VeriPura entre as dez startups participantes."
+  },
+  {
+    "id": "vir-space-f-batch-7-launch",
+    "date": "2026-05-02",
+    "kind": "media",
+    "url": "https://vir.com.vn/thailand-launches-space-f-food-tech-accelerator-batch-7-151839.html",
+    "source_en": "Newswire release, Vietnam Investment Review",
+    "source_pt": "Comunicado à imprensa, Vietnam Investment Review",
+    "title_en": "Thailand opens the seventh SPACE-F batch",
+    "title_pt": "Tailândia abre a sétima turma do SPACE-F",
+    "summary_en": "Release on the SPACE-F Batch 7 launch, listing VeriPura for document management and product traceability in food exports to Europe.",
+    "summary_pt": "Comunicado sobre o lançamento do SPACE-F Batch 7, que cita a VeriPura pela gestão de documentos e rastreabilidade de produtos na exportação de alimentos para a Europa."
+  },
+  {
     "id": "space-f-batch-7-announcement",
     "date": "2026-04-24",
     "kind": "post",
@@ -22,5 +70,17 @@
     "title_pt": "Turma do SPACE-F Batch 7",
     "summary_en": "VeriPura in the SPACE-F Batch 7 cohort, Thailand's FoodTech incubator and accelerator powered by NIA, Thai Union, and Mahidol University.",
     "summary_pt": "A VeriPura na turma do SPACE-F Batch 7, incubadora e aceleradora de FoodTech da Tailândia, com o apoio da NIA, da Thai Union e da Universidade Mahidol."
+  },
+  {
+    "id": "biojournaal-veripura-start",
+    "date": "2025-04-08",
+    "kind": "media",
+    "url": "https://www.biojournaal.nl/article/9721741/blockchain-platform-veripura-opgestart/",
+    "source_en": "Article, BioJournaal (in Dutch)",
+    "source_pt": "Artigo, BioJournaal (em holandês)",
+    "title_en": "BioJournaal on the early days of VeriPura",
+    "title_pt": "BioJournaal conta o início da VeriPura",
+    "summary_en": "Dutch organic trade news on Onno Stienen's idea for food traceability on a blockchain, and John Wotherspoon joining as strategic adviser.",
+    "summary_pt": "O portal holandês do setor orgânico apresenta a ideia de Onno Stienen para rastrear alimentos em blockchain e a chegada de John Wotherspoon como consultor estratégico."
   }
 ]
