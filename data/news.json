@@ -1,5 +1,174 @@
 [
   {
+    "id": "british-lamb-french-border",
+    "date": "2026-12-20",
+    "kind": "media",
+    "url": "https://www.farminguk.com/news/british-lamb-faces-destruction-days-before-christmas-in-french-border-row_69674.html",
+    "source_en": "FarmingUK",
+    "source_pt": "FarmingUK (em inglês)",
+    "title_en": "British lamb faces destruction after French border refusal",
+    "title_pt": "Cordeiro britânico pode ser destruído após recusa na França",
+    "summary_en": "Inspectors reported wool and faecal contamination on carcases. The sheep industry body asks for rejected loads to be allowed to return.",
+    "summary_pt": "Inspetores relataram contaminação por lã e fezes nas carcaças. A entidade do setor ovino pede que cargas rejeitadas possam voltar ao Reino Unido.",
+    "topics": [
+      "rejections"
+    ],
+    "industries": [
+      "food"
+    ]
+  },
+  {
+    "id": "poland-timber-origin-arrests",
+    "date": "2026-12-16",
+    "kind": "media",
+    "url": "https://tvpworld.com/97077255/poland-arrests-two-in-45m-russian-timber-sanctions-scheme",
+    "source_en": "TVP World, Poland",
+    "source_pt": "TVP World, Polônia (em inglês)",
+    "title_en": "Two arrested in Poland over suspected false-origin timber",
+    "title_pt": "Polônia prende dois por suspeita de origem falsa de madeira",
+    "summary_en": "Investigators suspect documents naming Kazakhstan were used to hide Russian and Belarusian wood worth nearly €45 million.",
+    "summary_pt": "Investigadores suspeitam que documentos indicando o Cazaquistão ocultaram madeira russa e bielorrussa no valor de quase € 45 milhões.",
+    "topics": [
+      "fraud",
+      "traceability"
+    ],
+    "industries": [
+      "building-supplies"
+    ]
+  },
+  {
+    "id": "eudr-repositories-open",
+    "date": "2026-12-11",
+    "kind": "media",
+    "url": "https://environment.ec.europa.eu/news/commission-opens-new-eudr-repositories-help-firms-prepare-2026-12-11_en",
+    "source_en": "European Commission",
+    "source_pt": "Comissão Europeia (em inglês)",
+    "title_en": "EU deforestation rules apply from 30 December 2026",
+    "title_pt": "Regras da UE contra o desmatamento valem a partir de 30/12/2026",
+    "summary_en": "The Commission opened reference databases for companies. The rules cover wood, cattle, cocoa, coffee, palm oil, rubber and soy.",
+    "summary_pt": "A Comissão abriu bancos de dados de referência para empresas. As regras abrangem madeira, gado, cacau, café, óleo de palma, borracha e soja.",
+    "topics": [
+      "regulations",
+      "traceability"
+    ],
+    "industries": [
+      "building-supplies",
+      "food"
+    ]
+  },
+  {
+    "id": "saudi-food-blocked-q3-2026",
+    "date": "2026-12-10",
+    "kind": "media",
+    "url": "https://www.arabnews.pk/saudi-arabia/saudi-food-authority-prevents-entry-of-more-than-1247-tonnes-of-contaminated-food-3009627",
+    "source_en": "Arab News",
+    "source_pt": "Arab News (em inglês)",
+    "title_en": "Saudi Arabia stops 1,247 tonnes of food at its borders",
+    "title_pt": "Arábia Saudita barra 1.247 toneladas de alimentos na fronteira",
+    "summary_en": "Checks in the third quarter of 2026 found contamination, including salmonella and listeria, and high microbial counts in processed poultry.",
+    "summary_pt": "Verificações no terceiro trimestre de 2026 encontraram contaminação, incluindo salmonela e listeria, e contagem microbiana elevada em aves processadas.",
+    "topics": [
+      "rejections"
+    ],
+    "industries": [
+      "food"
+    ]
+  },
+  {
+    "id": "malta-animal-products-rejected",
+    "date": "2026-12-09",
+    "kind": "media",
+    "url": "https://newsbook.com.mt/en/17-imported-animal-product-consignments-rejected-over-three-years/",
+    "source_en": "Newsbook, Malta",
+    "source_pt": "Newsbook, Malta (em inglês)",
+    "title_en": "Malta turned away 17 consignments of animal products",
+    "title_pt": "Malta rejeitou 17 remessas de produtos de origem animal",
+    "summary_en": "Figures for 2024 to 2026 given in Parliament. The reasons were mainly problems in document, identity or physical checks, and laboratory results.",
+    "summary_pt": "Dados de 2024 a 2026 apresentados ao Parlamento. Os motivos foram sobretudo problemas em verificações documentais, de identidade ou físicas e resultados de laboratório.",
+    "topics": [
+      "rejections"
+    ],
+    "industries": [
+      "food"
+    ]
+  },
+  {
+    "id": "rio-counterfeit-perfumes",
+    "date": "2026-12-09",
+    "kind": "media",
+    "url": "https://diariodorio.com/destaque/2026/12/09/receita-apreende-carga-de-perfumes-falsificados-avaliada-em-rs-40-milhoes-no-porto-do-rio.html",
+    "source_en": "Diário do Rio, Brazil (in Portuguese)",
+    "source_pt": "Diário do Rio",
+    "title_en": "Counterfeit perfumes seized at the Port of Rio",
+    "title_pt": "Perfumes falsificados são apreendidos no Porto do Rio",
+    "summary_en": "Brazilian customs seized about 285,000 perfumes in three containers from China, valued at around R$ 40 million.",
+    "summary_pt": "A Receita Federal apreendeu cerca de 285 mil perfumes em três contêineres vindos da China, avaliados em cerca de R$ 40 milhões.",
+    "topics": [
+      "fraud",
+      "rejections"
+    ],
+    "industries": [
+      "cosmetics"
+    ]
+  },
+  {
+    "id": "mexico-cattle-crossing-halted",
+    "date": "2026-12-08",
+    "kind": "media",
+    "url": "https://www.thecattlesite.com/news/mexico-suspends-cattle-exports-at-agua-prieta-crossing",
+    "source_en": "The Cattle Site",
+    "source_pt": "The Cattle Site (em inglês)",
+    "title_en": "Mexico suspends cattle exports at a US border crossing",
+    "title_pt": "México suspende exportação de gado em posto na fronteira com os EUA",
+    "summary_en": "Inspectors at Agua Prieta found mouth lesions in a calf. Cattle at the station were sent back while samples were tested.",
+    "summary_pt": "Inspetores em Agua Prieta encontraram lesões na boca de um bezerro. O gado no posto foi devolvido enquanto as amostras eram analisadas.",
+    "topics": [
+      "rejections"
+    ],
+    "industries": [
+      "live-animals"
+    ]
+  },
+  {
+    "id": "nigeria-apapa-hidden-medicines",
+    "date": "2026-12-03",
+    "kind": "media",
+    "url": "https://pmnewsnigeria.com/2026/12/03/nafdac-busts-drug-smugglers-finds-massive-haul-in-torchlight-container/",
+    "source_en": "P.M. News, Nigeria",
+    "source_pt": "P.M. News, Nigéria (em inglês)",
+    "title_en": "Medicines found in a container declared as torches",
+    "title_pt": "Medicamentos em contêiner declarado como lanternas",
+    "summary_en": "Nigeria's regulator stopped a 40-foot container at Apapa Port. It says the import documents and its own certificate were not presented.",
+    "summary_pt": "A agência reguladora da Nigéria reteve um contêiner de 40 pés no porto de Apapa. Segundo ela, os documentos de importação e o certificado exigido não foram apresentados.",
+    "topics": [
+      "fraud",
+      "rejections"
+    ],
+    "industries": [
+      "pharmaceuticals"
+    ]
+  },
+  {
+    "id": "nigeria-lekki-tomato-paste",
+    "date": "2026-12-02",
+    "kind": "media",
+    "url": "https://nannews.ng/customs-hands-over-n198-6m-unregistered-tomato-paste-to-nafdac/",
+    "source_en": "News Agency of Nigeria",
+    "source_pt": "News Agency of Nigeria (em inglês)",
+    "title_en": "Tomato paste seized at Lekki Port in Lagos",
+    "title_pt": "Extrato de tomate apreendido no porto de Lekki, em Lagos",
+    "summary_en": "Customs cites false declarations. The registration number matched no listed product, and the maker was hard to trace.",
+    "summary_pt": "A aduana cita declarações falsas. O número de registro não correspondia a nenhum produto cadastrado, e foi difícil rastrear o fabricante.",
+    "topics": [
+      "fraud",
+      "rejections",
+      "traceability"
+    ],
+    "industries": [
+      "food"
+    ]
+  },
+  {
     "id": "ravelalpha-iota-trade-compliance",
     "date": "2026-11-28",
     "kind": "media",
@@ -16,6 +185,25 @@
     "industries": []
   },
   {
+    "id": "olaf-opson-illicit-food",
+    "date": "2026-11-25",
+    "kind": "media",
+    "url": "https://anti-fraud.ec.europa.eu/media-corner/news/opson-xv-over-173-tonnes-illicit-food-seized-olaf-led-operation-2026-11-25_en",
+    "source_en": "European Anti-Fraud Office (OLAF)",
+    "source_pt": "Organismo Europeu de Luta Antifraude (OLAF, em inglês)",
+    "title_en": "EU customs seize 173 tonnes of illicit food",
+    "title_pt": "Aduanas da UE apreendem 173 toneladas de alimentos ilícitos",
+    "summary_en": "An operation led by the EU anti-fraud office covered meat, seafood, dairy, spices and food supplements, plus counterfeit seasonings.",
+    "summary_pt": "Operação coordenada pelo órgão antifraude da UE abrangeu carnes, pescados, laticínios, especiarias e suplementos alimentares, além de temperos falsificados.",
+    "topics": [
+      "fraud"
+    ],
+    "industries": [
+      "food",
+      "supplements"
+    ]
+  },
+  {
     "id": "iota-news-supply-chain-checks",
     "date": "2026-11-24",
     "kind": "media",
@@ -30,6 +218,43 @@
       "about"
     ],
     "industries": []
+  },
+  {
+    "id": "uk-eu-sps-agreement",
+    "date": "2026-11-23",
+    "kind": "media",
+    "url": "https://www.foodnavigator.com/Article/2026/11/23/how-will-the-sps-agreement-impact-food-and-drink/",
+    "source_en": "FoodNavigator",
+    "source_pt": "FoodNavigator (em inglês)",
+    "title_en": "What the UK and EU food trade agreement changes",
+    "title_pt": "O que muda com o acordo de alimentos entre Reino Unido e UE",
+    "summary_en": "From 1 March 2028 most health and plant certificates between Great Britain and the EU are due to end, and UK food firms will follow EU rules.",
+    "summary_pt": "A partir de 1º de março de 2028, a maioria dos certificados sanitários e fitossanitários entre a Grã-Bretanha e a UE deve acabar, e o Reino Unido seguirá regras da UE.",
+    "topics": [
+      "regulations"
+    ],
+    "industries": [
+      "food"
+    ]
+  },
+  {
+    "id": "uk-pasta-calais-date-error",
+    "date": "2026-11-15",
+    "kind": "media",
+    "url": "https://www.aol.co.uk/articles/pasta-pies-paperwork-errors-reality-090418000.html",
+    "source_en": "The Guardian, via AOL",
+    "source_pt": "The Guardian, via AOL (em inglês)",
+    "title_en": "A wrong date takes pasta off a lorry at Calais",
+    "title_pt": "Data errada tira massa de um caminhão em Calais",
+    "summary_en": "A health certificate showed that day's date instead of the use-by date, so part of a UK food load was removed at the Eurotunnel terminal.",
+    "summary_pt": "Um certificado sanitário trazia a data do dia em vez da data de validade, e parte de uma carga britânica de alimentos foi retirada no terminal do Eurotúnel.",
+    "topics": [
+      "rejections",
+      "regulations"
+    ],
+    "industries": [
+      "food"
+    ]
   },
   {
     "id": "space-f-batch-7-announcement",
