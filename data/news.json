@@ -57,6 +57,25 @@
     ]
   },
   {
+    "id": "nigeria-controlled-medicines-tracking",
+    "date": "2026-12-14",
+    "kind": "media",
+    "url": "https://guardian.ng/news/nafdac-begins-mandatory-tracking-of-narcotics-controlled-medicines-jan-1",
+    "source_en": "The Guardian Nigeria",
+    "source_pt": "The Guardian Nigeria (em inglês)",
+    "title_en": "Nigeria to require tracking of controlled medicines",
+    "title_pt": "Nigéria vai exigir rastreio de medicamentos controlados",
+    "summary_en": "From 1 January 2027, each pack needs a 2D barcode with a unique serial number. The rule covers manufacturers and importers.",
+    "summary_pt": "A partir de 1º de janeiro de 2027, cada embalagem precisa de um código 2D com número de série único. A regra vale para fabricantes e importadores.",
+    "topics": [
+      "traceability",
+      "regulations"
+    ],
+    "industries": [
+      "pharmaceuticals"
+    ]
+  },
+  {
     "id": "china-seven-brazil-meat-plants",
     "date": "2026-12-13",
     "kind": "media",
@@ -114,6 +133,24 @@
     ]
   },
   {
+    "id": "china-food-rejections-october-2026",
+    "date": "2026-12-11",
+    "kind": "media",
+    "url": "https://food.chemlinked.com/news/food-news/2026-china-customs-rejection-data-629-batches-of-imported-food-in-january",
+    "source_en": "ChemLinked",
+    "source_pt": "ChemLinked (em inglês)",
+    "title_en": "China refused 335 batches of imported food in October",
+    "title_pt": "China recusou 335 lotes de alimentos importados em outubro",
+    "summary_en": "Labelling faults accounted for 68 batches. In another 58, the cargo did not match its certificate. Brazil had 20 batches refused, mainly meat.",
+    "summary_pt": "Falhas de rotulagem responderam por 68 lotes. Em outros 58, a carga não correspondia ao certificado. O Brasil teve 20 lotes recusados, sobretudo carne.",
+    "topics": [
+      "rejections"
+    ],
+    "industries": [
+      "food"
+    ]
+  },
+  {
     "id": "saudi-food-blocked-q3-2026",
     "date": "2026-12-10",
     "kind": "media",
@@ -128,6 +165,28 @@
       "rejections"
     ],
     "industries": [
+      "food"
+    ]
+  },
+  {
+    "id": "indonesia-china-products-seized",
+    "date": "2026-12-10",
+    "kind": "media",
+    "url": "https://www.jawapos.com/jabodetabek/2612100411/bpom-ungkap-4-gudang-ilegal-obat-dan-kosmetik-di-jakut-produk-dari-tiongkok?page=all",
+    "source_en": "Jawa Pos, Indonesia (in Indonesian)",
+    "source_pt": "Jawa Pos, Indonésia (em indonésio)",
+    "title_en": "Indonesia seizes about 904,000 products from China",
+    "title_pt": "Indonésia apreende cerca de 904 mil produtos da China",
+    "summary_en": "Cosmetics, supplements, medicines and food entered without import documents, the regulator says. Some items are suspected counterfeits.",
+    "summary_pt": "Cosméticos, suplementos, medicamentos e alimentos entraram sem documentos de importação, diz a agência reguladora. Há suspeita de falsificação em parte dos itens.",
+    "topics": [
+      "fraud",
+      "regulations"
+    ],
+    "industries": [
+      "cosmetics",
+      "supplements",
+      "pharmaceuticals",
       "food"
     ]
   },
@@ -459,6 +518,43 @@
     ]
   },
   {
+    "id": "pakistan-medicine-barcode-tracking",
+    "date": "2026-11-09",
+    "kind": "media",
+    "url": "https://propakistani.pk/2026/11/09/new-govt-app-lets-you-check-if-medicines-are-genuine-and-verify-prices/",
+    "source_en": "ProPakistani",
+    "source_pt": "ProPakistani (em inglês)",
+    "title_en": "Pakistan starts a medicine tracking system",
+    "title_pt": "Paquistão inicia sistema de rastreio de medicamentos",
+    "summary_en": "The system has been running since 9 October 2026. People can scan a 2D barcode on the pack to check whether a medicine is genuine.",
+    "summary_pt": "O sistema funciona desde 9 de outubro de 2026. O consumidor pode ler um código 2D na embalagem para verificar se o medicamento é autêntico.",
+    "topics": [
+      "traceability"
+    ],
+    "industries": [
+      "pharmaceuticals"
+    ]
+  },
+  {
+    "id": "eu-recycled-food-packaging-imports",
+    "date": "2026-11-04",
+    "kind": "media",
+    "url": "https://www.food-safety.com/articles/11988-eu-tightens-recycled-food-packaging-requirements-authorizes-four-new-food-contact-substances",
+    "source_en": "Food Safety Magazine",
+    "source_pt": "Food Safety Magazine (em inglês)",
+    "title_en": "EU tightens rules on recycled plastic food packaging",
+    "title_pt": "UE endurece regras para embalagens de alimentos com plástico reciclado",
+    "summary_en": "Importers of certain recycled plastics must show compliance declarations to customs before the goods are released in the EU.",
+    "summary_pt": "Importadores de certos plásticos reciclados devem apresentar declarações de cumprimento à aduana antes do desembaraço na UE.",
+    "topics": [
+      "regulations",
+      "traceability"
+    ],
+    "industries": [
+      "food"
+    ]
+  },
+  {
     "id": "russia-beans-missing-declaration",
     "date": "2026-11-03",
     "kind": "media",
@@ -626,6 +722,62 @@
     ]
   },
   {
+    "id": "indonesia-halal-deadline-2028",
+    "date": "2026-10-20",
+    "kind": "media",
+    "url": "https://indonesien.ahk.de/en/infohub_news/indonesia-announces-revised-halal-certification-timelines-and-planned-revocation-of-foreign-product-regulation",
+    "source_en": "German-Indonesian Chamber (AHK)",
+    "source_pt": "Câmara Alemanha-Indonésia, AHK (em inglês)",
+    "title_en": "Indonesia delays halal certification for imports to 2028",
+    "title_pt": "Indonésia adia certificação halal de importados para 2028",
+    "summary_en": "The new October 2028 deadlines cover imported food and drink, and cosmetics. Over-the-counter medicines stay at October 2029.",
+    "summary_pt": "Os novos prazos, em outubro de 2028, abrangem alimentos e bebidas importados e cosméticos. Medicamentos sem receita seguem com prazo em outubro de 2029.",
+    "topics": [
+      "regulations"
+    ],
+    "industries": [
+      "food",
+      "cosmetics"
+    ]
+  },
+  {
+    "id": "vietnam-draft-cosmetics-decree",
+    "date": "2026-10-14",
+    "kind": "media",
+    "url": "https://www.cirs-group.com/en/cosmetics/vietnam-releases-draft-decree-on-management-of-cosmetics-proposed-to-take-effect-on-january-1-2027",
+    "source_en": "CIRS Group",
+    "source_pt": "CIRS Group (em inglês)",
+    "title_en": "Vietnam drafts new rules for cosmetics",
+    "title_pt": "Vietnã prepara novas regras para cosméticos",
+    "summary_en": "Import notifications would need a Certificate of Free Sale and proof of good manufacturing practice. The proposed start is 1 January 2027.",
+    "summary_pt": "Notificações de importação exigiriam Certificado de Livre Venda e prova de boas práticas de fabricação. O início proposto é 1º de janeiro de 2027.",
+    "topics": [
+      "regulations",
+      "traceability"
+    ],
+    "industries": [
+      "cosmetics"
+    ]
+  },
+  {
+    "id": "us-food-traceability-draft-flexibility",
+    "date": "2026-10-08",
+    "kind": "media",
+    "url": "https://www.food-safety.com/articles/11910-fda-announces-food-traceability-rule-exemption-for-certain-small-businesses-considers-additional-flexibilities",
+    "source_en": "Food Safety Magazine",
+    "source_pt": "Food Safety Magazine (em inglês)",
+    "title_en": "US may ease its food traceability rule for some small shops",
+    "title_pt": "EUA podem flexibilizar regra de rastreabilidade para pequenas lojas",
+    "summary_en": "The FDA draft would cover certain small food retailers and restaurants. The rule's compliance date is July 2028.",
+    "summary_pt": "A proposta da FDA abrangeria certos pequenos varejistas de alimentos e restaurantes. O prazo de cumprimento da regra é julho de 2028.",
+    "topics": [
+      "traceability"
+    ],
+    "industries": [
+      "food"
+    ]
+  },
+  {
     "id": "vietnam-durian-codes-39-charged",
     "date": "2026-10-02",
     "kind": "media",
@@ -716,6 +868,42 @@
     "topics": [
       "fraud",
       "traceability"
+    ],
+    "industries": [
+      "food"
+    ]
+  },
+  {
+    "id": "us-small-pharmacy-tracing-exemption",
+    "date": "2026-08-26",
+    "kind": "media",
+    "url": "https://www.fda.gov/drugs/drug-supply-chain-security-act-dscsa/exemptions-under-drug-supply-chain-security-act",
+    "source_en": "US Food and Drug Administration",
+    "source_pt": "FDA, Estados Unidos (em inglês)",
+    "title_en": "US gives small pharmacies more time on drug tracing",
+    "title_pt": "EUA dão mais prazo a pequenas farmácias no rastreio de medicamentos",
+    "summary_en": "The exemption from certain supply chain requirements now runs to 27 November 2027, for companies with 25 or fewer qualifying staff.",
+    "summary_pt": "A dispensa de certas exigências da cadeia de suprimentos vai até 27 de novembro de 2027, para empresas com no máximo 25 profissionais habilitados.",
+    "topics": [
+      "traceability"
+    ],
+    "industries": [
+      "pharmaceuticals"
+    ]
+  },
+  {
+    "id": "eu-packaging-rules-apply",
+    "date": "2026-08-11",
+    "kind": "media",
+    "url": "https://environment.ec.europa.eu/news/new-eu-rules-packaging-enter-application-2026-08-11_en",
+    "source_en": "European Commission",
+    "source_pt": "Comissão Europeia (em inglês)",
+    "title_en": "New EU packaging rules start to apply",
+    "title_pt": "Novas regras de embalagem da UE entram em aplicação",
+    "summary_en": "From 12 August 2026, food packaging with PFAS above set limits can no longer be placed on the EU market. Common labels follow in 2028.",
+    "summary_pt": "Desde 12 de agosto de 2026, embalagens de alimentos com PFAS acima dos limites não podem entrar no mercado da UE. Rótulos comuns virão em 2028.",
+    "topics": [
+      "regulations"
     ],
     "industries": [
       "food"
