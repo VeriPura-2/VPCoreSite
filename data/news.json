@@ -426,6 +426,24 @@
     ]
   },
   {
+    "id": "vietnam-draft-food-safety-law",
+    "date": "2026-11-24",
+    "kind": "media",
+    "url": "https://food.chemlinked.com/news/food-news/vietnam-refines-draft-food-safety-law-in-wto-notice",
+    "source_en": "ChemLinked",
+    "source_pt": "ChemLinked (em inglês)",
+    "title_en": "Vietnam notifies the WTO of a revised draft Food Safety Law",
+    "title_pt": "Vietnã notifica a OMC sobre novo projeto de lei de segurança dos alimentos",
+    "summary_en": "Under the draft, action by a foreign regulator could trigger a food recall. Comments are open until 22 January 2027.",
+    "summary_pt": "Pelo projeto, a ação de um regulador estrangeiro poderia levar ao recolhimento de alimentos. Comentários são aceitos até 22 de janeiro de 2027.",
+    "topics": [
+      "regulations"
+    ],
+    "industries": [
+      "food"
+    ]
+  },
+  {
     "id": "uk-eu-sps-agreement",
     "date": "2026-11-23",
     "kind": "media",
@@ -478,6 +496,42 @@
     ],
     "industries": [
       "live-animals"
+    ]
+  },
+  {
+    "id": "eu-draft-cereulide-infant-formula",
+    "date": "2026-11-17",
+    "kind": "media",
+    "url": "https://food.chemlinked.com/news/food-news/eu-wto-draft-adds-cereulide-limits-for-infant-foods",
+    "source_en": "ChemLinked",
+    "source_pt": "ChemLinked (em inglês)",
+    "title_en": "EU draft sets toxin limits for infant formula",
+    "title_pt": "Proposta da UE fixa limites de toxina em fórmulas infantis",
+    "summary_en": "The draft notified to the WTO sets maximum levels for cereulide, a bacterial toxin. Comments are open until 12 January 2027.",
+    "summary_pt": "A proposta notificada à OMC fixa níveis máximos de cereulida, uma toxina bacteriana. Comentários são aceitos até 12 de janeiro de 2027.",
+    "topics": [
+      "regulations"
+    ],
+    "industries": [
+      "food"
+    ]
+  },
+  {
+    "id": "eu-draft-pesticides-infant-formula",
+    "date": "2026-11-17",
+    "kind": "media",
+    "url": "https://food.chemlinked.com/news/food-news/eu-notifies-wto-of-draft-amendments-to-pesticide-residue-requirements-for-infant-formula-and-follow-on-formula",
+    "source_en": "ChemLinked",
+    "source_pt": "ChemLinked (em inglês)",
+    "title_en": "EU draft lowers pesticide limits for infant formula",
+    "title_pt": "Proposta da UE reduz limites de pesticidas em fórmulas infantis",
+    "summary_en": "The EU notified the WTO of the draft on 10 November 2026. Comments are open until 9 January 2027.",
+    "summary_pt": "A UE notificou a proposta à OMC em 10 de novembro de 2026. Comentários são aceitos até 9 de janeiro de 2027.",
+    "topics": [
+      "regulations"
+    ],
+    "industries": [
+      "food"
     ]
   },
   {
@@ -626,6 +680,24 @@
     ],
     "industries": [
       "live-animals"
+    ]
+  },
+  {
+    "id": "india-medicine-shelf-life-imports",
+    "date": "2026-10-29",
+    "kind": "media",
+    "url": "https://www.devdiscourse.com/article/business/3999009-govt-bars-import-of-medicines-with-less-than-one-year-of-remaining-shelf-life",
+    "source_en": "Devdiscourse",
+    "source_pt": "Devdiscourse (em inglês)",
+    "title_en": "India bars medicine imports with under a year of shelf life left",
+    "title_pt": "Índia veta importar medicamentos com menos de um ano de validade",
+    "summary_en": "The rule took effect on 28 October 2026. Biological and radiopharmaceutical products have a separate provision.",
+    "summary_pt": "A regra entrou em vigor em 28 de outubro de 2026. Produtos biológicos e radiofármacos têm uma previsão separada.",
+    "topics": [
+      "regulations"
+    ],
+    "industries": [
+      "pharmaceuticals"
     ]
   },
   {
