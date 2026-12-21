@@ -1,6 +1,6 @@
 # News agent runbook
 
-Weekly task for a scheduled AI agent. Goal: keep the "VeriPura in the media" list on index.html and pt-br/index.html current with VeriPura's own news and posts. Industry news is out of scope. The agent proposes, a human merges. Never merge.
+Weekly task for a scheduled AI agent. Goal: keep the News section (index.html, news.html and the pt-br versions) current. It has two groups: news about VeriPura, and industry news. The agent proposes, a human decides. Publish only what Thomas has chosen.
 
 ## 1. Sources to scan
 
@@ -10,21 +10,25 @@ Weekly task for a scheduled AI agent. Goal: keep the "VeriPura in the media" lis
 
 ## 2. What qualifies
 
-- It is about VeriPura or is published by VeriPura or a founder about VeriPura.
+- It is about VeriPura (or published by VeriPura or a founder about VeriPura), or it is industry news on one of the four topics in section 3.
+- Industry news: a news outlet, trade publication or official body, about a real event or rule. No adverts, general advice or competitor promotion.
 - The URL is https, loads (2xx) and is not already in data/news.json.
 - It is public. No paywalled, private or login-only pages.
-- Skip duplicates, reposts of an item already listed, scraped or low quality mirror sites, and anything about other companies or general industry news.
+- Skip duplicates, reposts of an item already listed and scraped or low quality mirror sites.
 
 If nothing qualifies, stop. Do not create a branch, a commit or a PR.
 
 ## 3. Writing each item
 
-Fields: id, date, kind, url, source_en, source_pt, title_en, title_pt, summary_en, summary_pt.
+Fields: id, date, kind, url, source_en, source_pt, title_en, title_pt, summary_en, summary_pt, topics, industries.
 
 - id: lowercase slug, unique (for example `space-f-batch-7-cohort`).
 - date: publication date, YYYY-MM-DD. If unknown, use the date you found it and say so in the PR.
 - kind: `press` (VeriPura press release), `media` (third party article, programme or profile), `post` (LinkedIn or X post).
 - source: where it appeared, for example "Press release, PR Newswire" or "Post by Onno Stienen, LinkedIn".
+- topics: a list with one or more of `about` (about VeriPura), `regulations`, `traceability`, `rejections` (port rejections and delays), `fraud`. An item can carry several. `about` puts the item in the VeriPura group, every other item goes to industry news. Never use `about` for an article that does not name VeriPura.
+- industries: a list from `food`, `live-animals`, `building-supplies`, `cosmetics`, `supplements`, `pharmaceuticals`. Industry news needs at least one. All topics apply to all industries. Use `[]` for news about VeriPura.
+- Industry news: the date is shown on the card, so it must be the real publication date. Name a cause, an error or fraud only if the source does, and keep an allegation an allegation. Never suggest VeriPura was involved.
 - title: max 100 characters. summary: max 220 characters. Source labels max 80.
 - Write title and summary in your own words. Never copy article text, headlines or quotes.
 - Write English first, then Brazilian Portuguese following docs/pt-br-glossary.md (brand names, "70+ agentes", fixed terms, no European Portuguese forms).
@@ -40,14 +44,14 @@ Rules:
 ## 4. Edit and build
 
 1. Add the new items at the top of the array in data/news.json (newest first, ties keep file order). Keep valid JSON, UTF-8, 2 space indent.
-2. Run `python3 scripts/build_news.py`. Fix every ERROR it prints. It rewrites the lists in index.html and pt-br/index.html (newest 6 items only).
+2. Run `python3 scripts/build_news.py`. Fix every ERROR it prints. It rewrites the home pages (newest 3 of each group) and news.html and pt-br/news.html (every item, with topic filters).
 3. Run the checks (the script does not allow `--check` and `--links` together, so run two commands): `python3 scripts/build_news.py --check` and `python3 scripts/build_news.py --links`. Any non-2xx link: remove or replace that item (some sites, such as LinkedIn, block bots and answer 999 or 403; mention these in the PR instead of dropping them if you opened the page in a browser or search tool and it loads).
 4. Run `python3 -m unittest discover -s tests` and `python3 tests/verify_pt_br.py`. Both must pass.
 
 ## 5. Branch, commit, PR
 
 1. `git checkout main && git pull`, then `git checkout -b news-YYYY-MM-DD` (today's date).
-2. Commit only data/news.json, index.html and pt-br/index.html. Message: `News: add N item(s) (YYYY-MM-DD)`.
+2. Commit only data/news.json, index.html, news.html, pt-br/index.html and pt-br/news.html. Message: `News: add N item(s) (YYYY-MM-DD)`.
 3. Push the branch.
 4. Open a PR with the GitHub REST API (GraphQL is blocked):
 

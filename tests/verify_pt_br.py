@@ -44,6 +44,7 @@ PAIRS: tuple[Pair, ...] = (
     Pair("index.html", "pt-br/index.html", "https://www.veripura.com/", "https://www.veripura.com/pt-br/"),
     Pair("core.html", "pt-br/core.html", "https://www.veripura.com/core.html", "https://www.veripura.com/pt-br/core.html"),
     Pair("privacy.html", "pt-br/privacy.html", "https://www.veripura.com/privacy.html", "https://www.veripura.com/pt-br/privacy.html"),
+    Pair("news.html", "pt-br/news.html", "https://www.veripura.com/news.html", "https://www.veripura.com/pt-br/news.html"),
     Pair("food.html", "pt-br/food.html", "https://www.veripura.com/food.html", "https://www.veripura.com/pt-br/food.html"),
     Pair("food-estimator.html", "pt-br/food-estimator.html", "https://www.veripura.com/food-estimator.html", "https://www.veripura.com/pt-br/food-estimator.html"),
     Pair("building-supplies.html", "pt-br/building-supplies.html", "https://www.veripura.com/building-supplies.html", "https://www.veripura.com/pt-br/building-supplies.html"),

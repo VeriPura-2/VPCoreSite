@@ -1,12 +1,15 @@
 #!/usr/bin/env python3
-"""Build the VeriPura news list from data/news.json into index.html and pt-br/index.html.
+"""Build the VeriPura news lists from data/news.json.
+
+Home pages (index.html, pt-br/index.html): newest 3 items about VeriPura, then newest 3 industry items.
+News pages (news.html, pt-br/news.html): topic filter buttons and every item.
 
 Usage:
     python3 scripts/build_news.py            validate, then rewrite the lists
     python3 scripts/build_news.py --check    validate and compare, never write (exit 1 on any difference)
     python3 scripts/build_news.py --links    also HEAD/GET every URL and report non-2xx (network, never with --check)
 
-The list sits between <!--news:start--> and <!--news:end--> inside section id="media".
+The generated part sits between <!--news:start--> and <!--news:end--> inside section id="media".
 Standard library only.
 """
 from __future__ import annotations
@@ -26,15 +29,44 @@ from urllib.parse import urlsplit
 ROOT: Path = Path(__file__).resolve().parent.parent
 DATA_REL: str = "data/news.json"
 GLOSSARY_REL: str = "docs/pt-br-glossary.md"
-PAGES: dict[str, str] = {"en": "index.html", "pt": "pt-br/index.html"}
+PAGES: tuple[tuple[str, str, str], ...] = (  # (language, view, file)
+    ("en", "home", "index.html"), ("pt", "home", "pt-br/index.html"),
+    ("en", "all", "news.html"), ("pt", "all", "pt-br/news.html"),
+)
 START: str = "<!--news:start-->"
 END: str = "<!--news:end-->"
-MAX_ITEMS: int = 6
+HOME_ITEMS: int = 3  # per group on the home page
+ABOUT: str = "about"
+# Order here is the order of the chips and of the filter buttons.
+TOPICS: dict[str, dict[str, str]] = {
+    ABOUT: {"en": "About VeriPura", "pt": "Sobre a VeriPura"},
+    "regulations": {"en": "Import regulations", "pt": "Regras de importação"},
+    "traceability": {"en": "Traceability", "pt": "Rastreabilidade"},
+    "rejections": {"en": "Port rejections and delays", "pt": "Rejeições e atrasos no porto"},
+    "fraud": {"en": "Fraud", "pt": "Fraude"},
+}
+INDUSTRIES: dict[str, dict[str, str]] = {
+    "food": {"en": "Food", "pt": "Alimentos"},
+    "live-animals": {"en": "Live animals", "pt": "Animais vivos"},
+    "building-supplies": {"en": "Building supplies", "pt": "Materiais de construção"},
+    "cosmetics": {"en": "Cosmetics", "pt": "Cosméticos"},
+    "supplements": {"en": "Vitamins and supplements", "pt": "Vitaminas e suplementos"},
+    "pharmaceuticals": {"en": "Pharmaceuticals", "pt": "Produtos farmacêuticos"},
+}
+TEXT: dict[str, dict[str, str]] = {
+    "en": {"industry": "Industry", "group": "Industry news", "all": "All", "see": "See all news", "filter": "Filter news by topic"},
+    "pt": {"industry": "Setor", "group": "Notícias do setor", "all": "Todas", "see": "Ver todas as notícias", "filter": "Filtrar notícias por tema"},
+}
+MONTHS: dict[str, tuple[str, ...]] = {
+    "en": ("January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"),
+    "pt": ("janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"),
+}
 KINDS: tuple[str, ...] = ("media", "press", "post")
 FIELDS: tuple[str, ...] = (
     "id", "date", "kind", "url", "source_en", "source_pt",
     "title_en", "title_pt", "summary_en", "summary_pt",
 )
+LISTS: tuple[str, ...] = ("topics", "industries")
 LIMITS: dict[str, int] = {
     "id": 80, "url": 500, "source_en": 80, "source_pt": 80,
     "title_en": 100, "title_pt": 100, "summary_en": 220, "summary_pt": 220,
@@ -88,6 +120,26 @@ def load_items(root: Path) -> Any:
         raise NewsError(f"{DATA_REL} is not valid JSON: {exc}") from exc
 
 
+def check_labels(it: dict[str, Any]) -> list[str]:
+    """Errors in the topics and industries lists of one item."""
+    errs: list[str] = []
+    for key, known in (("topics", TOPICS), ("industries", INDUSTRIES)):
+        val = it.get(key)
+        if not isinstance(val, list) or not all(isinstance(v, str) for v in val):
+            errs.append(f"'{key}' must be a list of labels")
+            continue
+        errs.extend(f"'{key}' has unknown label '{v}' (use {', '.join(known)})" for v in val if v not in known)
+        if len(set(val)) != len(val):
+            errs.append(f"'{key}' has a repeated label")
+    if errs:
+        return errs
+    if not it["topics"]:
+        errs.append("'topics' needs at least one label")
+    elif ABOUT not in it["topics"] and not it["industries"]:
+        errs.append("industry news needs at least one label in 'industries'")
+    return errs
+
+
 def validate(items: Any, pt_terms: Sequence[str]) -> list[str]:
     """Return a list of error strings (empty when the data is valid)."""
     errs: list[str] = []
@@ -105,7 +157,7 @@ def validate(items: Any, pt_terms: Sequence[str]) -> list[str]:
             continue
         if isinstance(it.get("id"), str):
             tag = f"item {n} ({it['id']})"
-        for k in sorted(set(it) - set(FIELDS)):
+        for k in sorted(set(it) - set(FIELDS) - set(LISTS)):
             errs.append(f"{tag}: unknown field '{k}'")
         ok = True
         for k in FIELDS:
@@ -115,6 +167,7 @@ def validate(items: Any, pt_terms: Sequence[str]) -> list[str]:
                 ok = False
         if not ok:
             continue
+        errs.extend(f"{tag}: {e}" for e in check_labels(it))
         for k, mx in LIMITS.items():
             if len(it[k]) > mx:
                 errs.append(f"{tag}: '{k}' is {len(it[k])} chars, max {mx}")
@@ -155,31 +208,73 @@ def validate(items: Any, pt_terms: Sequence[str]) -> list[str]:
     return errs
 
 
-def render_list(items: Sequence[dict[str, str]], lang: str) -> str:
-    """Render the <li> lines (8 space indent) for the newest MAX_ITEMS items."""
-    suffix = "en" if lang == "en" else "pt"
+def is_about(it: dict[str, Any]) -> bool:
+    """True when the item is about VeriPura itself, False for industry news."""
+    return ABOUT in it["topics"]
+
+
+def long_date(iso: str, lang: str) -> str:
+    """'2026-12-18' as '18 December 2026' or '18 de dezembro de 2026'."""
+    d = datetime.date.fromisoformat(iso)
+    month = MONTHS[lang][d.month - 1]
+    return f"{d.day} de {month} de {d.year}" if lang == "pt" else f"{d.day} {month} {d.year}"
+
+
+def render_item(it: dict[str, Any], lang: str) -> str:
+    """One card. Industry news also shows its date and industry."""
+    def esc(v: str) -> str:
+        return html.escape(v, quote=False)
+
+    topics = [t for t in TOPICS if t in it["topics"]]
+    chips = "".join(
+        f'<a class="chip{" chip-vp" if t == ABOUT else ""}" href="news.html#{t}">{esc(TOPICS[t][lang])}</a>' for t in topics
+    )
+    src, foot = it[f"source_{lang}"], ""
+    if not is_about(it):
+        src += ", " + long_date(it["date"], lang)
+        names = ", ".join(INDUSTRIES[i][lang] for i in INDUSTRIES if i in it["industries"])
+        foot = f'<p class="ind">{TEXT[lang]["industry"]}: {esc(names)}</p>'
+    return (
+        f'      <li data-topics="{" ".join(topics)}"><div class="chips">{chips}</div><p class="src">{esc(src)}</p>'
+        f'<h3><a href="{html.escape(it["url"], quote=True)}" target="_blank" rel="noopener noreferrer">'
+        f'{esc(it[f"title_{lang}"])}</a></h3><p>{esc(it[f"summary_{lang}"])}</p>{foot}</li>'
+    )
+
+
+def render_ul(items: Sequence[dict[str, Any]], lang: str) -> list[str]:
+    """The card list as lines."""
+    return ['    <ul class="media">', *(render_item(it, lang) for it in items), "    </ul>"]
+
+
+def render(items: Sequence[dict[str, Any]], lang: str, view: str) -> str:
+    """The generated block. A group or a filter button without items is left out."""
     rows: list[str] = []
-    for it in items[:MAX_ITEMS]:
-        rows.append(
-            "      <li><p class=\"src\">{src}</p><h3><a href=\"{url}\" target=\"_blank\" "
-            "rel=\"noopener noreferrer\">{title}</a></h3><p>{summ}</p></li>".format(
-                src=html.escape(it[f"source_{suffix}"], quote=False),
-                url=html.escape(it["url"], quote=True),
-                title=html.escape(it[f"title_{suffix}"], quote=False),
-                summ=html.escape(it[f"summary_{suffix}"], quote=False),
-            )
-        )
+    if view == "home":
+        groups = ((TOPICS[ABOUT][lang], [i for i in items if is_about(i)]),
+                  (TEXT[lang]["group"], [i for i in items if not is_about(i)]))
+        for title, group in groups:
+            if group:
+                rows.append(f'    <h3 class="newsgroup">{title}</h3>')
+                rows.extend(render_ul(group[:HOME_ITEMS], lang))
+        rows.append(f'    <p class="allnews"><a href="news.html">{TEXT[lang]["see"]}</a></p>')
+        return "\n".join(rows)
+    used = [t for t in TOPICS if any(t in it["topics"] for it in items)]
+    rows.append(f'    <div class="filters" id="newsfilters" role="group" aria-label="{TEXT[lang]["filter"]}" hidden>')
+    rows.append(f'      <button type="button" data-topic="" aria-pressed="true">{TEXT[lang]["all"]}</button>')
+    rows.extend(f'      <button type="button" id="{t}" data-topic="{t}" aria-pressed="false">{TOPICS[t][lang]}</button>' for t in used)
+    rows.append("    </div>")
+    rows.extend(render_ul(items, lang))
     return "\n".join(rows)
 
 
-def splice(text: str, items: Sequence[dict[str, str]], lang: str, rel: str) -> str:
+def splice(text: str, items: Sequence[dict[str, Any]], lang: str, view: str, rel: str) -> str:
     """Replace the content between the news markers; raise NewsError if markers are not usable."""
     if text.count(START) != 1 or text.count(END) != 1:
         raise NewsError(f"{rel}: expected exactly one {START} and one {END}")
     a, b = text.index(START), text.index(END)
     if b < a:
         raise NewsError(f"{rel}: {END} comes before {START}")
-    return text[:a + len(START)] + "\n" + render_list(items, lang) + "\n      " + text[b:]
+    return text[:a + len(START)] + "\n" + render(items, lang, view) + "\n    " + text[b:]
 
 
 def build(root: Path, write: bool) -> tuple[list[str], list[str]]:
@@ -189,12 +284,12 @@ def build(root: Path, write: bool) -> tuple[list[str], list[str]]:
     if errs:
         return errs, []
     changed: list[str] = []
-    for lang, rel in PAGES.items():
+    for lang, view, rel in PAGES:
         path = root / rel
         if not path.is_file():
             raise NewsError(f"missing page {rel}")
         old = path.read_bytes().decode("utf-8")
-        new = splice(old, items, lang, rel)
+        new = splice(old, items, lang, view, rel)
         if new != old:
             changed.append(rel)
             if write:

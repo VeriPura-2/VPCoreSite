@@ -116,7 +116,8 @@ Dark mode: follows `prefers-color-scheme`, with a manual toggle (a sun or moon i
 - **Code figure**: navy block, caption bar "Your system calls VeriPura Food" and "Illustrative". Response uses `status: "review"` and `findings`, never a verdict.
 - **FAQ**: native `<details>`, 18px bold summary, "+" marker, hairline borders. Include the patent question.
 - **Form**: labels 14px weight 600 above inputs, 16px inputs (prevents iOS zoom), `--seal` focus ring `0 0 0 3px rgba(46,85,201,.18)`. Submit via Formspree. Privacy link beside the form.
-- **Footer**: slate text, links About, In the media, Core, Guides, Privacy, social icons (34px circles).
+- **News** (index.html section `#media`, news.html): cards three across on desktop, two on tablet, one on phones. Chips are pills (999px) in sentence case: About VeriPura (solid ink), Import regulations, Traceability, Port rejections and delays, Fraud (outlined). A card can carry several. Industry cards show the date and an "Industry:" line. Built by `scripts/build_news.py` from `data/news.json`, never edited by hand.
+- **Footer**: slate text, links About, News, Core, Guides, Privacy, social icons (34px circles).
 
 ## 7. Industry solution page template (order)
 
