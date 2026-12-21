@@ -37,6 +37,26 @@
     ]
   },
   {
+    "id": "indonesia-fresh-durian-china",
+    "date": "2026-12-15",
+    "kind": "media",
+    "url": "https://en.antaranews.com/news/450007/fresh-indonesian-durian-officially-gains-access-to-chinese-market",
+    "source_en": "ANTARA, Indonesia",
+    "source_pt": "ANTARA, Indonésia (em inglês)",
+    "title_en": "Indonesia gains access to China for fresh durian",
+    "title_pt": "Indonésia obtém acesso à China para durião fresco",
+    "summary_en": "The protocol calls for registered orchards and packing houses, tracing from orchard to port, and a phytosanitary certificate for every load.",
+    "summary_pt": "O protocolo exige pomares e casas de embalagem registrados, rastreio do pomar ao porto e certificado fitossanitário para cada carga.",
+    "topics": [
+      "regulations",
+      "traceability",
+      "global-trade"
+    ],
+    "industries": [
+      "food"
+    ]
+  },
+  {
     "id": "china-seven-brazil-meat-plants",
     "date": "2026-12-13",
     "kind": "media",
@@ -365,6 +385,25 @@
     ]
   },
   {
+    "id": "thailand-china-durian-protocol",
+    "date": "2026-11-22",
+    "kind": "media",
+    "url": "https://www.nationthailand.com/business/trade/40073784",
+    "source_en": "The Nation, Thailand",
+    "source_pt": "The Nation, Tailândia (em inglês)",
+    "title_en": "Thailand and China sign a new protocol for fresh durian",
+    "title_pt": "Tailândia e China assinam novo protocolo para durião fresco",
+    "summary_en": "It replaces the earlier plant health rules, and aims to speed up customs clearance and lower the risk of suspended shipments.",
+    "summary_pt": "Ele substitui as regras fitossanitárias anteriores e busca agilizar o desembaraço aduaneiro e reduzir o risco de suspensão de cargas.",
+    "topics": [
+      "regulations",
+      "global-trade"
+    ],
+    "industries": [
+      "food"
+    ]
+  },
+  {
     "id": "turkiye-cattle-quota-2027",
     "date": "2026-11-19",
     "kind": "media",
@@ -569,6 +608,62 @@
     ]
   },
   {
+    "id": "malaysia-durian-overland-route",
+    "date": "2026-10-20",
+    "kind": "media",
+    "url": "https://www.thestar.com.my/news/nation/2026/10/20/m039sia-in-talks-for-overland-route-to-cut-durian-export-costs-to-china",
+    "source_en": "The Star, Malaysia",
+    "source_pt": "The Star, Malásia (em inglês)",
+    "title_en": "Malaysia seeks an overland route for durian to China",
+    "title_pt": "Malásia busca rota terrestre para levar durião à China",
+    "summary_en": "Talks with Thailand, Laos, Vietnam and Cambodia aim at a trip of three to four days, as an alternative to costly air freight.",
+    "summary_pt": "Negociações com Tailândia, Laos, Vietnã e Camboja visam um trajeto de três a quatro dias, como alternativa ao frete aéreo caro.",
+    "topics": [
+      "global-trade"
+    ],
+    "industries": [
+      "food"
+    ]
+  },
+  {
+    "id": "vietnam-durian-codes-39-charged",
+    "date": "2026-10-02",
+    "kind": "media",
+    "url": "https://vietnamnet.vn/en/vietnam-police-charge-39-in-china-bound-durian-export-case-2561163.html",
+    "source_en": "VietNamNet, Vietnam",
+    "source_pt": "VietNamNet, Vietnã (em inglês)",
+    "title_en": "Vietnam charges 39 people over durian exports to China",
+    "title_pt": "Vietnã acusa 39 pessoas em caso de exportação de durião para a China",
+    "summary_en": "Police allege that growing-area and packing-facility codes were sold illegally, and that officials interfered in issuing inspection certificates.",
+    "summary_pt": "A polícia alega venda ilegal de códigos de áreas de cultivo e de embalagem e interferência de autoridades na emissão de certificados de inspeção.",
+    "topics": [
+      "fraud",
+      "traceability"
+    ],
+    "industries": [
+      "food"
+    ]
+  },
+  {
+    "id": "vietnam-traceability-system-expands",
+    "date": "2026-09-25",
+    "kind": "media",
+    "url": "https://www.freshplaza.com/north-america/article/9876369/vietnam-expands-traceability-system-for-fresh-produce-exports/",
+    "source_en": "FreshPlaza",
+    "source_pt": "FreshPlaza (em inglês)",
+    "title_en": "Vietnam expands its traceability system for farm exports",
+    "title_pt": "Vietnã amplia sistema de rastreabilidade para exportações agrícolas",
+    "summary_en": "The system started on 1 July 2026 after a six-month durian pilot. China has tightened its registration and traceability requirements.",
+    "summary_pt": "O sistema começou em 1º de julho de 2026, após um piloto de seis meses com durião. A China endureceu exigências de registro e rastreabilidade.",
+    "topics": [
+      "traceability",
+      "regulations"
+    ],
+    "industries": [
+      "food"
+    ]
+  },
+  {
     "id": "russia-gelatine-certificate-barcodes",
     "date": "2026-09-23",
     "kind": "media",
@@ -602,6 +697,25 @@
       "regulations",
       "traceability",
       "rejections"
+    ],
+    "industries": [
+      "food"
+    ]
+  },
+  {
+    "id": "khanh-hoa-durian-code-checks",
+    "date": "2026-09-11",
+    "kind": "media",
+    "url": "https://tuoitre.vn/khanh-hoa-giao-cong-an-dieu-tra-xu-ly-gia-mao-ma-so-vung-trong-sau-rieng-100260911172553532.htm",
+    "source_en": "Tuổi Trẻ, Vietnam (in Vietnamese)",
+    "source_pt": "Tuổi Trẻ, Vietnã (em vietnamita)",
+    "title_en": "Vietnamese province targets forged durian growing-area codes",
+    "title_pt": "Província do Vietnã mira códigos falsos de cultivo de durião",
+    "summary_en": "Khánh Hòa told police to investigate false or misused codes, and tightened tracing of fresh durian exported to China.",
+    "summary_pt": "Khánh Hòa determinou que a polícia investigue códigos falsos ou mal utilizados e reforçou o rastreio do durião fresco exportado para a China.",
+    "topics": [
+      "fraud",
+      "traceability"
     ],
     "industries": [
       "food"
