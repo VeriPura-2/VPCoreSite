@@ -44,6 +44,7 @@ TOPICS: dict[str, dict[str, str]] = {
     "traceability": {"en": "Traceability", "pt": "Rastreabilidade"},
     "rejections": {"en": "Port rejections and delays", "pt": "Rejeições e atrasos no porto"},
     "fraud": {"en": "Fraud", "pt": "Fraude"},
+    "global-trade": {"en": "Global trade", "pt": "Comércio global"},
 }
 INDUSTRIES: dict[str, dict[str, str]] = {
     "food": {"en": "Food", "pt": "Alimentos"},
