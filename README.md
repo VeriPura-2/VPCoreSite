@@ -9,7 +9,7 @@ Static site for VeriPura Core and its industry solutions, served with GitHub Pag
 - pt-br/: Brazilian Portuguese mirror (index, core, privacy, food, food-estimator, building-supplies, cosmetics, supplements, pharmaceuticals, and guides/ with its index and 12 guides under pt-br/guides/; pt-br/estimator.js is the translated copy of estimator.js). lang.js handles the EN | PT switcher, banner and stored choice
 - docs/pt-br-glossary.md: pt-BR copy rules (not deployed)
 - data/news.json: VeriPura news and posts feed, newest first (not deployed)
-- scripts/build_news.py: validates data/news.json and renders the newest 6 items into section id="media" of index.html and pt-br/index.html (`--check` verifies only, `--links` tests URLs; not deployed)
+- scripts/build_news.py: validates data/news.json and renders the newest 3 items per group into section id="media" of index.html and pt-br/index.html, and every item into news.html and pt-br/news.html (`--check` verifies only, `--links` tests URLs; not deployed)
 - docs/news-agent.md: weekly runbook for the AI agent that proposes news items (not deployed)
 
 Contact forms post to Formspree (endpoint set in each page). Complete the placeholders in privacy.html before launch.

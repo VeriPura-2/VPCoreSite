@@ -9,7 +9,11 @@
     "title_en": "RavelAlpha looks at VeriPura's trade document checks",
     "title_pt": "RavelAlpha analisa a verificação de documentos da VeriPura",
     "summary_en": "A profile of VeriPura Core, its 70+ specialist agents and its use of IOTA, with a note on what the Brazil to UK beef document test has not yet shown publicly.",
-    "summary_pt": "Um perfil do VeriPura Core, com mais de 70 agentes especializados e uso da IOTA, e o que o teste com documentos de carne bovina do Brasil ao Reino Unido ainda não mostrou."
+    "summary_pt": "Um perfil do VeriPura Core, com mais de 70 agentes especializados e uso da IOTA, e o que o teste com documentos de carne bovina do Brasil ao Reino Unido ainda não mostrou.",
+    "topics": [
+      "about"
+    ],
+    "industries": []
   },
   {
     "id": "iota-news-supply-chain-checks",
@@ -21,7 +25,11 @@
     "title_en": "IOTA News on AI and blockchain in supply chain checks",
     "title_pt": "IOTA News: IA e blockchain na verificação da cadeia de suprimentos",
     "summary_en": "How VeriPura reviews trade documents before shipping, where IOTA fits in, and which questions about live use remain open.",
-    "summary_pt": "Como a VeriPura verifica documentos comerciais antes do embarque, onde a IOTA entra e quais perguntas sobre o uso em produção seguem em aberto."
+    "summary_pt": "Como a VeriPura verifica documentos comerciais antes do embarque, onde a IOTA entra e quais perguntas sobre o uso em produção seguem em aberto.",
+    "topics": [
+      "about"
+    ],
+    "industries": []
   },
   {
     "id": "space-f-batch-7-announcement",
@@ -33,7 +41,12 @@
     "title_en": "SPACE-F Batch 7 announcement",
     "title_pt": "Anúncio do SPACE-F Batch 7",
     "summary_en": "SPACE-F's official post introducing VeriPura in the Batch 7 incubator, in the food safety, traceability and shelf-life category.",
-    "summary_pt": "Publicação oficial do SPACE-F apresentando a VeriPura na incubadora Batch 7, na categoria de segurança de alimentos, rastreabilidade e vida útil."
+    "summary_pt": "Publicação oficial do SPACE-F apresentando a VeriPura na incubadora Batch 7, na categoria de segurança de alimentos, rastreabilidade e vida útil.",
+    "topics": [
+      "about",
+      "traceability"
+    ],
+    "industries": []
   },
   {
     "id": "space-f-batch-7-cohort",
@@ -45,6 +58,11 @@
     "title_en": "SPACE-F Batch 7 cohort",
     "title_pt": "Turma do SPACE-F Batch 7",
     "summary_en": "VeriPura in the SPACE-F Batch 7 cohort, Thailand's FoodTech incubator and accelerator powered by NIA, Thai Union, and Mahidol University.",
-    "summary_pt": "A VeriPura na turma do SPACE-F Batch 7, incubadora e aceleradora de FoodTech da Tailândia, com o apoio da NIA, da Thai Union e da Universidade Mahidol."
+    "summary_pt": "A VeriPura na turma do SPACE-F Batch 7, incubadora e aceleradora de FoodTech da Tailândia, com o apoio da NIA, da Thai Union e da Universidade Mahidol.",
+    "topics": [
+      "about",
+      "traceability"
+    ],
+    "industries": []
   }
 ]

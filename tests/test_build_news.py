@@ -8,6 +8,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from typing import Any
 
 REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO / "scripts"))
@@ -25,27 +26,26 @@ GLOSSARY = """# g
 <!-- ptpt:end -->
 """
 PAGE = """<section id="media">
-    <ul class="media">
-      <!--news:start-->
-      <li>old</li>
-      <!--news:end-->
-    </ul>
+    <!--news:start-->
+    <p>old</p>
+    <!--news:end-->
 </section>
 """
 
 
-def item(n: int = 1, **kw: str) -> dict[str, str]:
-    d = {
+def item(n: int = 1, **kw: Any) -> dict[str, Any]:
+    d: dict[str, Any] = {
         "id": f"item-{n}", "date": f"2026-0{n}-01" if n < 10 else "2026-10-01", "kind": "press",
         "url": f"https://example.com/{n}", "source_en": "Src", "source_pt": "Fonte",
         "title_en": f"Title {n}", "title_pt": f"Titulo {n}",
         "summary_en": "Summary.", "summary_pt": "Resumo.",
+        "topics": ["about"], "industries": [],
     }
     d.update(kw)
     return d
 
 
-def make_root(items: list[dict[str, str]], page: str = PAGE) -> Path:
+def make_root(items: list[dict[str, Any]], page: str = PAGE) -> Path:
     tmp = Path(tempfile.mkdtemp())
     (tmp / "data").mkdir()
     (tmp / "docs").mkdir()
@@ -54,6 +54,8 @@ def make_root(items: list[dict[str, str]], page: str = PAGE) -> Path:
     (tmp / "docs/pt-br-glossary.md").write_text(GLOSSARY, encoding="utf-8")
     (tmp / "index.html").write_text(page, encoding="utf-8")
     (tmp / "pt-br/index.html").write_text(page, encoding="utf-8")
+    (tmp / "news.html").write_text(page, encoding="utf-8")
+    (tmp / "pt-br/news.html").write_text(page, encoding="utf-8")
     return tmp
 
 
@@ -68,7 +70,7 @@ PT = ["aprov*", "garant*", "conforme", "equipa", "ficheiro"]
 
 
 class ValidationTests(unittest.TestCase):
-    def errs(self, items: list[dict[str, str]]) -> list[str]:
+    def errs(self, items: list[dict[str, Any]]) -> list[str]:
         return bn.validate(items, PT)
 
     def test_valid(self) -> None:
@@ -117,6 +119,29 @@ class ValidationTests(unittest.TestCase):
         self.assertTrue(any("newest first" in e for e in self.errs([item(1), item(2)])))
 
 
+class LabelTests(unittest.TestCase):
+    def errs(self, **kw: Any) -> list[str]:
+        return bn.validate([item(**kw)], PT)
+
+    def test_valid_industry_item(self) -> None:
+        self.assertEqual(self.errs(topics=["fraud"], industries=["food", "cosmetics"]), [])
+
+    def test_unknown_topic(self) -> None:
+        self.assertTrue(any("unknown label" in e for e in self.errs(topics=["sports"])))
+
+    def test_missing_topics(self) -> None:
+        self.assertTrue(any("at least one" in e for e in self.errs(topics=[])))
+
+    def test_not_a_list(self) -> None:
+        self.assertTrue(any("must be a list" in e for e in self.errs(topics="about")))
+
+    def test_repeated(self) -> None:
+        self.assertTrue(any("repeated" in e for e in self.errs(topics=["about", "about"])))
+
+    def test_industry_news_needs_an_industry(self) -> None:
+        self.assertTrue(any("industries" in e for e in self.errs(topics=["fraud"])))
+
+
 class BuildTests(unittest.TestCase):
     def test_idempotent(self) -> None:
         root = make_root([item(2), item(1)])
@@ -141,16 +166,37 @@ class BuildTests(unittest.TestCase):
         self.assertIn("x=1&amp;y=2", en)
         self.assertNotIn("<b>", en)
         self.assertIn("Em PT", pt)
-        self.assertIn('<li><p class="src">Fonte</p><h3><a href="https://example.com/a?x=1&amp;y=2" target="_blank" rel="noopener noreferrer">Em PT</a></h3><p>Resumo.</p></li>', pt)
+        self.assertIn('<p class="src">Fonte</p><h3><a href="https://example.com/a?x=1&amp;y=2" target="_blank" rel="noopener noreferrer">Em PT</a></h3><p>Resumo.</p></li>', pt)
 
-    def test_max_six_newest(self) -> None:
-        root = make_root([item(n) for n in range(9, 0, -1)])
+    def test_home_shows_newest_three_per_group(self) -> None:
+        items = [item(n, topics=["about"] if n % 2 else ["fraud"], industries=[] if n % 2 else ["food"]) for n in range(9, 0, -1)]
+        root = make_root(items)
+        self.assertEqual(run(root)[0], 0)
+        home = (root / "index.html").read_text(encoding="utf-8")
+        about, industry = home.split("Industry news</h3>")
+        self.assertEqual([n for n in range(9, 0, -1) if f"Title {n}<" in about], [9, 7, 5])
+        self.assertEqual([n for n in range(9, 0, -1) if f"Title {n}<" in industry], [8, 6, 4])
+        self.assertEqual((root / "news.html").read_text(encoding="utf-8").count("<li "), 9)
+
+    def test_empty_group_and_unused_filters_are_left_out(self) -> None:
+        root = make_root([item(1)])
+        self.assertEqual(run(root)[0], 0)
+        self.assertNotIn("Industry news", (root / "index.html").read_text(encoding="utf-8"))
+        news = (root / "news.html").read_text(encoding="utf-8")
+        self.assertIn('data-topic="about"', news)
+        self.assertNotIn('data-topic="fraud"', news)
+
+    def test_industry_card(self) -> None:
+        root = make_root([item(1, topics=["fraud", "rejections"], industries=["cosmetics", "food"])])
         self.assertEqual(run(root)[0], 0)
         en = (root / "index.html").read_text(encoding="utf-8")
-        self.assertEqual(en.count("<li>"), 6)
-        self.assertIn("Title 9", en)
-        self.assertNotIn("Title 3<", en)
-        self.assertLess(en.index("Title 9"), en.index("Title 8"))
+        pt = (root / "pt-br/index.html").read_text(encoding="utf-8")
+        self.assertIn('data-topics="rejections fraud"', en)
+        self.assertIn("Src, 1 January 2026", en)
+        self.assertIn("Industry: Food, Cosmetics", en)
+        self.assertIn("Fonte, 1 de janeiro de 2026", pt)
+        self.assertIn("Setor: Alimentos, Cosméticos", pt)
+        self.assertNotIn("chip-vp", en)
 
     def test_check_does_not_write_and_fails_when_stale(self) -> None:
         root = make_root([item(1)])
