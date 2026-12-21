@@ -37,6 +37,43 @@
     ]
   },
   {
+    "id": "china-seven-brazil-meat-plants",
+    "date": "2026-12-13",
+    "kind": "media",
+    "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/china-habilita-mais-sete-frigorificos-brasileiros-para-exportacao",
+    "source_en": "Agência Brasil (in Portuguese)",
+    "source_pt": "Agência Brasil",
+    "title_en": "China authorises seven more Brazilian meat plants",
+    "title_pt": "China habilita mais sete frigoríficos brasileiros",
+    "summary_en": "Three beef, three poultry and one pork plant were added after remote audits and extra requirements set by the Chinese authorities.",
+    "summary_pt": "Três unidades de carne bovina, três de aves e uma de suína foram incluídas após auditorias remotas e exigências adicionais da China.",
+    "topics": [
+      "regulations"
+    ],
+    "industries": [
+      "food"
+    ]
+  },
+  {
+    "id": "india-hidden-chinese-produce",
+    "date": "2026-12-12",
+    "kind": "media",
+    "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2348933",
+    "source_en": "Press Information Bureau, India",
+    "source_pt": "Press Information Bureau, Índia (em inglês)",
+    "title_en": "India seizes 668 tonnes of produce hidden behind declared fruit",
+    "title_pt": "Índia apreende 668 toneladas de produtos ocultos atrás de frutas declaradas",
+    "summary_en": "Investigators found prohibited Chinese garlic, apples, pears and walnuts in 33 containers. Only the first layer matched the declaration.",
+    "summary_pt": "Investigadores encontraram alho, maçãs, peras e nozes chinesas proibidos em 33 contêineres. Só a primeira camada correspondia à declaração.",
+    "topics": [
+      "fraud",
+      "rejections"
+    ],
+    "industries": [
+      "food"
+    ]
+  },
+  {
     "id": "eudr-repositories-open",
     "date": "2026-12-11",
     "kind": "media",
@@ -112,6 +149,24 @@
     ]
   },
   {
+    "id": "chile-first-brazil-breeding-pigs",
+    "date": "2026-12-09",
+    "kind": "media",
+    "url": "https://portaldbo.com.br/agroceres-pic-realiza-primeira-exportacao-brasileira-de-genetica-suina-para-o-chile/",
+    "source_en": "Portal DBO, Brazil (in Portuguese)",
+    "source_pt": "Portal DBO",
+    "title_en": "Chile receives its first breeding pigs from Brazil",
+    "title_pt": "Chile recebe os primeiros suínos reprodutores do Brasil",
+    "summary_en": "The 100 animals arrived on 5 December 2026. Five years of negotiations came before the market opened in 2022.",
+    "summary_pt": "Os 100 animais chegaram em 5 de dezembro de 2026. Cinco anos de negociações antecederam a abertura do mercado, em 2022.",
+    "topics": [
+      "regulations"
+    ],
+    "industries": [
+      "live-animals"
+    ]
+  },
+  {
     "id": "mexico-cattle-crossing-halted",
     "date": "2026-12-08",
     "kind": "media",
@@ -124,6 +179,24 @@
     "summary_pt": "Inspetores em Agua Prieta encontraram lesões na boca de um bezerro. O gado no posto foi devolvido enquanto as amostras eram analisadas.",
     "topics": [
       "rejections"
+    ],
+    "industries": [
+      "live-animals"
+    ]
+  },
+  {
+    "id": "brazil-record-live-cattle-exports",
+    "date": "2026-12-08",
+    "kind": "media",
+    "url": "https://www.comprerural.com/brasil-bate-recorde-na-exportacao-de-gado-vivo-com-13-milhao-de-bovinos-e-receita-de-us-169-bilhao/",
+    "source_en": "Compre Rural, Brazil (in Portuguese)",
+    "source_pt": "Compre Rural",
+    "title_en": "Brazil exports a record 1.3 million live cattle",
+    "title_pt": "Brasil exporta recorde de 1,3 milhão de bovinos vivos",
+    "summary_en": "The figure covers January to November 2026. Türkiye, Morocco and Egypt were the largest buyers in November.",
+    "summary_pt": "O número vai de janeiro a novembro de 2026. Turquia, Marrocos e Egito foram os maiores compradores em novembro.",
+    "topics": [
+      "regulations"
     ],
     "industries": [
       "live-animals"
@@ -149,6 +222,24 @@
     ]
   },
   {
+    "id": "algeria-live-cattle-suspension",
+    "date": "2026-12-03",
+    "kind": "media",
+    "url": "https://www.fas.usda.gov/data/gain/2026/12/algeria-livestock-import-suspension-following-foot-and-mouth-disease-outbreaks",
+    "source_en": "US Department of Agriculture",
+    "source_pt": "Departamento de Agricultura dos EUA (em inglês)",
+    "title_en": "Algeria suspends live cattle imports for fattening and breeding",
+    "title_pt": "Argélia suspende importação de gado vivo para engorda e reprodução",
+    "summary_en": "The measure began on 22 October 2026 after foot-and-mouth disease outbreaks. Cattle for slaughter and meat are not included.",
+    "summary_pt": "A medida começou em 22 de outubro de 2026, após focos de febre aftosa. Gado para abate e carne não estão incluídos.",
+    "topics": [
+      "regulations"
+    ],
+    "industries": [
+      "live-animals"
+    ]
+  },
+  {
     "id": "nigeria-lekki-tomato-paste",
     "date": "2026-12-02",
     "kind": "media",
@@ -163,6 +254,24 @@
       "fraud",
       "rejections",
       "traceability"
+    ],
+    "industries": [
+      "food"
+    ]
+  },
+  {
+    "id": "saudi-chicken-anti-dumping",
+    "date": "2026-12-02",
+    "kind": "media",
+    "url": "https://valorinternational.globo.com/agribusiness/news/2026/12/02/saudis-open-anti-dumping-investigation-into-brazilian-chicken.ghtml",
+    "source_en": "Valor International",
+    "source_pt": "Valor International (em inglês)",
+    "title_en": "Saudi Arabia opens anti-dumping case on Brazilian chicken",
+    "title_pt": "Arábia Saudita abre investigação antidumping sobre frango do Brasil",
+    "summary_en": "The investigation covers frozen chicken from Brazil, France, Russia and Ukraine. Brazil's industry denies the practice.",
+    "summary_pt": "A investigação abrange frango congelado do Brasil, da França, da Rússia e da Ucrânia. O setor brasileiro nega a prática.",
+    "topics": [
+      "regulations"
     ],
     "industries": [
       "food"
@@ -220,6 +329,24 @@
     "industries": []
   },
   {
+    "id": "durban-medicine-containers-delayed",
+    "date": "2026-11-24",
+    "kind": "media",
+    "url": "https://www.clinicalsupplyleader.com/doc/south-africa-prioritizes-medicine-containers-at-congested-durban-port-as-shortages-mount-0001",
+    "source_en": "Clinical Supply Leader",
+    "source_pt": "Clinical Supply Leader (em inglês)",
+    "title_en": "Medicines delayed by congestion at the port of Durban",
+    "title_pt": "Congestionamento no porto de Durban atrasa medicamentos",
+    "summary_en": "South African health officials linked port delays to medicine shortages. By 23 November, 18 of 41 priority containers had been delivered.",
+    "summary_pt": "Autoridades de saúde sul-africanas ligaram atrasos no porto à falta de medicamentos. Até 23 de novembro, 18 de 41 contêineres prioritários foram entregues.",
+    "topics": [
+      "rejections"
+    ],
+    "industries": [
+      "pharmaceuticals"
+    ]
+  },
+  {
     "id": "uk-eu-sps-agreement",
     "date": "2026-11-23",
     "kind": "media",
@@ -232,6 +359,42 @@
     "summary_pt": "A partir de 1º de março de 2028, a maioria dos certificados sanitários e fitossanitários entre a Grã-Bretanha e a UE deve acabar, e o Reino Unido seguirá regras da UE.",
     "topics": [
       "regulations"
+    ],
+    "industries": [
+      "food"
+    ]
+  },
+  {
+    "id": "turkiye-cattle-quota-2027",
+    "date": "2026-11-19",
+    "kind": "media",
+    "url": "https://www.turkiyetoday.com/business/turkiye-plans-to-cut-cattle-imports-boost-red-meat-exports-in-2027-3232705",
+    "source_en": "Türkiye Today",
+    "source_pt": "Türkiye Today (em inglês)",
+    "title_en": "Türkiye plans a smaller cattle import quota for 2027",
+    "title_pt": "Turquia planeja cota menor de importação de gado em 2027",
+    "summary_en": "The feeder cattle quota would fall from 500,000 to 480,000 head. Brazil and Uruguay are among its main suppliers.",
+    "summary_pt": "A cota de gado para engorda cairia de 500 mil para 480 mil cabeças. Brasil e Uruguai estão entre os principais fornecedores.",
+    "topics": [
+      "regulations"
+    ],
+    "industries": [
+      "live-animals"
+    ]
+  },
+  {
+    "id": "russia-brazil-peanuts-beetle",
+    "date": "2026-11-16",
+    "kind": "media",
+    "url": "https://tvspb.ru/news/2026/11/16/rosselhoznadzor-zapretil-vvoz-75-tonn-arahisa-iz-brazilii",
+    "source_en": "TV St Petersburg, Russia (in Russian)",
+    "source_pt": "TV São Petersburgo, Rússia (em russo)",
+    "title_en": "Russia refuses 75 tonnes of Brazilian peanuts",
+    "title_pt": "Rússia recusa 75 toneladas de amendoim do Brasil",
+    "summary_en": "Laboratory tests on the load at the port of St Petersburg confirmed an infestation of red flour beetle, a pest of stored grain.",
+    "summary_pt": "Exames de laboratório da carga no porto de São Petersburgo confirmaram infestação por besouro castanho, praga de grãos armazenados.",
+    "topics": [
+      "rejections"
     ],
     "industries": [
       "food"
@@ -254,6 +417,212 @@
     ],
     "industries": [
       "food"
+    ]
+  },
+  {
+    "id": "russia-beans-missing-declaration",
+    "date": "2026-11-03",
+    "kind": "media",
+    "url": "https://gazeta.spb.ru/2670773-v-portu-peterburga-ne-propustili-230-tonn-fasoli-iz-kitaya/",
+    "source_en": "Gazeta.SPb, Russia (in Russian)",
+    "source_pt": "Gazeta.SPb, Rússia (em russo)",
+    "title_en": "Missing documents keep 230 tonnes of beans out of Russia",
+    "title_pt": "Falta de documentos barra 230 toneladas de feijão na Rússia",
+    "summary_en": "The dried beans from China reached St Petersburg by sea without a declaration of conformity or test reports, so entry was refused.",
+    "summary_pt": "O feijão seco da China chegou por mar a São Petersburgo sem declaração de conformidade nem laudos de testes, e a entrada foi recusada.",
+    "topics": [
+      "rejections"
+    ],
+    "industries": [
+      "food"
+    ]
+  },
+  {
+    "id": "uae-poultry-disease-free-declaration",
+    "date": "2026-11-03",
+    "kind": "media",
+    "url": "https://www.spglobal.com/energy/en/news-research/latest-news/agriculture/110326-uae-requires-poultry-imports-from-disease-free-states-amid-outbreak",
+    "source_en": "S&P Global",
+    "source_pt": "S&P Global (em inglês)",
+    "title_en": "UAE asks for disease-free declaration on live poultry imports",
+    "title_pt": "Emirados exigem declaração sanitária para importar aves vivas",
+    "summary_en": "Certificates for live birds, hatching eggs and day-old chicks must state that they come from a disease-free state.",
+    "summary_pt": "Certificados de aves vivas, ovos férteis e pintinhos de um dia devem declarar que a origem é um estado livre da doença.",
+    "topics": [
+      "regulations"
+    ],
+    "industries": [
+      "food",
+      "live-animals"
+    ]
+  },
+  {
+    "id": "south-africa-brazil-poultry-open",
+    "date": "2026-10-29",
+    "kind": "media",
+    "url": "https://www.freightnews.co.za/article/sa-keeps-brazilian-poultry-imports-open",
+    "source_en": "Freight News, South Africa",
+    "source_pt": "Freight News, África do Sul (em inglês)",
+    "title_en": "South Africa keeps Brazilian poultry imports open",
+    "title_pt": "África do Sul mantém importação de aves do Brasil",
+    "summary_en": "Poultry meat, hatching eggs and chicks can still enter after a Newcastle disease outbreak if they meet veterinary certificate conditions.",
+    "summary_pt": "Carne de aves, ovos férteis e pintinhos ainda podem entrar após foco da doença de Newcastle se atenderem ao certificado veterinário.",
+    "topics": [
+      "regulations"
+    ],
+    "industries": [
+      "food",
+      "live-animals"
+    ]
+  },
+  {
+    "id": "natal-first-live-cattle-shipment",
+    "date": "2026-10-29",
+    "kind": "media",
+    "url": "https://datamarnews.com/noticias/port-of-natal-begins-live-cattle-exports-with-shipment-to-saudi-arabia/",
+    "source_en": "DatamarNews",
+    "source_pt": "DatamarNews (em inglês)",
+    "title_en": "Port of Natal ships its first live cattle, to Saudi Arabia",
+    "title_pt": "Porto de Natal embarca seu primeiro gado vivo, para a Arábia Saudita",
+    "summary_en": "The 2,700 animals left after the port met sanitary and operating requirements and Brazil's agriculture ministry authorised it.",
+    "summary_pt": "Os 2.700 animais partiram depois que o porto cumpriu exigências sanitárias e operacionais e recebeu autorização do Mapa.",
+    "topics": [
+      "regulations"
+    ],
+    "industries": [
+      "live-animals"
+    ]
+  },
+  {
+    "id": "china-suspends-promissao-beef-plant",
+    "date": "2026-10-26",
+    "kind": "media",
+    "url": "https://www.cnnbrasil.com.br/agro/frigorifico-da-mbrf-em-promissao-sp-tem-exportacoes-suspensas-pela-china/",
+    "source_en": "CNN Brasil (in Portuguese)",
+    "source_pt": "CNN Brasil",
+    "title_en": "China suspends beef from a Brazilian plant in Promissão",
+    "title_pt": "China suspende carne bovina de frigorífico em Promissão (SP)",
+    "summary_en": "The suspension of the MBRF plant took effect on 22 October 2026. The Chinese authority gave no reason and no end date.",
+    "summary_pt": "A suspensão da unidade da MBRF entrou em vigor em 22 de outubro de 2026. A autoridade chinesa não informou o motivo nem o prazo.",
+    "topics": [
+      "regulations",
+      "rejections"
+    ],
+    "industries": [
+      "food"
+    ]
+  },
+  {
+    "id": "morocco-live-buffalo-brazil",
+    "date": "2026-10-26",
+    "kind": "media",
+    "url": "https://www.moroccoworldnews.com/2026/10/343851/brazil-announces-moroccos-authorization-to-import-live-buffalo-for-slaughter/",
+    "source_en": "Morocco World News",
+    "source_pt": "Morocco World News (em inglês)",
+    "title_en": "Morocco authorises live buffalo from Brazil",
+    "title_pt": "Marrocos autoriza búfalos vivos do Brasil",
+    "summary_en": "The animals are for slaughter. Brazil announced the decision with other new openings for its farm products in five more countries.",
+    "summary_pt": "Os animais são destinados ao abate. O Brasil anunciou a decisão com outras aberturas para seus produtos em mais cinco países.",
+    "topics": [
+      "regulations"
+    ],
+    "industries": [
+      "live-animals"
+    ]
+  },
+  {
+    "id": "morocco-cattle-quota-brazil",
+    "date": "2026-10-24",
+    "kind": "media",
+    "url": "https://en.hespress.com/147905-brazil-supplies-more-than-90-of-moroccos-imported-cattle-for-slaughter-in-2026.html",
+    "source_en": "Hespress, Morocco",
+    "source_pt": "Hespress, Marrocos (em inglês)",
+    "title_en": "Morocco uses up its 2026 duty-free cattle quota",
+    "title_pt": "Marrocos esgota a cota de 2026 para gado sem imposto",
+    "summary_en": "The quota was 300,000 head of cattle for slaughter. The ministry says Brazil supplied more than 90% of the imported animals.",
+    "summary_pt": "A cota era de 300 mil cabeças de gado para abate. Segundo o ministério, o Brasil forneceu mais de 90% dos animais importados.",
+    "topics": [
+      "regulations"
+    ],
+    "industries": [
+      "live-animals"
+    ]
+  },
+  {
+    "id": "mexico-suspends-brazil-poultry",
+    "date": "2026-10-20",
+    "kind": "media",
+    "url": "https://economia.uol.com.br/noticias/estadao-conteudo/2026/10/20/mexico-suspende-importacao-avicola-do-brasil-apos-surto-de-newcastle-em-granja-de-sc.htm",
+    "source_en": "UOL, Brazil (in Portuguese)",
+    "source_pt": "UOL",
+    "title_en": "Mexico suspends poultry imports from Brazil",
+    "title_pt": "México suspende importação de aves do Brasil",
+    "summary_en": "The measure covers meat, hatching eggs and chicks up to three days old, after a Newcastle disease outbreak in Santa Catarina.",
+    "summary_pt": "A medida abrange carne, ovos férteis e pintinhos de até três dias, após um surto da doença de Newcastle em Santa Catarina.",
+    "topics": [
+      "regulations",
+      "rejections"
+    ],
+    "industries": [
+      "food",
+      "live-animals"
+    ]
+  },
+  {
+    "id": "russia-gelatine-certificate-barcodes",
+    "date": "2026-09-23",
+    "kind": "media",
+    "url": "https://fsvps.gov.ru/news/rosselhoznadzor-ne-dopustil-k-vvozu-v-primore-bolee-25-tonn-zhelatina-iz-kitaya/",
+    "source_en": "Rosselkhoznadzor, Russia (in Russian)",
+    "source_pt": "Rosselkhoznadzor, Rússia (em russo)",
+    "title_en": "Mismatched barcodes stop 25 tonnes of gelatine in Vladivostok",
+    "title_pt": "Códigos de barras divergentes param 25 toneladas de gelatina em Vladivostok",
+    "summary_en": "Each page of the veterinary certificate for the Chinese gelatine carried a different barcode number. The load can move once this is corrected.",
+    "summary_pt": "Cada página do certificado veterinário da gelatina chinesa trazia um código de barras diferente. A carga pode seguir após a correção.",
+    "topics": [
+      "rejections",
+      "regulations"
+    ],
+    "industries": [
+      "food"
+    ]
+  },
+  {
+    "id": "eu-suspends-brazil-animal-products",
+    "date": "2026-09-12",
+    "kind": "media",
+    "url": "https://avinews.com/en/eu-suspends-brazilian-poultry-and-beef-imports-over-antimicrobial-compliance/",
+    "source_en": "aviNews",
+    "source_pt": "aviNews (em inglês)",
+    "title_en": "EU suspends Brazilian beef, poultry, eggs and honey",
+    "title_pt": "UE suspende carne bovina, aves, ovos e mel do Brasil",
+    "summary_en": "The suspension began on 3 September 2026. The EU says Brazil did not prove how antimicrobials are controlled in its production chain.",
+    "summary_pt": "A suspensão começou em 3 de setembro de 2026. Para a UE, o Brasil não comprovou como controla o uso de antimicrobianos na cadeia produtiva.",
+    "topics": [
+      "regulations",
+      "traceability",
+      "rejections"
+    ],
+    "industries": [
+      "food"
+    ]
+  },
+  {
+    "id": "paraguay-live-pigs-certificate",
+    "date": "2026-07-27",
+    "kind": "media",
+    "url": "https://www.gov.br/agricultura/pt-br/assuntos/noticias/2026/abertura-de-mercados-para-produtos-brasileiros-na-china-no-paraguai-e-em-palau",
+    "source_en": "Brazil's Ministry of Agriculture (in Portuguese)",
+    "source_pt": "Ministério da Agricultura e Pecuária",
+    "title_en": "Paraguay accepts health certificate for live Brazilian pigs",
+    "title_pt": "Paraguai aceita certificado sanitário para suínos vivos do Brasil",
+    "summary_en": "The new international health certificate covers live pigs for slaughter. China and Palau also opened to other Brazilian products.",
+    "summary_pt": "O novo Certificado Sanitário Internacional vale para suínos vivos destinados ao abate. China e Palau também abriram mercado a outros produtos.",
+    "topics": [
+      "regulations"
+    ],
+    "industries": [
+      "live-animals"
     ]
   },
   {
