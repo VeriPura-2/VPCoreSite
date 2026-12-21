@@ -1,5 +1,29 @@
 [
   {
+    "id": "ravelalpha-iota-trade-compliance",
+    "date": "2026-11-28",
+    "kind": "media",
+    "url": "https://ravelalpha.com/iota-veripura-ai-agents-global-trade-compliance/",
+    "source_en": "Article, RavelAlpha",
+    "source_pt": "Artigo, RavelAlpha",
+    "title_en": "RavelAlpha looks at VeriPura's trade document checks",
+    "title_pt": "RavelAlpha analisa a verificação de documentos da VeriPura",
+    "summary_en": "A profile of VeriPura Core, its 70+ specialist agents and its use of IOTA, with a note on what the Brazil to UK beef document test has not yet shown publicly.",
+    "summary_pt": "Um perfil do VeriPura Core, com mais de 70 agentes especializados e uso da IOTA, e o que o teste com documentos de carne bovina do Brasil ao Reino Unido ainda não mostrou."
+  },
+  {
+    "id": "iota-news-supply-chain-checks",
+    "date": "2026-11-24",
+    "kind": "media",
+    "url": "https://iota.news/veripura-iota-ki-lieferketten-compliance/",
+    "source_en": "Article, IOTA News (in German)",
+    "source_pt": "Artigo, IOTA News (em alemão)",
+    "title_en": "IOTA News on AI and blockchain in supply chain checks",
+    "title_pt": "IOTA News: IA e blockchain na verificação da cadeia de suprimentos",
+    "summary_en": "How VeriPura reviews trade documents before shipping, where IOTA fits in, and which questions about live use remain open.",
+    "summary_pt": "Como a VeriPura verifica documentos comerciais antes do embarque, onde a IOTA entra e quais perguntas sobre o uso em produção seguem em aberto."
+  },
+  {
     "id": "space-f-batch-7-announcement",
     "date": "2026-04-24",
     "kind": "post",
