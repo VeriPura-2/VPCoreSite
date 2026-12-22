@@ -18,6 +18,22 @@
     ]
   },
   {
+    "id": "kryptorevolution-vechain-eu-product-passport",
+    "date": "2026-12-16",
+    "kind": "media",
+    "url": "https://kryptorevolution.de/vechain-verpflichtender-eu-produktpass/",
+    "source_en": "Article, Kryptorevolution (in German)",
+    "source_pt": "Artigo, Kryptorevolution (em alemão)",
+    "title_en": "Kryptorevolution on EU product passports names VeriPura",
+    "title_pt": "Kryptorevolution cita a VeriPura ao falar do passaporte de produto da UE",
+    "summary_en": "An article on VeChain and the coming EU digital product passport mentions IOTA's work with VeriPura on verifying international trade documents.",
+    "summary_pt": "Um artigo sobre a VeChain e o futuro passaporte digital de produto da UE menciona o trabalho da IOTA com a VeriPura na verificação de documentos de comércio internacional.",
+    "topics": [
+      "about"
+    ],
+    "industries": []
+  },
+  {
     "id": "poland-timber-origin-arrests",
     "date": "2026-12-16",
     "kind": "media",
@@ -282,6 +298,38 @@
     ]
   },
   {
+    "id": "kryptorevolution-basiqr-care-labels",
+    "date": "2026-12-04",
+    "kind": "media",
+    "url": "https://kryptorevolution.de/iota-auf-dem-pflegeetikett/",
+    "source_en": "Article, Kryptorevolution (in German)",
+    "source_pt": "Artigo, Kryptorevolution (em alemão)",
+    "title_en": "Kryptorevolution names VeriPura among IOTA supply chain uses",
+    "title_pt": "Kryptorevolution cita a VeriPura entre os usos da IOTA na cadeia de suprimentos",
+    "summary_en": "A piece on BasiQR's digital care labels for fashion brands lists VeriPura as an IOTA application for international supply chains.",
+    "summary_pt": "Uma matéria sobre as etiquetas digitais da BasiQR para marcas de moda cita a VeriPura como uma aplicação da IOTA em cadeias de suprimentos internacionais.",
+    "topics": [
+      "about"
+    ],
+    "industries": []
+  },
+  {
+    "id": "ravelalpha-iota-leira-study",
+    "date": "2026-12-03",
+    "kind": "media",
+    "url": "https://ravelalpha.com/iota-hyperledger-fabric-leira-performance-study/",
+    "source_en": "Article, RavelAlpha",
+    "source_pt": "Artigo, RavelAlpha",
+    "title_en": "RavelAlpha mentions VeriPura in an IOTA research write-up",
+    "title_pt": "RavelAlpha menciona a VeriPura em análise de pesquisa sobre a IOTA",
+    "summary_en": "A look at an IOTA and Hyperledger Fabric study names VeriPura's trade compliance work as a related project on sharing and verifying business data.",
+    "summary_pt": "Uma análise de um estudo sobre IOTA e Hyperledger Fabric cita o trabalho de compliance comercial da VeriPura como projeto relacionado à troca e verificação de dados entre empresas.",
+    "topics": [
+      "about"
+    ],
+    "industries": []
+  },
+  {
     "id": "nigeria-apapa-hidden-medicines",
     "date": "2026-12-03",
     "kind": "media",
@@ -355,6 +403,22 @@
     "industries": [
       "food"
     ]
+  },
+  {
+    "id": "altcoins-analysis-iota-trade-ecosystem",
+    "date": "2026-11-30",
+    "kind": "media",
+    "url": "https://altcoinsanalysis.com/iota-builds-international-trade-ecosystem-with-investec-teta-and-major-uk-importers/",
+    "source_en": "Article, AltCoins Analysis",
+    "source_pt": "Artigo, AltCoins Analysis",
+    "title_en": "AltCoins Analysis on IOTA's trade network and VeriPura",
+    "title_pt": "AltCoins Analysis sobre a rede comercial da IOTA e a VeriPura",
+    "summary_en": "An overview of the companies building trade tools on IOTA, describing VeriPura as the AI layer that reviews the paperwork behind international shipments.",
+    "summary_pt": "Um panorama das empresas que criam ferramentas de comércio na IOTA, que descreve a VeriPura como a camada de IA que revisa a documentação dos embarques internacionais.",
+    "topics": [
+      "about"
+    ],
+    "industries": []
   },
   {
     "id": "ravelalpha-iota-trade-compliance",
