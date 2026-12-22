@@ -138,6 +138,14 @@ class LabelTests(unittest.TestCase):
     def test_repeated(self) -> None:
         self.assertTrue(any("repeated" in e for e in self.errs(topics=["about", "about"])))
 
+    def test_langs_valid(self) -> None:
+        self.assertEqual(bn.validate([item(1, langs=["pt"]), item(0, id="b", url="https://example.com/b", date="2025-01-01", langs=["en", "pt"])], PT), [])
+
+    def test_langs_invalid(self) -> None:
+        for bad in ([], ["es"], ["pt", "pt"], "pt"):
+            errs = bn.validate([item(1, langs=bad)], PT)
+            self.assertTrue(any("'langs'" in e for e in errs), bad)
+
     def test_industry_news_needs_an_industry(self) -> None:
         self.assertTrue(any("industries" in e for e in self.errs(topics=["fraud"])))
 
@@ -185,6 +193,27 @@ class BuildTests(unittest.TestCase):
         news = (root / "news.html").read_text(encoding="utf-8")
         self.assertIn('data-topic="about"', news)
         self.assertNotIn('data-topic="fraud"', news)
+
+    def test_pt_only_item(self) -> None:
+        ind = {"topics": ["traceability"], "industries": ["food"]}
+        items = [item(9, title_en="Only", title_pt="So PT", langs=["pt"], **ind)]
+        items += [item(n, **ind) for n in range(8, 4, -1)]
+        root = make_root(items)
+        self.assertEqual(run(root)[0], 0)
+        en_home = (root / "index.html").read_text(encoding="utf-8")
+        pt_home = (root / "pt-br/index.html").read_text(encoding="utf-8")
+        en_news = (root / "news.html").read_text(encoding="utf-8")
+        pt_news = (root / "pt-br/news.html").read_text(encoding="utf-8")
+        self.assertNotIn("Only", en_home + en_news)
+        self.assertNotIn("data-lang-only", en_home + en_news)
+        self.assertIn('data-lang-only="pt"', pt_news)
+        self.assertEqual(en_news.count("<li "), 4)
+        self.assertEqual(pt_news.count("<li "), 5)
+        # Home: 3 shared items in each language, plus the newer PT-only item on the PT page.
+        self.assertEqual([n for n in range(8, 4, -1) if f"Title {n}<" in en_home], [8, 7, 6])
+        self.assertEqual([n for n in range(8, 4, -1) if f"Titulo {n}<" in pt_home], [8, 7, 6])
+        self.assertIn("So PT", pt_home)
+        self.assertEqual(pt_home.count("<li "), 4)
 
     def test_industry_card(self) -> None:
         root = make_root([item(1, topics=["fraud", "rejections"], industries=["cosmetics", "food"])])

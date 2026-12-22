@@ -27,6 +27,7 @@ Fields: id, date, kind, url, source_en, source_pt, title_en, title_pt, summary_e
 - kind: `press` (VeriPura press release), `media` (third party article, programme or profile), `post` (LinkedIn or X post).
 - source: where it appeared, for example "Press release, PR Newswire" or "Post by Onno Stienen, LinkedIn".
 - topics: a list with one or more of `about` (about VeriPura), `regulations`, `traceability`, `rejections` (port rejections and delays), `fraud`, `global-trade` (trade figures, tariffs and trade disputes, new routes). An item can carry several. `about` puts the item in the VeriPura group, every other item goes to industry news. Never use `about` for an article that does not name VeriPura.
+- langs (optional): `["pt"]` or `["en"]` to show an item on the pages of one language only, when Thomas asks for that. Leave it out to show the item in both. Title, summary and source are still needed in both languages. The home page then shows the item on top of the 3 items both languages share.
 - industries: a list from `food`, `live-animals`, `building-supplies`, `cosmetics`, `supplements`, `pharmaceuticals`. Industry news needs at least one. All topics apply to all industries. Use `[]` for news about VeriPura.
 - Industry news: the date is shown on the card, so it must be the real publication date. Name a cause, an error or fraud only if the source does, and keep an allegation an allegation. Never suggest VeriPura was involved.
 - title: max 100 characters. summary: max 220 characters. Source labels max 80.

@@ -125,12 +125,21 @@ class _Collector(HTMLParser):
         self._in_title = False
         self._script_idx: int | None = None
         self._form: FormInfo | None = None
+        self._skip_tag: str | None = None
+        self._skip_depth = 0
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         d = {k: (v if v is not None else "") for k, v in attrs}
-        if tag in self.tag_counts:
-            self.tag_counts[tag] += 1
-        if "id" in d:
+        if self._skip_tag is None and "data-lang-only" in d:
+            self._skip_tag, self._skip_depth = tag, 0
+        if self._skip_tag is not None:
+            # A news card shown in one language only (data-lang-only) is left out of the EN/PT parity counts and ids.
+            if tag == self._skip_tag:
+                self._skip_depth += 1
+        else:
+            if tag in self.tag_counts:
+                self.tag_counts[tag] += 1
+        if "id" in d and self._skip_tag is None:
             self.ids.append(d["id"])
             if tag == "section":
                 self.section_ids.append(d["id"])
@@ -160,6 +169,10 @@ class _Collector(HTMLParser):
                 self._form.hidden[d.get("name", "")] = d.get("value", "")
 
     def handle_endtag(self, tag: str) -> None:
+        if self._skip_tag is not None and tag == self._skip_tag:
+            self._skip_depth -= 1
+            if self._skip_depth <= 0:
+                self._skip_tag = None
         if tag == "title":
             self._in_title = False
         elif tag == "script":
