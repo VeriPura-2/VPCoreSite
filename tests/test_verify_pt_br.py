@@ -333,6 +333,14 @@ class TestFixtures(FixtureCase):
         self.pt('id="contact"', 'id="contato"')
         self.assertFalse(v.check_parity(self.tmp, FIX_PAIR).ok)
 
+    def test_lang_only_card_left_out_of_parity(self) -> None:  # V48
+        self.pt('<h2>Título.</h2><p>Texto.</p>', '<h2>Título.</h2><p>Texto.</p><div data-lang-only="pt"><h3>Só PT</h3><p>Texto.</p><p>Mais.</p></div>')
+        self.assertTrue(v.check_parity(self.tmp, FIX_PAIR).ok)
+
+    def test_extra_paragraph_still_fails_parity(self) -> None:  # V49
+        self.pt('<h2>Título.</h2><p>Texto.</p>', '<h2>Título.</h2><p>Texto.</p><p>Extra.</p>')
+        self.assertFalse(v.check_parity(self.tmp, FIX_PAIR).ok)
+
     def test_meta_not_translated(self) -> None:  # V26
         self.pt('<meta property="og:description" content="Descrição em português.">',
                 '<meta property="og:description" content="English description.">')

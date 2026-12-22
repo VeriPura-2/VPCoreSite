@@ -3,6 +3,8 @@
 
 Home pages (index.html, pt-br/index.html): newest 3 items about VeriPura, then newest 3 industry items.
 News pages (news.html, pt-br/news.html): topic filter buttons and every item.
+An item with the optional "langs" list (for example ["pt"]) shows only on the pages of those languages.
+Such a card carries data-lang-only, and the home pages still show 3 items per group that both languages share.
 
 Usage:
     python3 scripts/build_news.py            validate, then rewrite the lists
@@ -68,6 +70,8 @@ FIELDS: tuple[str, ...] = (
     "title_en", "title_pt", "summary_en", "summary_pt",
 )
 LISTS: tuple[str, ...] = ("topics", "industries")
+OPTIONAL: tuple[str, ...] = ("langs",)
+LANGS: tuple[str, ...] = ("en", "pt")
 LIMITS: dict[str, int] = {
     "id": 80, "url": 500, "source_en": 80, "source_pt": 80,
     "title_en": 100, "title_pt": 100, "summary_en": 220, "summary_pt": 220,
@@ -158,7 +162,7 @@ def validate(items: Any, pt_terms: Sequence[str]) -> list[str]:
             continue
         if isinstance(it.get("id"), str):
             tag = f"item {n} ({it['id']})"
-        for k in sorted(set(it) - set(FIELDS) - set(LISTS)):
+        for k in sorted(set(it) - set(FIELDS) - set(LISTS) - set(OPTIONAL)):
             errs.append(f"{tag}: unknown field '{k}'")
         ok = True
         for k in FIELDS:
@@ -169,6 +173,11 @@ def validate(items: Any, pt_terms: Sequence[str]) -> list[str]:
         if not ok:
             continue
         errs.extend(f"{tag}: {e}" for e in check_labels(it))
+        if "langs" in it:
+            lv = it["langs"]
+            if (not isinstance(lv, list) or not lv or len(set(lv)) != len(lv)
+                    or not all(isinstance(x, str) and x in LANGS for x in lv)):
+                errs.append(f"{tag}: 'langs' must be a non-empty list of distinct values from {', '.join(LANGS)}")
         for k, mx in LIMITS.items():
             if len(it[k]) > mx:
                 errs.append(f"{tag}: '{k}' is {len(it[k])} chars, max {mx}")
@@ -209,6 +218,31 @@ def validate(items: Any, pt_terms: Sequence[str]) -> list[str]:
     return errs
 
 
+def shown_in(it: dict[str, Any], lang: str) -> bool:
+    """True when the item appears on the pages of this language (all languages when 'langs' is absent)."""
+    return lang in it.get("langs", LANGS)
+
+
+def lang_only(it: dict[str, Any]) -> bool:
+    """True when the item does not appear in every language."""
+    return not all(shown_in(it, x) for x in LANGS)
+
+
+def home_slice(group: Sequence[dict[str, Any]], lang: str) -> list[dict[str, Any]]:
+    """Items for one home group: up to HOME_ITEMS items shared by all languages, plus newer items only for this language."""
+    out: list[dict[str, Any]] = []
+    shared = 0
+    for it in group:
+        if shared >= HOME_ITEMS:
+            break
+        if not shown_in(it, lang):
+            continue
+        out.append(it)
+        if not lang_only(it):
+            shared += 1
+    return out
+
+
 def is_about(it: dict[str, Any]) -> bool:
     """True when the item is about VeriPura itself, False for industry news."""
     return ABOUT in it["topics"]
@@ -235,8 +269,9 @@ def render_item(it: dict[str, Any], lang: str) -> str:
         src += ", " + long_date(it["date"], lang)
         names = ", ".join(INDUSTRIES[i][lang] for i in INDUSTRIES if i in it["industries"])
         foot = f'<p class="ind">{TEXT[lang]["industry"]}: {esc(names)}</p>'
+    only = f' data-lang-only="{lang}"' if lang_only(it) else ""
     return (
-        f'      <li data-topics="{" ".join(topics)}"><div class="chips">{chips}</div><p class="src">{esc(src)}</p>'
+        f'      <li data-topics="{" ".join(topics)}"{only}><div class="chips">{chips}</div><p class="src">{esc(src)}</p>'
         f'<h3><a href="{html.escape(it["url"], quote=True)}" target="_blank" rel="noopener noreferrer">'
         f'{esc(it[f"title_{lang}"])}</a></h3><p>{esc(it[f"summary_{lang}"])}</p>{foot}</li>'
     )
@@ -256,7 +291,7 @@ def render(items: Sequence[dict[str, Any]], lang: str, view: str) -> str:
         for title, group in groups:
             if group:
                 rows.append(f'    <h3 class="newsgroup">{title}</h3>')
-                rows.extend(render_ul(group[:HOME_ITEMS], lang))
+                rows.extend(render_ul(home_slice(group, lang), lang))
         rows.append(f'    <p class="allnews"><a href="news.html">{TEXT[lang]["see"]}</a></p>')
         return "\n".join(rows)
     used = [t for t in TOPICS if any(t in it["topics"] for it in items)]
@@ -264,7 +299,7 @@ def render(items: Sequence[dict[str, Any]], lang: str, view: str) -> str:
     rows.append(f'      <button type="button" data-topic="" aria-pressed="true">{TEXT[lang]["all"]}</button>')
     rows.extend(f'      <button type="button" id="{t}" data-topic="{t}" aria-pressed="false">{TOPICS[t][lang]}</button>' for t in used)
     rows.append("    </div>")
-    rows.extend(render_ul(items, lang))
+    rows.extend(render_ul([i for i in items if shown_in(i, lang)], lang))
     return "\n".join(rows)
 
 
