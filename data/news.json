@@ -1,5 +1,64 @@
 [
   {
+    "id": "korea-imported-cosmetics-safety-tests",
+    "date": "2026-12-23",
+    "kind": "media",
+    "url": "https://en.sedaily.com/business/2026/12/23/one-in-five-imported-cosmetics-fails-korean-safety-standards",
+    "source_en": "Seoul Economic Daily",
+    "source_pt": "Seoul Economic Daily (em inglês)",
+    "title_en": "One in five imported cosmetics breaks Korean safety rules",
+    "title_pt": "Um em cada cinco cosméticos importados não atende às regras da Coreia",
+    "summary_en": "Of 1,200 cosmetics bought online, 217 did not meet safety standards, most from China. Most suspected fakes tested were counterfeit, and customs was asked to stop the products at the border.",
+    "summary_pt": "De 1.200 cosméticos comprados on-line, 217 não atenderam aos padrões de segurança, a maioria da China. A maior parte dos suspeitos era falsa, e a alfândega foi acionada para reter os produtos na fronteira.",
+    "topics": [
+      "fraud",
+      "rejections"
+    ],
+    "industries": [
+      "cosmetics"
+    ]
+  },
+  {
+    "id": "brazil-senate-eu-meat-ban",
+    "date": "2026-12-22",
+    "kind": "media",
+    "url": "https://economicnewsbrasil.com.br/2026/12/22/embargo-carne-brasileira-uniao-europeia",
+    "source_en": "Economic News Brasil (in Portuguese)",
+    "source_pt": "Economic News Brasil",
+    "title_en": "Brazilian senators push back on the EU ban on Brazilian meat",
+    "title_pt": "Senadores pedem reação à suspensão da carne brasileira pela UE",
+    "summary_en": "Twelve senators asked the government to weigh countermeasures. The EU suspension, linked to rules on antimicrobials, stayed in place after a vote in December.",
+    "summary_pt": "Doze senadores pediram ao governo que avalie contramedidas. A suspensão da UE, ligada às regras sobre antimicrobianos, foi mantida após uma votação em dezembro.",
+    "topics": [
+      "global-trade",
+      "regulations"
+    ],
+    "industries": [
+      "food"
+    ],
+    "langs": [
+      "pt"
+    ]
+  },
+  {
+    "id": "uk-fake-cosmetics-seized-2026",
+    "date": "2026-12-21",
+    "kind": "media",
+    "url": "https://www.gov.uk/government/news/fake-toys-no-joy-border-force-warns-families-before-christmas",
+    "source_en": "GOV.UK, Border Force",
+    "source_pt": "GOV.UK, Border Force (em inglês)",
+    "title_en": "UK Border Force seized about 208,000 fake cosmetics in 2026",
+    "title_pt": "Força de Fronteira do Reino Unido apreendeu cerca de 208 mil cosméticos falsos em 2026",
+    "summary_en": "The goods were worth over £20.5 million. At Felixstowe, officers found more than 2,100 fake luxury perfumes in a single seizure on 25 November.",
+    "summary_pt": "Os produtos valiam mais de £ 20,5 milhões. Em Felixstowe, agentes encontraram mais de 2.100 perfumes de luxo falsos em uma única apreensão em 25 de novembro.",
+    "topics": [
+      "fraud"
+    ],
+    "industries": [
+      "cosmetics"
+    ]
+  },
+  {
     "id": "tracer-fstec-cattle-traceability-platform",
     "date": "2026-12-20",
     "kind": "post",
@@ -75,6 +134,49 @@
     ]
   },
   {
+    "id": "brazil-beef-china-2027-quota",
+    "date": "2026-12-15",
+    "kind": "media",
+    "url": "https://www.noticiasagricolas.com.br/noticia/433080",
+    "source_en": "Notícias Agrícolas, Brazil (in Portuguese)",
+    "source_pt": "Notícias Agrícolas",
+    "title_en": "Brazil ships beef early to land under China's 2027 quota",
+    "title_pt": "Brasil antecipa embarques de carne bovina para a cota chinesa de 2027",
+    "summary_en": "December beef exports jumped so cargoes reach China in January, when the 2027 quota of 1.128 million tonnes opens. Beef above the quota pays a 67% tariff.",
+    "summary_pt": "As exportações de carne bovina subiram em dezembro para que as cargas cheguem à China em janeiro, quando abre a cota de 2027, de 1,128 milhão de toneladas. Acima da cota, a tarifa é de 67%.",
+    "topics": [
+      "global-trade"
+    ],
+    "industries": [
+      "food"
+    ],
+    "langs": [
+      "pt"
+    ]
+  },
+  {
+    "id": "india-niger-soy-origin-probe",
+    "date": "2026-12-15",
+    "kind": "media",
+    "url": "https://www.noticiasagricolas.com.br/noticia/433059",
+    "source_en": "Reuters via Notícias Agrícolas (in Portuguese)",
+    "source_pt": "Reuters via Notícias Agrícolas",
+    "title_en": "Indian buyers avoid Niger soybeans during a customs origin probe",
+    "title_pt": "Compradores indianos evitam soja do Níger durante investigação de origem",
+    "summary_en": "Indian customs suspects Nigerian soybeans were declared as from Niger to avoid duty. Buyers are turning away, and imports may fall by about half this season.",
+    "summary_pt": "A alfândega da Índia suspeita que soja da Nigéria foi declarada como do Níger para evitar tarifa. Compradores recuam, e as importações podem cair pela metade na safra.",
+    "topics": [
+      "fraud",
+      "global-trade"
+    ],
+    "industries": [
+      "food"
+    ],
+    "langs": [
+      "pt"
+    ]
+  },
+  {
     "id": "indonesia-fresh-durian-china",
     "date": "2026-12-15",
     "kind": "media",
@@ -92,6 +194,24 @@
     ],
     "industries": [
       "food"
+    ]
+  },
+  {
+    "id": "nigeria-falsified-diclofenac-india",
+    "date": "2026-12-14",
+    "kind": "media",
+    "url": "https://allafrica.com/stories/202612150121.html",
+    "source_en": "Premium Times via AllAfrica",
+    "source_pt": "Premium Times via AllAfrica (em inglês)",
+    "title_en": "Nigeria seizes suspected falsified painkillers imported from India",
+    "title_pt": "Nigéria apreende analgésicos suspeitos de falsificação vindos da Índia",
+    "summary_en": "NAFDAC seized 1,923 cartons of unregistered diclofenac in Zaria. The registration number on the packs belonged to a different brand whose licence expired in 2023.",
+    "summary_pt": "A NAFDAC apreendeu 1.923 caixas de diclofenaco sem registro em Zaria. O número de registro nas embalagens pertencia a outra marca, com licença vencida em 2023.",
+    "topics": [
+      "fraud"
+    ],
+    "industries": [
+      "pharmaceuticals"
     ]
   },
   {
@@ -320,6 +440,24 @@
     ]
   },
   {
+    "id": "indonesia-draft-imported-fish-rules",
+    "date": "2026-12-07",
+    "kind": "media",
+    "url": "https://epingalert.org/en/Search?hsCodes=22734&countryIds=C360&viewData=+G%2FTBT%2FN%2FIDN%2F198",
+    "source_en": "WTO ePing",
+    "source_pt": "WTO ePing (em inglês)",
+    "title_en": "Indonesia drafts quality and safety controls for imported fish",
+    "title_pt": "Indonésia prepara controles de qualidade e segurança para pescado importado",
+    "summary_en": "Indonesia notified the WTO of a draft regulation on imported fish and fishery products (G/TBT/N/IDN/198). Comments are open until 5 February 2027.",
+    "summary_pt": "A Indonésia notificou à OMC uma proposta de regulamento sobre pescado e produtos da pesca importados (G/TBT/N/IDN/198). Comentários são aceitos até 5 de fevereiro de 2027.",
+    "topics": [
+      "regulations"
+    ],
+    "industries": [
+      "food"
+    ]
+  },
+  {
     "id": "kryptorevolution-basiqr-care-labels",
     "date": "2026-12-04",
     "kind": "media",
@@ -389,6 +527,29 @@
     ]
   },
   {
+    "id": "us-foreign-importer-of-record-rule",
+    "date": "2026-12-02",
+    "kind": "media",
+    "url": "https://www.supplychaindive.com/news/cbp-preps-new-rules-for-foreign-businesses-to-import-goods-in-2027/876048/",
+    "source_en": "Supply Chain Dive",
+    "source_pt": "Supply Chain Dive (em inglês)",
+    "title_en": "New US rule for foreign importers of record from 5 January 2027",
+    "title_pt": "Nova regra dos EUA para importadores estrangeiros a partir de 5 de janeiro de 2027",
+    "summary_en": "Non-US importers of record must be CTPAT validated or use a CTPAT-validated customs broker. US importers must give their broker proof of US status.",
+    "summary_pt": "Importadores de fora dos EUA precisam ter validação CTPAT ou usar um despachante aduaneiro validado no CTPAT. Importadores dos EUA devem comprovar seu status ao despachante.",
+    "topics": [
+      "regulations"
+    ],
+    "industries": [
+      "food",
+      "live-animals",
+      "building-supplies",
+      "cosmetics",
+      "supplements",
+      "pharmaceuticals"
+    ]
+  },
+  {
     "id": "nigeria-lekki-tomato-paste",
     "date": "2026-12-02",
     "kind": "media",
@@ -421,6 +582,25 @@
     "summary_pt": "A investigação abrange frango congelado do Brasil, da França, da Rússia e da Ucrânia. O setor brasileiro nega a prática.",
     "topics": [
       "global-trade"
+    ],
+    "industries": [
+      "food"
+    ]
+  },
+  {
+    "id": "russia-indian-shrimp-plant-ban",
+    "date": "2026-11-30",
+    "kind": "media",
+    "url": "https://www.interfax.com/newsroom/top-stories/120076/",
+    "source_en": "Interfax",
+    "source_pt": "Interfax (em inglês)",
+    "title_en": "Russia bans frozen shrimp from an Indian plant",
+    "title_pt": "Rússia suspende camarão congelado de uma fábrica indiana",
+    "summary_en": "Rosselkhoznadzor stopped imports from one Indian plant from 3 December after repeated findings of Staphylococcus aureus. Earlier shipments face laboratory checks.",
+    "summary_pt": "O Rosselkhoznadzor suspendeu as importações de uma fábrica indiana a partir de 3 de dezembro, após detectar Staphylococcus aureus repetidas vezes. Cargas anteriores passam por análise laboratorial.",
+    "topics": [
+      "rejections",
+      "regulations"
     ],
     "industries": [
       "food"
