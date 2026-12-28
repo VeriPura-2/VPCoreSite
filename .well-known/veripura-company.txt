@@ -1,1 +1,2 @@
 veripura-company=d35e9c281f92077d41ea04c9c5e06aa7
+veripura-did=did:iota:testnet:0x9380cac246cd8c972c85967954eb8d3d12d58540a06cb7cf80c337439b98f8d0
