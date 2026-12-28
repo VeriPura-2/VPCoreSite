@@ -1,0 +1,18 @@
+{
+  "@context": [
+    "https://www.w3.org/ns/did/v1",
+    "https://w3id.org/security/multikey/v1"
+  ],
+  "id": "did:web:veripura.com",
+  "verificationMethod": [
+    {
+      "id": "did:web:veripura.com#key-0a8f19ed",
+      "type": "Multikey",
+      "controller": "did:web:veripura.com",
+      "publicKeyMultibase": "zDnaekAyNDzfpWfHA7NeUmX16NV3scjPqF2f5AcWo4Sowyosk"
+    }
+  ],
+  "assertionMethod": [
+    "did:web:veripura.com#key-0a8f19ed"
+  ]
+}
