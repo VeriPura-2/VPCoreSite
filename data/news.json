@@ -1,5 +1,103 @@
 [
   {
+    "id": "brazil-farm-exports-eight-market-limits",
+    "date": "2026-12-28",
+    "kind": "media",
+    "url": "https://www.cnnbrasil.com.br/blogs/isadora-camargo/agro/agro-sob-restricoes-de-8-mercados-encerra-2026-sob-ameaca-bilionaria/",
+    "source_en": "CNN Brasil (in Portuguese)",
+    "source_pt": "CNN Brasil",
+    "title_en": "Brazilian farm exports end 2026 facing limits in eight markets",
+    "title_pt": "Agro brasileiro fecha 2026 com restrições em oito mercados",
+    "summary_en": "The EU, Saudi Arabia, China, Mexico and others restrict Brazilian meat over antimicrobial controls, Newcastle disease or trade probes. Abiec puts EU beef losses at US$504 million since September.",
+    "summary_pt": "UE, Arábia Saudita, China, México e outros restringem carnes brasileiras por controle de antimicrobianos, doença de Newcastle ou investigações comerciais. A Abiec estima perdas de US$ 504 milhões com a UE desde setembro.",
+    "topics": [
+      "regulations",
+      "global-trade"
+    ],
+    "industries": [
+      "food"
+    ],
+    "langs": [
+      "pt"
+    ]
+  },
+  {
+    "id": "philippines-pork-import-ban-extended",
+    "date": "2026-12-28",
+    "kind": "media",
+    "url": "https://pna.gov.ph/article/da-extends-pork-import-ban-to-feb-25-2027",
+    "source_en": "Philippine News Agency",
+    "source_pt": "Philippine News Agency (em inglês)",
+    "title_en": "Philippines extends its pork import ban to 25 February 2027",
+    "title_pt": "Filipinas estendem a suspensão das importações de carne suína até 25 de fevereiro de 2027",
+    "summary_en": "Department Order No. 35 adds 30 days to the safeguard ban. Licensed processors may import 9,100 tonnes for processing only, not for retail sale.",
+    "summary_pt": "A Ordem Departamental nº 35 acrescenta 30 dias à suspensão de salvaguarda. Processadores licenciados podem importar 9.100 toneladas só para processamento, não para o varejo.",
+    "topics": [
+      "regulations",
+      "global-trade"
+    ],
+    "industries": [
+      "food"
+    ]
+  },
+  {
+    "id": "russia-apple-imports-quarantine-pests",
+    "date": "2026-12-24",
+    "kind": "media",
+    "url": "https://georgiatoday.ge/russia-may-restrict-apple-imports-from-georgia-and-eight-other-countries/",
+    "source_en": "Georgia Today",
+    "source_pt": "Georgia Today (em inglês)",
+    "title_en": "Russia may restrict apple imports from nine countries over pests",
+    "title_pt": "Rússia pode restringir maçãs de nove países por pragas",
+    "summary_en": "Rosselkhoznadzor reports more quarantine pests in apples from countries including China, Chile and Argentina, linked to phytosanitary breaches. No restriction has been announced yet.",
+    "summary_pt": "O Rosselkhoznadzor relata mais pragas quarentenárias em maçãs de países como China, Chile e Argentina, ligadas a falhas fitossanitárias. Nenhuma restrição foi anunciada ainda.",
+    "topics": [
+      "rejections",
+      "regulations"
+    ],
+    "industries": [
+      "food"
+    ]
+  },
+  {
+    "id": "romania-draft-pork-traceability-labels",
+    "date": "2026-12-24",
+    "kind": "media",
+    "url": "https://agerpres.ro/english/2026/12/24/romania-proposes-stricter-pork-traceability-rules-mandatory-slaughter-date-labelling-and-colour-code--1625346",
+    "source_en": "Agerpres",
+    "source_pt": "Agerpres (em inglês)",
+    "title_en": "Romania drafts pork traceability rules that also cover imports",
+    "title_pt": "Romênia prepara regras de rastreabilidade da carne suína que valem para importados",
+    "summary_en": "The draft order, open for consultation, requires the slaughter date on all pork, including imports. Coloured dots would show thawed or chilled meat.",
+    "summary_pt": "A proposta de portaria, em consulta pública, exige a data de abate em toda carne suína, inclusive importada. Pontos coloridos indicariam carne descongelada ou resfriada.",
+    "topics": [
+      "regulations",
+      "traceability"
+    ],
+    "industries": [
+      "food"
+    ]
+  },
+  {
+    "id": "us-fda-power-destroy-refused-imports",
+    "date": "2026-12-23",
+    "kind": "media",
+    "url": "https://www.seafoodsource.com/news/us-congress-authorizes-fda-to-destroy-seafood-denied-port-entry",
+    "source_en": "SeafoodSource",
+    "source_pt": "SeafoodSource (em inglês)",
+    "title_en": "US Congress votes to let the FDA destroy refused food imports",
+    "title_pt": "Congresso dos EUA vota para que a FDA destrua alimentos importados recusados",
+    "summary_en": "The bill lets the FDA destroy refused shipments that pose a significant public health concern, instead of letting them be sent elsewhere. It awaits the President's signature.",
+    "summary_pt": "O projeto permite que a FDA destrua cargas recusadas que representem risco relevante à saúde pública, em vez de deixá-las seguir para outro destino. Aguarda a sanção presidencial.",
+    "topics": [
+      "regulations",
+      "rejections"
+    ],
+    "industries": [
+      "food"
+    ]
+  },
+  {
     "id": "korea-imported-cosmetics-safety-tests",
     "date": "2026-12-23",
     "kind": "media",
@@ -96,6 +194,24 @@
     ],
     "industries": [
       "food"
+    ]
+  },
+  {
+    "id": "uk-draft-cosmetic-ingredient-limits",
+    "date": "2026-12-16",
+    "kind": "media",
+    "url": "https://cosmetic.chemlinked.com/news/cosmetic-news/uk-proposes-updates-to-cosmetic-ingredient-restrictions",
+    "source_en": "ChemLinked",
+    "source_pt": "ChemLinked (em inglês)",
+    "title_en": "UK drafts new limits on cosmetic ingredients",
+    "title_pt": "Reino Unido propõe novos limites para ingredientes de cosméticos",
+    "summary_en": "The UK notified the WTO of a draft restricting silver, daidzein and other substances in cosmetics. Comments are open until 13 February 2027. Adoption is planned for 1 March 2027.",
+    "summary_pt": "O Reino Unido notificou à OMC uma proposta que restringe prata, daidzeína e outras substâncias em cosméticos. Comentários são aceitos até 13 de fevereiro de 2027. A adoção está prevista para 1º de março de 2027.",
+    "topics": [
+      "regulations"
+    ],
+    "industries": [
+      "cosmetics"
     ]
   },
   {
@@ -1087,8 +1203,8 @@
     "source_pt": "CIRS Group (em inglês)",
     "title_en": "Vietnam drafts new rules for cosmetics",
     "title_pt": "Vietnã prepara novas regras para cosméticos",
-    "summary_en": "Import notifications would need a Certificate of Free Sale and proof of good manufacturing practice. The proposed start is 1 January 2027.",
-    "summary_pt": "Notificações de importação exigiriam Certificado de Livre Venda e prova de boas práticas de fabricação. O início proposto é 1º de janeiro de 2027.",
+    "summary_en": "Import notifications would need a Certificate of Free Sale and proof of good manufacturing practice. The proposed start was 1 January 2027. Adoption is not confirmed.",
+    "summary_pt": "Notificações de importação exigiriam Certificado de Livre Venda e prova de boas práticas de fabricação. O início proposto era 1º de janeiro de 2027. A adoção não foi confirmada.",
     "topics": [
       "regulations",
       "traceability"
