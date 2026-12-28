@@ -10,9 +10,16 @@
       "type": "Multikey",
       "controller": "did:web:veripura.com",
       "publicKeyMultibase": "zDnaekAyNDzfpWfHA7NeUmX16NV3scjPqF2f5AcWo4Sowyosk"
+    },
+    {
+      "id": "did:web:veripura.com#key-c50614a5",
+      "type": "Multikey",
+      "controller": "did:web:veripura.com",
+      "publicKeyMultibase": "zDnaeTiu6JFz2PkMUQmSZig6tQ1PDK6EY7SDftBv9Kiizv79F"
     }
   ],
   "assertionMethod": [
-    "did:web:veripura.com#key-0a8f19ed"
+    "did:web:veripura.com#key-0a8f19ed",
+    "did:web:veripura.com#key-c50614a5"
   ]
 }
