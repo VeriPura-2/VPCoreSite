@@ -1,0 +1,29 @@
+{
+  "@context": [
+    "https://www.w3.org/ns/credentials/v2",
+    {
+      "@vocab": "https://veripura.com/vocab#"
+    }
+  ],
+  "id": "https://veripura.com/.well-known/veripura-withdrawals.json",
+  "type": [
+    "VerifiableCredential",
+    "BitstringStatusListCredential"
+  ],
+  "issuer": "did:web:veripura.com",
+  "validFrom": "2026-12-28T02:24:57.958Z",
+  "credentialSubject": {
+    "id": "https://veripura.com/.well-known/veripura-withdrawals.json#list",
+    "type": "BitstringStatusList",
+    "statusPurpose": "revocation",
+    "encodedList": "uH4sIAAAAAAAAE-3BMQEAAADCoPVPbQwfoAAAAAAAAAAAAAAAAAAAAIC3AYbSVKsAQAAA"
+  },
+  "proof": {
+    "type": "DataIntegrityProof",
+    "created": "2026-12-28T02:24:57Z",
+    "verificationMethod": "did:web:veripura.com#key-0a8f19ed",
+    "cryptosuite": "ecdsa-sd-2023",
+    "proofPurpose": "assertionMethod",
+    "proofValue": "u2V0BhVhAQDF9ty7kXGRv29FJjczzA7bq-gYXxNe_v2VLoDjE_Lzmlpxuf9dGtUxhdKKmUijuh9-M6vQDoRJYEsR3TpZ1ilgjgCQDNW4gRMfn_NBqh6UV6WSz6rkTh73VXFD7FjsIhGTBn_GAoIgAAQIDBAUGBw"
+  }
+}
