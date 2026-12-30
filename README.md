@@ -12,7 +12,7 @@ Static site for VeriPura Core and its industry solutions, served with GitHub Pag
 - scripts/build_news.py: validates data/news.json and renders the newest 3 items per group into section id="media" of index.html and pt-br/index.html, and every item into news.html and pt-br/news.html (`--check` verifies only, `--links` tests URLs; not deployed)
 - docs/news-agent.md: weekly runbook for the AI agent that proposes news items (not deployed)
 
-Contact forms post to Formspree (endpoint set in each page). Complete the placeholders in privacy.html before launch.
+Contact forms post to Formspree (endpoint set in each page). Analytics and the cookie banner live in analytics.js; every page includes it.
 
 Update the news list: edit data/news.json, then `python3 scripts/build_news.py`.
 
