@@ -469,7 +469,7 @@ sup.tm{font-size:.55em;line-height:0;vertical-align:super;font-weight:500;margin
 <div class="crumbs"><div class="wrap"><nav aria-label="Breadcrumb"><ol><li><a href="index.html">Home</a></li><li aria-current="page">Privacy</li></ol></nav></div></div>
 <main class="wrap policy">
 <h1>Privacy notice</h1>
-<p class="updated">Last updated: 18 December 2026</p>
+<p class="updated">Last updated: 30 December 2026</p>
 <p>This notice explains how VeriPura handles personal data collected through veripura.com and its industry sites, such as food.veripura.com: the contact form, the link to book a call, and your visit to the site itself. It is written to meet the UK GDPR and the EU General Data Protection Regulation.</p>
 
 <h2>Who we are</h2>
@@ -480,12 +480,14 @@ sup.tm{font-size:.55em;line-height:0;vertical-align:super;font-weight:500;margin
 <li><b>Contact form.</b> Your name, company, work email, the type of engagement you are interested in (for example a pilot, managed agents or hosted API access), your industry, and your message.</li>
 <li><b>Booking a call.</b> If you book through our Google booking page, Google processes your name, email address, the time you choose and any answers you give, and shares them with us.</li>
 <li><b>Visiting the site.</b> Our hosting provider receives technical data such as your IP address and browser type when the page loads.</li>
+<li><b>How you use the site.</b> We use PostHog to record the pages you view and leave, your clicks and interactions with the site (including the link to book a call), and technical data such as your IP address and browser type. If you submit the contact form, PostHog also receives your name, work email, company, type of interest and industry, and links them to your activity on the site.</li>
 <li><b>Display preference.</b> If you switch between light and dark mode, that choice is saved in your own browser. It is not sent to us. If you choose a language, that choice is saved in your browser's local storage (localStorage) in the same way, and nothing is sent to a server.</li>
 </ul>
 
 <h2>Why we use it, and on what basis</h2>
 <ul>
 <li>To reply to your request, arrange a call, and prepare a compliance check, pilot or proposal you asked about. The legal basis is taking steps at your request before a contract, or our legitimate interest in responding to business enquiries.</li>
+<li>To understand how visitors use the site and which pages lead to enquiries. The legal basis is our legitimate interest in improving the site and our services.</li>
 <li>To keep the site working and secure. The legal basis is our legitimate interest in operating the site.</li>
 </ul>
 <p>We do not sell your personal data, we do not use it to train AI models, and we do not add you to marketing emails unless you ask us to.</p>
@@ -494,7 +496,9 @@ sup.tm{font-size:.55em;line-height:0;vertical-align:super;font-weight:500;margin
 <p>We use a small number of service providers who process data on our behalf:</p>
 <ul>
 <li><b>Formspree</b>, which delivers contact form submissions to us by email.</li>
-<li><b>Google</b>, for our booking page, calendar and email.</li>
+<li><b>Google</b>, for our booking page, calendar, email and Google Analytics.</li>
+<li><b>PostHog</b>, which provides our site analytics and stores the data in the United States.</li>
+<li><b>Cloudflare</b>, which provides Cloudflare Web Analytics and relays analytics data to PostHog.</li>
 <li><b>Our hosting provider</b>, <span class="ph">[hosting provider]</span>, which serves the site.</li>
 </ul>
 <p>We may also disclose data where the law requires it.</p>
@@ -509,7 +513,7 @@ sup.tm{font-size:.55em;line-height:0;vertical-align:super;font-weight:500;margin
 <p>You can ask us to access, correct or delete your personal data, to restrict or object to how we use it, and to receive a copy in a portable format. To use any of these rights, contact <span class="ph">[privacy email address]</span>. You can also complain to a data protection authority: in the UK, the Information Commissioner's Office (ico.org.uk); in the EU, the authority in your country or <span class="ph">[our lead supervisory authority]</span>.</p>
 
 <h2>Cookies</h2>
-<p>We measure site visits using Google Analytics (to understand page views and how visitors navigate the site) and Cloudflare Web Analytics (which Cloudflare describes as cookieless). We do not use advertising cookies. The only other items stored on your device are your light or dark display preference and your language choice, kept in your browser.</p>
+<p>We measure site visits using Google Analytics (to understand page views and how visitors navigate the site), PostHog (to understand how visitors use the site, using cookies and your browser's local storage) and Cloudflare Web Analytics (which Cloudflare describes as cookieless). We do not use advertising cookies. Apart from the analytics items above, the only items stored on your device are your light or dark display preference and your language choice, kept in your browser.</p>
 
 <h2>Changes to this notice</h2>
 <p>If we change how we handle personal data, we will update this page and the date at the top.</p>
