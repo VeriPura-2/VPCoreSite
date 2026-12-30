@@ -1,15 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-QM233JCBKT"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-QM233JCBKT');
-</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Privacy notice | VeriPura Core™</title>
@@ -406,54 +397,8 @@ sup.tm{font-size:.55em;line-height:0;vertical-align:super;font-weight:500;margin
 @media (max-width:480px){.lang-switch a[aria-current="true"],.lang-sep{display:none}}
 </style>
 <script type="application/ld+json" id="seo-ld">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://www.veripura.com/privacy.html#webpage","url":"https://www.veripura.com/privacy.html","name":"Privacy notice | VeriPura Core™","description":"How VeriPura™ handles personal data from enquiries and bookings: what we collect, why, who we share it with, how long we keep it and your rights.","isPartOf":{"@type":"WebSite","name":"VeriPura","url":"https://www.veripura.com/"},"publisher":{"@type":"Organization","name":"VeriPura","url":"https://www.veripura.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.veripura.com/"},{"@type":"ListItem","position":2,"name":"Privacy","item":"https://www.veripura.com/privacy.html"}]}]}</script>
-<!-- PostHog Analytics -->
-<script>
-  !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug getPageViewId".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
-  posthog.init('phc_koTWHHUUzLCRSUiN5YMeySPiYCcKZL9JVVkQTp68TQmM', {
-    api_host: 'https://posthog-proxy.onno-fb6.workers.dev',
-    ui_host: 'https://us.posthog.com',
-    person_profiles: 'identified_only',
-    capture_pageview: true,
-    capture_pageleave: true
-  });
-  document.addEventListener('click', function(e) {
-    var cal = e.target.closest('a[href*="calendar.app.google"]');
-    if (cal) {
-      posthog.capture('book_call_clicked', { href: cal.href, page: location.pathname });
-      return;
-    }
-    var cta = e.target.closest('.btn-solid, .btn-ghost, [data-interest]');
-    if (cta && cta.type !== 'submit') {
-      posthog.capture('cta_clicked', {
-        label: (cta.textContent || '').trim().slice(0, 80),
-        interest: cta.getAttribute('data-interest') || undefined,
-        href: cta.getAttribute('href') || undefined,
-        page: location.pathname
-      });
-    }
-  });
-  document.addEventListener('submit', function(e) {
-    var form = e.target;
-    if (!form || form.id !== 'form' || !form.checkValidity()) return;
-    var email = (form.querySelector('[name="email"]') || {}).value || '';
-    var name = (form.querySelector('[name="name"]') || {}).value || '';
-    var company = (form.querySelector('[name="company"]') || {}).value || '';
-    var interest = (form.querySelector('[name="interest"]') || {}).value || '';
-    var industry = (form.querySelector('[name="industry"]') || {}).value || '';
-    if (email) {
-      posthog.identify(email.trim().toLowerCase(), {
-        email: email.trim().toLowerCase(),
-        name: name.trim() || undefined,
-        company: company.trim() || undefined
-      });
-    }
-    posthog.capture('pilot_form_submitted', {
-      interest: interest || undefined,
-      industry: industry || undefined,
-      page: location.pathname
-    });
-  });
-</script>
+<!-- PostHog Analytics, after cookie consent -->
+<script src="analytics.js" defer></script>
 </head>
 <body>
 <nav class="nav" aria-label="Main">
@@ -469,23 +414,25 @@ sup.tm{font-size:.55em;line-height:0;vertical-align:super;font-weight:500;margin
 <div class="crumbs"><div class="wrap"><nav aria-label="Breadcrumb"><ol><li><a href="index.html">Home</a></li><li aria-current="page">Privacy</li></ol></nav></div></div>
 <main class="wrap policy">
 <h1>Privacy notice</h1>
-<p class="updated">Last updated: 18 December 2026</p>
+<p class="updated">Last updated: 30 December 2026</p>
 <p>This notice explains how VeriPura handles personal data collected through veripura.com and its industry sites, such as food.veripura.com: the contact form, the link to book a call, and your visit to the site itself. It is written to meet the UK GDPR and the EU General Data Protection Regulation.</p>
 
 <h2>Who we are</h2>
-<p><span class="ph">[Company legal name]</span>, <span class="ph">[registered address]</span>, trading as VeriPura ("VeriPura", "we", "us"), is the controller of the personal data described here. Contact us about privacy at <span class="ph">[privacy email address]</span>.</p>
+<p>Chopstick Organics OÜ, Saani tn 2/2-26, Tallinn 10149, Estonia, trading as VeriPura ("VeriPura", "we", "us"), is the controller of the personal data described here. Contact us about privacy at onno@veripura.com.</p>
 
 <h2>What we collect</h2>
 <ul>
 <li><b>Contact form.</b> Your name, company, work email, the type of engagement you are interested in (for example a pilot, managed agents or hosted API access), your industry, and your message.</li>
 <li><b>Booking a call.</b> If you book through our Google booking page, Google processes your name, email address, the time you choose and any answers you give, and shares them with us.</li>
 <li><b>Visiting the site.</b> Our hosting provider receives technical data such as your IP address and browser type when the page loads.</li>
+<li><b>How you use the site.</b> If you accept analytics cookies, we use PostHog to record the pages you view and leave, your clicks and interactions with the site, including the link to book a call, and technical data such as your IP address and browser type. If you then submit the contact form, PostHog also receives your name, work email, company, type of interest and industry, and links them to your activity on the site. This includes recordings of your visits, with form entries masked. If you reject them, PostHog counts your visit and clicks anonymously, without cookies or recordings. Until you choose, PostHog collects nothing.</li>
 <li><b>Display preference.</b> If you switch between light and dark mode, that choice is saved in your own browser. It is not sent to us. If you choose a language, that choice is saved in your browser's local storage (localStorage) in the same way, and nothing is sent to a server.</li>
 </ul>
 
 <h2>Why we use it, and on what basis</h2>
 <ul>
 <li>To reply to your request, arrange a call, and prepare a compliance check, pilot or proposal you asked about. The legal basis is taking steps at your request before a contract, or our legitimate interest in responding to business enquiries.</li>
+<li>To understand how visitors use the site and which pages lead to enquiries. The legal basis is your consent for analytics cookies and recordings, and our legitimate interest in improving the site for anonymous, cookieless statistics.</li>
 <li>To keep the site working and secure. The legal basis is our legitimate interest in operating the site.</li>
 </ul>
 <p>We do not sell your personal data, we do not use it to train AI models, and we do not add you to marketing emails unless you ask us to.</p>
@@ -495,7 +442,9 @@ sup.tm{font-size:.55em;line-height:0;vertical-align:super;font-weight:500;margin
 <ul>
 <li><b>Formspree</b>, which delivers contact form submissions to us by email.</li>
 <li><b>Google</b>, for our booking page, calendar and email.</li>
-<li><b>Our hosting provider</b>, <span class="ph">[hosting provider]</span>, which serves the site.</li>
+<li><b>PostHog</b>, which provides our site analytics and stores the data in the United States.</li>
+<li><b>Cloudflare</b>, which provides Cloudflare Web Analytics and relays analytics data to PostHog.</li>
+<li><b>Our hosting provider</b>, which serves the site.</li>
 </ul>
 <p>We may also disclose data where the law requires it.</p>
 
@@ -503,13 +452,14 @@ sup.tm{font-size:.55em;line-height:0;vertical-align:super;font-weight:500;margin
 <p>Some of these providers process data outside the UK and the European Economic Area, including in the United States. Where they do, we rely on appropriate safeguards such as an adequacy decision or standard contractual clauses (with the UK addendum where relevant).</p>
 
 <h2>How long we keep it</h2>
-<p>We keep enquiry and booking data for <span class="ph">[retention period]</span> after our last contact with you, unless it becomes part of a contract, in which case we keep it as long as that contract requires. You can ask us to delete it sooner.</p>
+<p>We keep enquiry and booking data for 24 months after our last contact with you, unless it becomes part of a contract, in which case we keep it as long as that contract requires. You can ask us to delete it sooner.</p>
 
 <h2>Your rights</h2>
-<p>You can ask us to access, correct or delete your personal data, to restrict or object to how we use it, and to receive a copy in a portable format. To use any of these rights, contact <span class="ph">[privacy email address]</span>. You can also complain to a data protection authority: in the UK, the Information Commissioner's Office (ico.org.uk); in the EU, the authority in your country or <span class="ph">[our lead supervisory authority]</span>.</p>
+<p>You can ask us to access, correct or delete your personal data, to restrict or object to how we use it, and to receive a copy in a portable format. To use any of these rights, contact onno@veripura.com. You can also complain to a data protection authority: in the UK, the Information Commissioner's Office (ico.org.uk); in the EU, the authority in your country.</p>
 
 <h2>Cookies</h2>
-<p>We measure site visits using Google Analytics (to understand page views and how visitors navigate the site) and Cloudflare Web Analytics (which Cloudflare describes as cookieless). We do not use advertising cookies. The only other items stored on your device are your light or dark display preference and your language choice, kept in your browser.</p>
+<p>If you accept, PostHog uses cookies and your browser's local storage to understand how visitors use the site, and records your visit. If you reject, it uses no cookies and makes no recording. Cloudflare Web Analytics, which Cloudflare describes as cookieless, counts all visits. We do not use advertising cookies. Apart from this, the only items stored on your device are your light or dark display preference, your language choice and your cookie choice, kept in your browser.</p>
+<p><button type="button" class="btn btn-ghost" data-consent-reset>Change cookie choice</button></p>
 
 <h2>Changes to this notice</h2>
 <p>If we change how we handle personal data, we will update this page and the date at the top.</p>
