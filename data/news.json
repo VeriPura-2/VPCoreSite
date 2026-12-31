@@ -1,5 +1,60 @@
 [
   {
+    "id": "south-africa-unregistered-medicines-airport",
+    "date": "2026-12-31",
+    "kind": "media",
+    "url": "https://www.timeslive.co.za/news/south-africa/2026-12-31-sars-stops-medicine-imports-at-joburg-airport/",
+    "source_en": "TimesLIVE",
+    "source_pt": "TimesLIVE (em inglês)",
+    "title_en": "South Africa stops unregistered medicine shipments from India and China",
+    "title_pt": "África do Sul barra cargas de medicamentos sem registro da Índia e da China",
+    "summary_en": "Customs stopped three consignments worth over R50 million at OR Tambo airport on 29 December. The regulator Sahpra confirmed neither the importers nor the medicines were registered.",
+    "summary_pt": "A aduana barrou três cargas avaliadas em mais de R 50 milhões no aeroporto OR Tambo em 29 de dezembro. A agência Sahpra confirmou que nem os importadores nem os medicamentos tinham registro.",
+    "topics": [
+      "rejections"
+    ],
+    "industries": [
+      "pharmaceuticals"
+    ]
+  },
+  {
+    "id": "hungary-eudr-timber-law",
+    "date": "2026-12-30",
+    "kind": "media",
+    "url": "https://www.papnews.com/hungary-eudr-timber-traceability/",
+    "source_en": "Papnews",
+    "source_pt": "Papnews (em inglês)",
+    "title_en": "Hungary sets EUDR traceability and inspection rules for timber",
+    "title_pt": "Hungria define regras de rastreabilidade e fiscalização da madeira sob o EUDR",
+    "summary_en": "Act CIII of 2026 requires companies to record where wood products come from and where they go, and lets inspectors check premises and vehicles. Some dates run into 2029.",
+    "summary_pt": "A Lei CIII de 2026 exige que as empresas registrem a origem e o destino dos produtos de madeira e permite que fiscais inspecionem instalações e veículos. Alguns prazos vão até 2029.",
+    "topics": [
+      "traceability",
+      "regulations"
+    ],
+    "industries": [
+      "building-supplies"
+    ]
+  },
+  {
+    "id": "turkiye-draft-4mbc-cosmetics-ban",
+    "date": "2026-12-30",
+    "kind": "media",
+    "url": "https://www.australiansunscreencouncil.org/post/turkiye-moves-to-ban-4-mbc-cosmetics",
+    "source_en": "Australian Sunscreen Council",
+    "source_pt": "Australian Sunscreen Council (em inglês)",
+    "title_en": "Türkiye drafts a ban on the UV filter 4-MBC in cosmetics",
+    "title_pt": "Turquia propõe proibir o filtro UV 4-MBC em cosméticos",
+    "summary_en": "Türkiye notified the WTO of a draft (G/TBT/N/TUR/241). Comments are open until 10 January 2027, and the rule would apply six months after publication.",
+    "summary_pt": "A Turquia notificou à OMC uma proposta (G/TBT/N/TUR/241). Comentários são aceitos até 10 de janeiro de 2027, e a regra valeria seis meses após a publicação.",
+    "topics": [
+      "regulations"
+    ],
+    "industries": [
+      "cosmetics"
+    ]
+  },
+  {
     "id": "manila-terminal-import-reefer-pause",
     "date": "2026-12-30",
     "kind": "media",
@@ -12,6 +67,49 @@
     "summary_pt": "O Manila International Container Terminal não recebe contêineres refrigerados de importação de navios que atracam de 21 de dezembro a 10 de janeiro, para preservar o pátio. A CMA CGM alerta para atrasos.",
     "topics": [
       "rejections"
+    ],
+    "industries": [
+      "food"
+    ]
+  },
+  {
+    "id": "mexico-rule-8a-import-traceability",
+    "date": "2026-12-29",
+    "kind": "media",
+    "url": "https://tlcasociados.com/new-rule-2-2-2-bis-ministry-of-economy-tightens-traceability-in-rule-8a-imports/",
+    "source_en": "TLC Asociados",
+    "source_pt": "TLC Asociados (em inglês)",
+    "title_en": "Mexico tightens traceability on Rule 8a import declarations",
+    "title_pt": "México reforça a rastreabilidade nas declarações de importação da Regra 8a",
+    "summary_en": "New Rule 2.2.2 Bis requires the import declaration (pedimento) to carry the specific tariff code. It applies with changes to Annex 22 of the foreign trade rules from 1 January 2027.",
+    "summary_pt": "A nova Regra 2.2.2 Bis exige que a declaração de importação (pedimento) traga o código tarifário específico. Ela vale junto com mudanças no Anexo 22 das regras de comércio exterior a partir de 1º de janeiro de 2027.",
+    "topics": [
+      "regulations",
+      "traceability"
+    ],
+    "industries": [
+      "food",
+      "live-animals",
+      "building-supplies",
+      "cosmetics",
+      "supplements",
+      "pharmaceuticals"
+    ]
+  },
+  {
+    "id": "kazakhstan-grain-traceability-grey-imports",
+    "date": "2026-12-29",
+    "kind": "media",
+    "url": "https://qazinform.com/news/kazakhstan-to-tighten-control-on-grey-market-grain-imports-ab5bc7",
+    "source_en": "Kazinform (state news agency)",
+    "source_pt": "Kazinform (agência estatal, em inglês)",
+    "title_en": "Kazakhstan builds grain traceability system to curb grey imports",
+    "title_pt": "Cazaquistão cria sistema de rastreabilidade de grãos contra importações irregulares",
+    "summary_en": "Grain whose origin is not registered in the new system will not get the documents needed for sale. A pilot runs in Akmola, and wheat import limits will be reviewed in January.",
+    "summary_pt": "Grãos sem origem registrada no novo sistema não receberão os documentos necessários para venda. Um piloto está em Akmola, e os limites à importação de trigo serão revistos em janeiro.",
+    "topics": [
+      "traceability",
+      "regulations"
     ],
     "industries": [
       "food"
